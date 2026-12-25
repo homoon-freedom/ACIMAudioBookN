@@ -1,1 +1,3558 @@
-renderSidebarList()
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>기적수업 오디오북</title>
+    <!-- 프리텐다드(Pretendard) 웹폰트 로드 -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="180x180" href="./images/apple-touch-icon.png">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    
+    <!-- localForage 라이브러리 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-dark: #0F172A;
+            --bg-dark-card: #1E293B;
+            --border-dark: #334155;
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --border-light: #E2E8F0;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            
+            /* 탭 시그니처 컬러 */
+            --tab-textbook: #0F172A;
+            --tab-wb1: #15803D;
+            --tab-wb2: #1D4ED8;
+            --tab-appendix: #C2410C;
+            
+            /* 포인트 컬러 */
+            --accent-gold: #F59E0B;
+            --accent-gold-light: #FDE68A;
+            --active-red: #DC2626;
+            --active-red-bg: #FEF2F2;
+            --active-red-border: #FCA5A5;
+            --sage-green: #2F6F62;
+            --wb-color: #7C3AED;
+            --primary-color: #2B6CB0;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.65;
+            letter-spacing: -0.015em;
+            word-break: keep-all;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .ui-ico {
+            width: 18px;
+            height: 18px;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           1. 상단 화려한 헤더 배너 (기적수업 오디오북)
+        ========================================================= */
+        .hero-header {
+            position: relative;
+            background: linear-gradient(135deg, #090F20 0%, #162447 45%, #1E325C 70%, #0D1528 100%);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1.5px solid rgba(245, 158, 11, 0.45);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            flex-shrink: 0;
+            z-index: 30;
+        }
+
+        .hero-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 12% 50%, rgba(251, 191, 36, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 88% 50%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.16) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-left-deco {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .hero-emblem {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(253, 230, 138, 0.95) 0%, rgba(245, 158, 11, 0.35) 60%, transparent 100%);
+            border: 1.5px solid rgba(253, 230, 138, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0F172A;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
+        }
+
+        .hero-center {
+            position: relative;
+            text-align: center;
+            z-index: 2;
+            flex: 1;
+            padding: 0 10px;
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            background: linear-gradient(180deg, #FFFBEB 0%, #FDE68A 48%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 12px rgba(245, 158, 11, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-sparkle {
+            display: inline-flex;
+            color: #FDE68A;
+            -webkit-text-fill-color: #FDE68A;
+            filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.8));
+        }
+
+        .hero-subtitle {
+            margin-top: 2px;
+            font-size: 10.5px;
+            color: rgba(253, 230, 138, 0.82);
+            letter-spacing: 0.08em;
+            font-weight: 500;
+        }
+
+        .header-settings-btn {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            color: #FDE68A;
+            cursor: pointer;
+            transition: transform 0.25s ease, opacity 0.2s ease;
+            padding: 0;
+            flex-shrink: 0;
+        }
+        .header-settings-btn:hover {
+            transform: rotate(35deg) scale(1.1);
+            opacity: 0.9;
+        }
+        .header-settings-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* =========================================================
+           2. 4색 폴더 탭 & 다크 가로 카드 바
+        ========================================================= */
+        .top-nav-wrapper {
+            background: #FFFFFF;
+            padding: 10px 14px 0 14px;
+            flex-shrink: 0;
+            z-index: 25;
+        }
+
+        .folder-tabs {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            gap: 6px;
+            padding-left: 2px;
+        }
+
+        .folder-tab-btn {
+            flex: 0 0 118px;
+            width: 118px;
+            border: none;
+            cursor: pointer;
+            padding: 9px 10px;
+            border-radius: 12px 12px 0 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.92);
+            transition: transform 0.15s ease, padding 0.15s ease, filter 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+            box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .folder-tab-btn[data-section="교과서"] { background: var(--tab-textbook); }
+        .folder-tab-btn[data-section="연습서 1부"] { background: var(--tab-wb1); }
+        .folder-tab-btn[data-section="연습서 2부"] { background: var(--tab-wb2); }
+        .folder-tab-btn[data-section="부록"] { background: var(--tab-appendix); }
+
+        .folder-tab-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .folder-tab-btn.active {
+            padding-top: 11px;
+            padding-bottom: 12px;
+            color: #FFFFFF;
+            box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.18);
+            position: relative;
+            z-index: 2;
+        }
+
+        .dark-card-bar {
+            background: var(--bg-dark);
+            padding: 10px 14px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 0 12px 0 0;
+            scrollbar-width: thin;
+            scrollbar-color: #475569 #0F172A;
+            flex-shrink: 0;
+        }
+
+        .dark-card-bar.theme-wb1 { background: #14532D; }
+        .dark-card-bar.theme-wb2 { background: #1E3A8A; }
+        .dark-card-bar.theme-appendix { background: #7C2D12; }
+
+        .dark-card-bar::-webkit-scrollbar {
+            height: 5px;
+        }
+        .dark-card-bar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+        }
+
+        .chapter-card {
+            min-width: 140px;
+            max-width: 205px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #E2E8F0;
+            cursor: pointer;
+            text-align: center;
+            flex-shrink: 0;
+            transition: all 0.18s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .chapter-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .chapter-card.active {
+            background: rgba(56, 189, 248, 0.16);
+            border: 1.5px solid rgba(96, 165, 250, 0.85);
+            color: #FFFFFF;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.28);
+        }
+
+        .chapter-card-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* =========================================================
+           3. 메인 레이아웃 (태블릿/PC: 좌우 40:60 분할)
+        ========================================================= */
+        .main-workspace {
+            flex: 1;
+            display: flex;
+            min-height: 0;
+            background: #FFFFFF;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 좌측 사이드바 (목차) */
+        .sidebar-panel {
+            width: 310px;
+            min-width: 260px;
+            max-width: 360px;
+            border-right: 1px solid var(--border-light);
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            z-index: 15;
+        }
+
+        .sidebar-header {
+            padding: 13px 16px 10px 16px;
+            border-bottom: 1px solid #F1F5F9;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+
+        .progress-badge {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #15803D;
+            background: #DCFCE7;
+            border: 1px solid #86EFAC;
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sidebar-search-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: inherit;
+            background: #F8FAFC;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .sidebar-search-input:focus {
+            background: #FFFFFF;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+        }
+
+        .sidebar-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .sidebar-item:hover {
+            background: #F8FAFC;
+            border-color: #E2E8F0;
+        }
+
+        .sidebar-item.active {
+            background: var(--active-red-bg);
+            border: 1.5px solid var(--active-red-border);
+        }
+
+        .item-num-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #E2E8F0;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-item.active .item-num-badge {
+            background: var(--active-red);
+            color: #FFFFFF;
+        }
+
+        .item-text-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1E293B;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sidebar-item.active .item-title {
+            color: #B91C1C;
+        }
+
+        .item-status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #94A3B8;
+            flex-shrink: 0;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: transform 0.15s, background-color 0.2s;
+        }
+
+        .item-status-dot.checked {
+            background: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        /* =========================================================
+           4. 우측 본문 & 오디오 플레이어 패널
+        ========================================================= */
+        .reader-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 0;
+            background: #FFFFFF;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 태블릿 & PC 모드: 목록 40 : 본문 60 분할 */
+        @media (min-width: 769px) {
+            .sidebar-panel {
+                flex: 0 0 40%;
+                width: 40%;
+                min-width: 0;
+                max-width: 40%;
+            }
+            .reader-panel {
+                flex: 0 0 60%;
+                width: 60%;
+                min-width: 0;
+                max-width: 60%;
+            }
+        }
+
+        /* 좌/우 30px 클릭으로 이전/다음 이동 */
+        .edge-nav-zone {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 30px;
+            z-index: 8;
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .edge-nav-zone.left { left: 0; }
+        .edge-nav-zone.right { right: 0; }
+
+        .reader-header {
+            padding: 13px 24px 11px 24px;
+            border-bottom: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            flex-shrink: 0;
+            z-index: 12;
+        }
+
+        /* 모든 모드에서 스크롤 시 고정되는 제목 바 */
+        .reader-sticky-title {
+            display: none;
+            padding: 9px 28px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--sage-green);
+            line-height: 1.45;
+            flex-shrink: 0;
+            z-index: 11;
+            word-break: keep-all;
+        }
+        .reader-sticky-title.visible {
+            display: block;
+        }
+
+        .reader-action-btn {
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #334155;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+
+        .reader-action-btn:hover {
+            background: #E2E8F0;
+        }
+
+        .reader-action-btn.checked {
+            background: #DCFCE7;
+            border-color: #86EFAC;
+            color: #15803D;
+        }
+
+        .reader-action-btn.btn-edit {
+            background: #0F766E;
+            border-color: #0F766E;
+            color: #FFFFFF;
+        }
+
+        .reader-action-btn.btn-edit:hover {
+            background: #0D9488;
+        }
+
+        .btn-icon {
+            display: none;
+            line-height: 1;
+        }
+
+        /* =========================================================
+           Miracle Audio Player Bar (miracle-audio-player.css)
+        ========================================================= */
+        .map-bar {
+            --map-bg: #F8FAFC;
+            --map-border: #E2E8F0;
+            --map-btn-bg: #FFFFFF;
+            --map-btn-border: #CBD5E1;
+            --map-btn-hover: #E2E8F0;
+            --map-ink: #0F172A;
+            --map-muted: #64748B;
+            --map-accent: #2F6F62;
+            --map-navy-start: #090F20;
+            --map-navy-end: #162447;
+            --map-gold: #FDE68A;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            background: var(--map-bg);
+            border: 1px solid var(--map-border);
+            border-radius: 12px;
+            flex-wrap: wrap;
+            max-width: 820px;
+            width: 100%;
+            box-sizing: border-box;
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+        }
+
+        .map-bar *,
+        .map-bar *::before,
+        .map-bar *::after {
+            box-sizing: border-box;
+        }
+
+        .map-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .map-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--map-btn-border);
+            background: var(--map-btn-bg);
+            border-radius: 9px;
+            color: #334155;
+            font-size: 15px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .map-btn:hover {
+            background: var(--map-btn-hover);
+            color: var(--map-ink);
+            border-color: #94A3B8;
+        }
+
+        .map-btn:active {
+            transform: scale(0.95);
+        }
+
+        .map-btn--svg {
+            color: var(--map-ink);
+            padding: 0;
+        }
+
+        .map-btn--svg svg {
+            width: 22px;
+            height: 22px;
+            display: block;
+        }
+
+        .map-btn--play {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--map-navy-start) 0%, var(--map-navy-end) 100%);
+            border: 1.5px solid rgba(253, 230, 138, 0.55);
+            color: var(--map-gold);
+            font-size: 15px;
+            box-shadow: 0 2px 8px rgba(9, 15, 32, 0.22);
+        }
+
+        .map-btn--play:hover {
+            background: linear-gradient(135deg, #162447 0%, #1E325C 100%);
+            border-color: rgba(253, 230, 138, 0.85);
+            color: #FFFBEB;
+        }
+
+        .map-progress-wrap {
+            flex: 1;
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .map-time {
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .map-range-container {
+            flex: 1;
+            position: relative;
+            height: 6px;
+            background: #CBD5E1;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .map-range-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--map-accent);
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .map-range-input {
+            position: absolute;
+            inset: -8px 0;
+            width: 100%;
+            opacity: 0;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .map-status {
+            font-size: 11.5px;
+            color: var(--map-muted);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* 본문 / 제미나이 / 나의 정리 서브 탭 */
+        .reader-subtabs {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 9px;
+            flex-wrap: wrap;
+        }
+        .reader-subtabs-left {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .subtab-btn {
+            border: 1px solid #E2E8F0;
+            background: #F1F5F9;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+
+        .subtab-btn.active {
+            background: #FFFFFF;
+            border-color: var(--sage-green);
+            color: var(--sage-green);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 본문 스크롤 영역 */
+        .reader-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 28px 48px 28px;
+            -webkit-overflow-scrolling: touch;
+            background: #FFFFFF;
+        }
+
+        .reader-content-pane {
+            display: none;
+            max-width: 820px;
+            font-size: 15.5px;
+            line-height: 1.82;
+            color: #1E293B;
+            white-space: pre-wrap;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .reader-content-pane.active {
+            display: block;
+        }
+
+        .empty-placeholder {
+            color: #94A3B8;
+            font-size: 14px;
+            padding: 20px 0;
+        }
+
+        .note-main-number {
+            font-size: 15.5px;
+            font-weight: 400;
+            color: #1E293B;
+            display: inline-block;
+            margin-top: 9px;
+        }
+
+        .note-sub-number {
+            font-size: 15.5px;
+            font-weight: 500;
+            color: #1E293B;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .related-section {
+            margin-top: 36px;
+            padding-top: 18px;
+            border-top: 2px dashed #E2E8F0;
+            max-width: 820px;
+        }
+
+        .related-section h3 {
+            font-size: 14px;
+            color: var(--wb-color);
+            margin: 0 0 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .related-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .related-title-text {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .related-title-text:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .return-audio-btn {
+            background: #0F172A;
+            color: #FFFFFF;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           5. 모바일 전용 좌->우 슬라이드 드로어 (<= 768px)
+        ========================================================= */
+        .drawer-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            z-index: 60;
+            backdrop-filter: blur(2px);
+        }
+
+        .drawer-backdrop.open {
+            display: block;
+        }
+
+        .drawer-close-btn {
+            display: none;
+            border: none;
+            background: #F1F5F9;
+            color: #475569;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 모바일 레이아웃 (@media max-width: 768px) */
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 10px 12px;
+            }
+            .hero-emblem {
+                width: 34px;
+                height: 34px;
+            }
+            .hero-title {
+                font-size: 17px;
+            }
+            .hero-subtitle {
+                font-size: 9.5px;
+            }
+            .header-settings-btn {
+                width: 34px;
+                height: 34px;
+            }
+            .top-nav-wrapper {
+                padding: 8px 8px 0 8px;
+            }
+            .folder-tab-btn {
+                flex: 1 1 0;
+                width: auto;
+                padding: 8px 4px;
+                font-size: 12px;
+                border-radius: 10px 10px 0 0;
+            }
+            .folder-tab-btn.active {
+                padding: 9px 6px 10px 6px;
+            }
+            .dark-card-bar {
+                padding: 8px 10px;
+                gap: 8px;
+                border-radius: 0;
+            }
+            .chapter-card {
+                min-width: 112px;
+                padding: 8px 10px;
+            }
+            .chapter-card-title {
+                font-size: 11.5px;
+            }
+
+            /* 모바일에서는 사이드바를 좌->우 슬라이딩 드로어로 전환 */
+            .sidebar-panel {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 82vw;
+                max-width: 340px;
+                height: 100vh;
+                height: 100dvh;
+                border-right: 1px solid var(--border-light);
+                border-radius: 0 20px 20px 0;
+                box-shadow: 12px 0 32px rgba(0, 0, 0, 0.25);
+                transform: translateX(-105%);
+                transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1);
+                z-index: 70;
+            }
+            .sidebar-panel.drawer-open {
+                transform: translateX(0);
+            }
+            .drawer-close-btn {
+                display: inline-flex;
+            }
+
+            .reader-header {
+                padding: 8px 10px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .reader-sticky-title {
+                padding: 8px 14px;
+                font-size: 14.5px;
+            }
+
+            /* 플레이바 폭 확보 + 2줄 구성 */
+            .map-bar {
+                flex: 1 1 0;
+                min-width: 0;
+                max-width: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 5px;
+                padding: 7px 8px;
+                border-radius: 11px;
+            }
+            .map-controls {
+                justify-content: space-between;
+                gap: 2px;
+            }
+            .map-btn {
+                width: 29px;
+                height: 29px;
+                border-radius: 7px;
+                font-size: 12.5px;
+            }
+            .map-btn--svg svg {
+                width: 19px;
+                height: 19px;
+            }
+            .map-btn--play {
+                width: 33px;
+                height: 33px;
+                border-radius: 9px;
+            }
+            .map-progress-wrap {
+                min-width: 0;
+                gap: 5px;
+            }
+            .map-time {
+                font-size: 10.5px;
+            }
+            .map-status {
+                display: none;
+            }
+
+            /* 우측 2줄 아이콘 블록 */
+            .reader-subtabs {
+                margin-top: 0;
+                flex-shrink: 0;
+                align-self: stretch;
+                display: flex;
+                align-items: center;
+            }
+            .reader-subtabs-left {
+                width: auto;
+                display: grid;
+                grid-template-columns: repeat(6, 19px);
+                grid-template-rows: 34px 34px;
+                gap: 3px;
+            }
+            .subtab-btn,
+            .reader-action-btn {
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                font-size: 0;
+                gap: 0;
+                border-radius: 8px;
+                justify-content: center;
+            }
+            .subtab-btn .btn-icon,
+            .reader-action-btn .btn-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .subtab-btn .ui-ico,
+            .reader-action-btn .ui-ico {
+                width: 14px;
+                height: 14px;
+            }
+
+            .subtab-btn[data-pane="pane-note"]     { grid-column: 1 / 3; grid-row: 1; }
+            .subtab-btn[data-pane="pane-summary"]  { grid-column: 3 / 5; grid-row: 1; }
+            .subtab-btn[data-pane="pane-practice"] { grid-column: 5 / 7; grid-row: 1; }
+
+            #reader-check-btn                      { grid-column: 1 / 4; grid-row: 2; }
+            #reader-inline-edit-btn                { grid-column: 4 / 7; grid-row: 2; }
+
+            .reader-body {
+                padding: 14px 16px calc(36px + env(safe-area-inset-bottom)) 16px;
+            }
+            .reader-content-pane {
+                font-size: 15px;
+                line-height: 1.75;
+            }
+
+            .bottom-edit-bar {
+                top: 60px !important;
+                left: 12px !important;
+                right: 12px !important;
+                bottom: auto !important;
+                width: auto !important;
+                max-width: none !important;
+            }
+        }
+
+        /* =========================================================
+           6. 상단 설정 드롭다운 편집/백업 바
+        ========================================================= */
+        .bottom-edit-bar {
+            position: fixed;
+            top: 68px;
+            right: 20px;
+            width: calc(100% - 40px);
+            max-width: 420px;
+            background: linear-gradient(145deg, #0F172A 0%, #162447 65%, #1E293B 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(245, 158, 11, 0.5);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 12px 35px rgba(9, 15, 32, 0.45);
+            z-index: 500;
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+            transform-origin: top right;
+        }
+
+        .bottom-edit-bar.hidden {
+            transform: translateY(-10px) scale(0.96);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2px 6px 2px;
+            border-bottom: 1px solid rgba(253, 230, 138, 0.2);
+        }
+
+        .bar-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #FDE68A;
+            letter-spacing: 0.02em;
+        }
+
+        .bottom-edit-bar button.bar-close-btn {
+            flex: 0 0 28px !important;
+            width: 28px !important;
+            height: 28px !important;
+            padding: 0 !important;
+            border-radius: 7px !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(253, 230, 138, 0.35) !important;
+            line-height: 1 !important;
+            cursor: pointer;
+            color: #FDE68A !important;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+        .bottom-edit-bar button.bar-close-btn:hover {
+            background: rgba(253, 230, 138, 0.18) !important;
+            border-color: rgba(253, 230, 138, 0.7) !important;
+            color: #FFFBEB !important;
+        }
+
+        .bottom-bar-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .bottom-bar-row.half-split > button,
+        .bottom-bar-row.half-split > label {
+            flex: 1 1 50%;
+            width: 50%;
+        }
+
+        .bottom-edit-bar button, .bottom-edit-bar label {
+            height: 40px;
+            font-size: 12.5px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-weight: 600;
+            cursor: pointer;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: 0 8px;
+            font-family: inherit;
+            transition: filter 0.15s, transform 0.1s;
+            box-sizing: border-box;
+        }
+
+        .bottom-edit-bar button:hover, .bottom-edit-bar label:hover {
+            filter: brightness(1.1);
+        }
+        .bottom-edit-bar button:active, .bottom-edit-bar label:active {
+            transform: scale(0.98);
+        }
+
+        .rst-btn { background-color: #DC2626; }
+        .btn-general-edit { background-color: #15803D; }
+        .btn-wb-edit { background-color: var(--wb-color); }
+        .btn-backup-note { background-color: #2563EB; }
+        .btn-restore-note { background-color: #1E40AF; }
+        .btn-backup-summary { background-color: #D97706; }
+        .btn-restore-summary { background-color: #B45309; }
+
+        /* =========================================================
+           7. 편집 모달 / 제미나이 모달 / 토스트 / 알림
+        ========================================================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: #FFFFFF;
+            width: 94%;
+            max-width: 820px;
+            height: 90vh;
+            max-height: 90vh;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 16.5px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: #94A3B8;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .close-btn:hover { color: #334155; }
+
+        .modal-body-scroll {
+            padding: 16px 20px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #F8FAFC;
+        }
+
+        .modal-tab-menu {
+            display: flex;
+            gap: 6px;
+            background: #E2E8F0;
+            padding: 5px;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .modal-tab-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: transparent;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .modal-tab-btn.active {
+            background: #FFFFFF;
+            color: #0F172A;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .modal-tab-content {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        .modal-tab-content.active {
+            display: flex;
+        }
+
+        textarea {
+            width: 100%;
+            flex: 1;
+            min-height: 260px;
+            padding: 14px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 14.5px;
+            line-height: 1.65;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            background: #FFFFFF;
+        }
+
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #FFFFFF;
+            font-family: inherit;
+        }
+        .btn-save { background: #15803D; }
+        .btn-save-wb { background: var(--wb-color); }
+
+        .custom-dropdown { position: relative; width: 100%; }
+        .dropdown-toggle {
+            padding: 10px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            background: #FFFFFF;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            z-index: 1200;
+            max-height: 240px;
+            overflow: hidden;
+        }
+        .dropdown-menu.open { display: block; }
+        .dropdown-search {
+            width: calc(100% - 16px);
+            margin: 8px;
+            padding: 8px 10px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+        .dropdown-options-container {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        .dropdown-option {
+            padding: 9px 12px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .dropdown-option:hover { background: #F1F5F9; }
+        .dropdown-option.selected { background: #EFF6FF; color: #1D4ED8; font-weight: 700; }
+
+        .toast {
+            visibility: hidden;
+            min-width: 200px;
+            background: rgba(15, 23, 42, 0.92);
+            color: #FFFFFF;
+            text-align: center;
+            border-radius: 10px;
+            padding: 12px 18px;
+            position: fixed;
+            z-index: 1500;
+            left: 50%;
+            bottom: calc(36px + env(safe-area-inset-bottom));
+            transform: translateX(-50%);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .toast.show { visibility: visible; }
+
+        .custom-alert-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .custom-alert-box {
+            background: #1E293B;
+            width: 82%;
+            max-width: 320px;
+            border-radius: 14px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .custom-alert-message {
+            padding: 22px 18px;
+            font-size: 13.5px;
+            color: #FFFFFF;
+            white-space: pre-wrap;
+        }
+        .custom-alert-ok {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-top: 1px solid #334155;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #60A5FA;
+            cursor: pointer;
+        }
+
+        #related-modal-overlay .rel-tab-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            padding: 0 0 8px 0;
+            border-bottom: none;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+        #related-modal-overlay .modal-tab-menu {
+            border-bottom: none;
+            padding: 0;
+            margin: 0;
+        }
+        #related-modal-overlay .rel-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            margin-left: 4px;
+        }
+
+        #related-modal-overlay .modal {
+            border: 1.5px solid rgba(245, 158, 11, 0.45);
+            box-shadow: 0 16px 45px rgba(9, 15, 32, 0.45);
+        }
+        #related-modal-overlay .modal-header {
+            background: linear-gradient(135deg, #090F20 0%, #162447 55%, #1E325C 100%);
+            border-bottom: 1.5px solid rgba(245, 158, 11, 0.45);
+            padding: 13px 20px;
+        }
+        #related-modal-overlay .modal-title {
+            color: #FDE68A !important;
+            font-size: 15.5px;
+            font-weight: 700;
+        }
+        #related-modal-overlay .close-btn {
+            color: rgba(253, 230, 138, 0.85);
+            font-size: 26px;
+        }
+        #related-modal-overlay .close-btn:hover {
+            color: #FFFBEB;
+        }
+        #related-modal-overlay .modal-tab-menu {
+            background: transparent;
+            padding: 0 0 12px 0;
+            gap: 6px;
+            border-bottom: 1px solid #E2E8F0;
+            border-radius: 0;
+        }
+        #related-modal-overlay .modal-tab-btn {
+            flex: 0 0 auto;
+            border: 1px solid #E2E8F0;
+            background: #F1F5F9;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 8px;
+            box-shadow: none;
+        }
+        #related-modal-overlay .modal-tab-btn.active {
+            background: #FFFFFF;
+            border-color: var(--sage-green);
+            color: var(--sage-green);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        }
+        #related-modal-overlay .modal-footer {
+            background: #F8FAFC;
+            border-top: 1px solid #E2E8F0;
+        }
+        #related-modal-overlay #related-modal-close-btn {
+            background: linear-gradient(135deg, #090F20 0%, #162447 100%);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #FDE68A;
+        }
+
+        #app-loading {
+            position: fixed;
+            inset: 0;
+            background: #0F172A;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: #FDE68A;
+            font-size: 16px;
+            font-weight: 700;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app-loading">기적수업 오디오북을 불러오는 중...</div>
+
+    <!-- 커스텀 알림창 -->
+    <div class="custom-alert-overlay" id="custom-alert-overlay">
+        <div class="custom-alert-box">
+            <div class="custom-alert-message" id="custom-alert-message"></div>
+            <button class="custom-alert-ok" id="custom-alert-ok-btn">확인</button>
+        </div>
+    </div>
+
+    <!-- 1. 화려한 헤더 배너 -->
+    <header class="hero-header">
+        <div class="hero-left-deco">
+            <div class="hero-emblem" aria-hidden="true">
+                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="hero-center">
+            <h1 class="hero-title">
+                <span class="hero-sparkle" aria-hidden="true">
+                    <svg class="ui-ico" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l5.8-1.9z"/>
+                    </svg>
+                </span>
+                기적수업 오디오북
+                <span class="hero-sparkle" aria-hidden="true">
+                    <svg class="ui-ico" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l5.8-1.9z"/>
+                    </svg>
+                </span>
+            </h1>
+            <div class="hero-subtitle">A Course in Miracles Audiobook · Premium Edition</div>
+        </div>
+        <button id="header-settings-btn" class="header-settings-btn" title="편집 및 백업 설정" aria-label="설정">
+            <svg class="ui-ico" style="width:21px;height:21px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- 2. 상단 4색 폴더 탭 & 다크 가로 카드 바 -->
+    <div class="top-nav-wrapper">
+        <div class="folder-tabs" id="folder-tabs">
+            <button class="folder-tab-btn active" data-section="교과서">교과서</button>
+            <button class="folder-tab-btn" data-section="연습서 1부">연습서 1부</button>
+            <button class="folder-tab-btn" data-section="연습서 2부">연습서 2부</button>
+            <button class="folder-tab-btn" data-section="부록">부록</button>
+        </div>
+    </div>
+    <div class="dark-card-bar" id="dark-card-bar"></div>
+
+    <!-- 3. 메인 워크스페이스 (태블릿/PC: 좌우 40:60 분할 / 모바일: 본문 + 좌->우 슬라이드 드로어) -->
+    <div class="main-workspace">
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+        <!-- 좌측 목차 사이드바 -->
+        <aside class="sidebar-panel" id="sidebar-panel">
+            <div class="sidebar-header">
+                <div class="sidebar-title-row">
+                    <h2 class="sidebar-title" id="sidebar-title">교과서 목차</h2>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="progress-badge" id="sidebar-progress-badge">완료 0 / 0</span>
+                        <button class="drawer-close-btn" id="drawer-close-btn" title="닫기" aria-label="닫기">
+                            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <input type="text" class="sidebar-search-input" id="sidebar-search-input" placeholder="목차 및 장 검색...">
+            </div>
+            <div class="sidebar-list" id="sidebar-list"></div>
+        </aside>
+
+        <!-- 우측 본문 & 오디오 플레이어 패널 -->
+        <main class="reader-panel">
+            <div class="reader-header">
+                <!-- Miracle Audio Player Bar -->
+                <div class="map-bar" id="inline-player-bar">
+                    <audio id="read-audio-player" preload="auto" playsinline></audio>
+                    <div class="map-controls">
+                        <button type="button" class="map-btn map-btn--svg" id="audio-prev-track-btn" title="이전 음성" aria-label="이전 음성">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <text x="18" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">P</text>
+                                <path d="M27 25H10" stroke-width="2.4"/>
+                                <path d="M15 20l-5 5 5 5" stroke-width="2.4"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-backward-btn" title="10초 뒤로" aria-label="10초 뒤로">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.5 14.5A8.5 8.5 0 1 1 10 21.5" stroke-width="2.2"/>
+                                <path d="M9.5 10.5v4.5h4.5" stroke-width="2.2"/>
+                                <text x="18.5" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">10</text>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--play" id="audio-play-btn" title="재생" aria-label="재생">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 5.5v13l11-6.5-11-6.5z"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--play" id="audio-pause-btn" title="일시정지" aria-label="일시정지" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6.5" y="5.5" width="4" height="13" rx="1"/>
+                                <rect x="13.5" y="5.5" width="4" height="13" rx="1"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn" id="audio-stop-btn" title="정지" aria-label="정지">
+                            <svg class="ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="#334155">
+                                <rect x="5" y="5" width="14" height="14" rx="2"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-forward-btn" title="10초 앞으로" aria-label="10초 앞으로">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M25.5 14.5A8.5 8.5 0 1 0 26 21.5" stroke-width="2.2"/>
+                                <path d="M26.5 10.5v4.5H22" stroke-width="2.2"/>
+                                <text x="17.5" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">10</text>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-next-track-btn" title="다음 음성" aria-label="다음 음성">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <text x="18" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">N</text>
+                                <path d="M9 25h17" stroke-width="2.4"/>
+                                <path d="M21 20l5 5-5 5" stroke-width="2.4"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="map-progress-wrap">
+                        <span class="map-time" id="audio-current-time">00:00</span>
+                        <div class="map-range-container">
+                            <div class="map-range-fill" id="audio-progress-bar"></div>
+                            <input type="range" class="map-range-input" id="audio-progress-slider" value="0" min="0" max="100" step="0.1" aria-label="재생 위치">
+                        </div>
+                        <span class="map-time" id="audio-duration">00:00</span>
+                    </div>
+                    <span class="map-status" id="player-status-text">대기 중</span>
+                </div>
+
+                <div class="reader-subtabs">
+                    <div class="reader-subtabs-left">
+                        <button type="button" class="subtab-btn active" data-pane="pane-note" title="본문내용" aria-label="본문내용">
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="8" y1="13" x2="16" y2="13"/>
+                                    <line x1="8" y1="17" x2="13" y2="17"/>
+                                </svg>
+                            </span>
+                            <span class="btn-label">본문내용</span>
+                        </button>
+                        <button type="button" class="subtab-btn" data-pane="pane-summary" title="제미나이" aria-label="제미나이">
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3l1.8 5.4L19 10.2l-5.2 1.8L12 17.4l-1.8-5.4L5 10.2l5.2-1.8z"/>
+                                    <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>
+                                </svg>
+                            </span>
+                            <span class="btn-label">제미나이</span>
+                        </button>
+                        <button type="button" class="subtab-btn" data-pane="pane-practice" title="나의 정리" aria-label="나의 정리">
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                    <line x1="8" y1="7" x2="16" y2="7"/>
+                                    <line x1="8" y1="11" x2="14" y2="11"/>
+                                </svg>
+                            </span>
+                            <span class="btn-label">나의 정리</span>
+                        </button>
+                        <button type="button" class="reader-action-btn" id="reader-check-btn" title="완료 체크" aria-label="완료 체크">
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </span>
+                            <span class="btn-label">완료</span>
+                        </button>
+                        <button type="button" class="reader-action-btn btn-edit" id="reader-inline-edit-btn" title="편집" aria-label="편집">
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"/>
+                                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                                </svg>
+                            </span>
+                            <span class="btn-label">편집</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 모든 모드에서 스크롤 시 고정되는 제목 바 -->
+            <div class="reader-sticky-title" id="reader-sticky-title"></div>
+
+            <div class="reader-body" id="reader-body">
+                <div id="pane-note" class="reader-content-pane active">작성된 노트가 없습니다.</div>
+                <div id="pane-summary" class="reader-content-pane">작성된 정리가 없습니다.</div>
+                <div id="pane-practice" class="reader-content-pane">작성된 실천하기 내용이 없습니다.</div>
+
+                <div id="read-related-section" class="related-section" style="display: none;">
+                    <h3>
+                        함께 읽으면 좋은 교과서
+                        <button id="return-audio-btn" class="return-audio-btn" style="display:none;">본문 오디오로 복귀</button>
+                    </h3>
+                    <div id="related-list"></div>
+                </div>
+            </div>
+
+            <!-- 좌/우 30px 클릭으로 이전/다음 이동 -->
+            <button type="button" class="edge-nav-zone left" id="edge-prev-btn" aria-label="이전 과"></button>
+            <button type="button" class="edge-nav-zone right" id="edge-next-btn" aria-label="다음 과"></button>
+        </main>
+    </div>
+
+    <!-- 상단 설정 드롭다운 편집/백업 바 -->
+    <div class="bottom-edit-bar hidden" id="bottom-edit-bar">
+        <div class="bar-header">
+            <span class="bar-title">편집 및 백업 도구</span>
+            <button class="bar-close-btn" id="close-bar-btn" title="메뉴 숨기기" aria-label="메뉴 숨기기">
+                <svg class="ui-ico" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="bottom-bar-row half-split">
+            <button id="open-general-edit-btn" class="btn-general-edit">일반편집</button>
+            <button id="reset-general-btn" class="rst-btn" title="교과서 및 부록 진행상황 초기화">처음부터</button>
+        </div>
+        <div class="bottom-bar-row half-split">
+            <button id="open-wb-edit-btn" class="btn-wb-edit">연습서편집</button>
+            <button id="reset-wb-btn" class="rst-btn" title="연습서 진행상황 초기화">처음부터</button>
+        </div>
+        <div class="bottom-bar-row">
+            <button id="backup-note-btn" class="btn-backup-note">본문백업</button>
+            <label for="restore-note-input" class="btn-restore-note">본문복원</label>
+            <input type="file" id="restore-note-input" accept=".json" style="display:none;">
+            <button id="backup-summary-btn" class="btn-backup-summary">정리백업</button>
+            <label for="restore-summary-input" class="btn-restore-summary">정리복원</label>
+            <input type="file" id="restore-summary-input" accept=".json" style="display:none;">
+        </div>
+    </div>
+
+    <!-- 일반 노트 편집 모달 -->
+    <div class="modal-overlay" id="edit-modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="edit-modal-header-title" style="color:#15803D;">일반 노트 편집</h2>
+                <button class="close-btn" id="close-edit-modal">&times;</button>
+            </div>
+            <div class="modal-body-scroll">
+                <div id="edit-dropdown-container">
+                    <label style="display:block; margin-bottom:5px; font-size:12px; font-weight:700; color:#475569;">편집할 목차 선택 (교과서 및 부록)</label>
+                    <div id="custom-dropdown-general" class="custom-dropdown">
+                        <div class="dropdown-toggle">선택하세요</div>
+                        <div class="dropdown-menu">
+                            <input type="text" class="dropdown-search" placeholder="목차 검색...">
+                            <ul class="dropdown-options-container"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-tab-menu">
+                    <button class="modal-tab-btn active" data-target="edit-tab-note">본문내용</button>
+                    <button class="modal-tab-btn" data-target="edit-tab-summary">제미나이</button>
+                    <button class="modal-tab-btn" data-target="edit-tab-practice">나의 정리</button>
+                </div>
+                <div id="edit-tab-note" class="modal-tab-content active">
+                    <textarea id="edit-note-textarea" placeholder="여기에 본문 내용을 작성하세요..."></textarea>
+                </div>
+                <div id="edit-tab-summary" class="modal-tab-content">
+                    <textarea id="edit-summary-textarea" placeholder="여기에 제미나이 정리를 작성하세요..."></textarea>
+                </div>
+                <div id="edit-tab-practice" class="modal-tab-content">
+                    <textarea id="edit-practice-textarea" placeholder="여기에 나의 정리를 작성하세요..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" style="background:#7C3AED;" id="gemini-general-btn">제미나이</button>
+                <button class="btn" style="background:#475569;" id="copy-general-btn">복사하기</button>
+                <button class="btn btn-save" id="save-btn">저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 연습서 노트 편집 모달 -->
+    <div class="modal-overlay" id="wb-edit-modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" style="color:var(--wb-color);">연습서 노트 편집</h2>
+                <button class="close-btn" id="close-wb-edit-modal">&times;</button>
+            </div>
+            <div class="modal-body-scroll">
+                <div>
+                    <label style="display:block; margin-bottom:5px; font-size:12px; font-weight:700; color:#475569;">편집할 연습서 선택</label>
+                    <div id="custom-dropdown-wb" class="custom-dropdown">
+                        <div class="dropdown-toggle">선택하세요</div>
+                        <div class="dropdown-menu">
+                            <input type="text" class="dropdown-search" placeholder="연습서 검색...">
+                            <ul class="dropdown-options-container"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-tab-menu">
+                    <button class="modal-tab-btn active" data-target="wb-tab-note">본문내용</button>
+                    <button class="modal-tab-btn" data-target="wb-tab-summary">제미나이</button>
+                    <button class="modal-tab-btn" data-target="wb-tab-practice">나의 정리</button>
+                </div>
+                <div id="wb-tab-note" class="modal-tab-content active">
+                    <textarea id="wb-note-textarea" placeholder="여기에 본문 내용을 작성하세요..."></textarea>
+                </div>
+                <div id="wb-tab-summary" class="modal-tab-content">
+                    <textarea id="wb-summary-textarea" placeholder="여기에 제미나이 정리를 작성하세요..."></textarea>
+                </div>
+                <div id="wb-tab-practice" class="modal-tab-content">
+                    <textarea id="wb-practice-textarea" placeholder="여기에 나의 정리를 작성하세요..."></textarea>
+                </div>
+                <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:12px;">
+                    <label style="display:block; margin-bottom:8px; font-size:12px; font-weight:700; color:#475569;">관련 교과서 연결 (최대 3개)</label>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <div id="custom-dropdown-rel1" class="custom-dropdown">
+                            <div class="dropdown-toggle">- 관련 교과서 선택 안함 -</div>
+                            <div class="dropdown-menu"><input type="text" class="dropdown-search" placeholder="교과서 검색..."><ul class="dropdown-options-container"></ul></div>
+                        </div>
+                        <div id="custom-dropdown-rel2" class="custom-dropdown">
+                            <div class="dropdown-toggle">- 관련 교과서 선택 안함 -</div>
+                            <div class="dropdown-menu"><input type="text" class="dropdown-search" placeholder="교과서 검색..."><ul class="dropdown-options-container"></ul></div>
+                        </div>
+                        <div id="custom-dropdown-rel3" class="custom-dropdown">
+                            <div class="dropdown-toggle">- 관련 교과서 선택 안함 -</div>
+                            <div class="dropdown-menu"><input type="text" class="dropdown-search" placeholder="교과서 검색..."><ul class="dropdown-options-container"></ul></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" style="background:#7C3AED;" id="gemini-btn">제미나이</button>
+                <button class="btn" style="background:#475569;" id="copy-btn">복사하기</button>
+                <button class="btn btn-save-wb" id="save-wb-btn">저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 제미나이 질문 작성 모달 -->
+    <div class="modal-overlay" id="gemini-modal-overlay">
+        <div class="modal" style="max-width:600px; height:70vh;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="gemini-modal-title" style="color:#7C3AED;">제미나이 질문 작성</h2>
+                <button class="close-btn" id="close-gemini-modal">&times;</button>
+            </div>
+            <div class="modal-body-scroll">
+                <textarea id="gemini-prompt-textarea" placeholder="제미나이에게 물어볼 질문이나 프롬프트를 작성하세요..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-save-wb" id="save-gemini-btn">적용하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 관련 교과서 미리보기 모달 -->
+    <div class="modal-overlay" id="related-modal-overlay">
+        <div class="modal" style="max-width:760px; height:86vh;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="related-modal-title" style="color:var(--sage-green);">교과서 본문</h2>
+                <button class="close-btn" id="close-related-modal">&times;</button>
+            </div>
+            <div class="modal-body-scroll" style="background:#FFFFFF;">
+                <div class="map-bar rel-audio-bar" style="margin-bottom:10px; max-width:none;">
+                    <audio id="rel-audio-player" preload="auto" playsinline></audio>
+                    <div class="map-controls rel-audio-controls">
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-prev-btn" title="이전 음성">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <text x="18" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">P</text>
+                                <path d="M27 25H10" stroke-width="2.4"/>
+                                <path d="M15 20l-5 5 5 5" stroke-width="2.4"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-back-btn" title="10초 뒤로">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.5 14.5A8.5 8.5 0 1 1 10 21.5" stroke-width="2.2"/>
+                                <path d="M9.5 10.5v4.5h4.5" stroke-width="2.2"/>
+                                <text x="18.5" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">10</text>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--play" id="rel-audio-play-btn" title="재생">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--play" id="rel-audio-pause-btn" title="일시정지" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+                        </button>
+                        <button type="button" class="map-btn" id="rel-audio-stop-btn" title="정지">
+                            <svg class="ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="#334155"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-fwd-btn" title="10초 앞으로">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M25.5 14.5A8.5 8.5 0 1 0 26 21.5" stroke-width="2.2"/>
+                                <path d="M26.5 10.5v4.5H22" stroke-width="2.2"/>
+                                <text x="17.5" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">10</text>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-next-btn" title="다음 음성">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <text x="18" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">N</text>
+                                <path d="M9 25h17" stroke-width="2.4"/>
+                                <path d="M21 20l5 5-5 5" stroke-width="2.4"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="map-progress-wrap rel-audio-progress-wrap">
+                        <span class="map-time" id="rel-audio-current">00:00</span>
+                        <div class="map-range-container">
+                            <div class="map-range-fill" id="rel-audio-bar"></div>
+                            <input type="range" class="map-range-input" id="rel-audio-slider" value="0" min="0" max="100" step="0.1">
+                        </div>
+                        <span class="map-time" id="rel-audio-duration">00:00</span>
+                    </div>
+                    <span class="map-status" id="rel-audio-status">대기 중</span>
+                </div>
+
+                <div class="rel-tab-row">
+                    <div class="modal-tab-menu">
+                        <button type="button" class="modal-tab-btn active" data-target="rel-tab-note">본문내용</button>
+                        <button type="button" class="modal-tab-btn" data-target="rel-tab-summary">제미나이</button>
+                        <button type="button" class="modal-tab-btn" data-target="rel-tab-practice">나의 정리</button>
+                    </div>
+                    <div class="rel-actions-right">
+                        <button type="button" class="reader-action-btn" id="rel-check-btn" title="완료 체크">
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                            <span class="btn-label">완료</span>
+                        </button>
+                        <button type="button" class="reader-action-btn btn-edit" id="rel-edit-btn" title="편집">
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            </span>
+                            <span class="btn-label">편집</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="rel-tab-note" class="modal-tab-content active" style="white-space:pre-wrap; font-size:15.5px; line-height:1.82; color:#1E293B; padding:10px 4px;"></div>
+                <div id="rel-tab-summary" class="modal-tab-content" style="white-space:pre-wrap; font-size:15.5px; line-height:1.82; color:#1E293B; padding:10px 4px;"></div>
+                <div id="rel-tab-practice" class="modal-tab-content" style="white-space:pre-wrap; font-size:15.5px; line-height:1.82; color:#1E293B; padding:10px 4px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" style="background:#0F172A;" id="related-modal-close-btn">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">저장되었습니다.</div>
+
+    <script>
+        // =========================================================================
+        // 1. localForage 메모리 캐시 래퍼
+        // =========================================================================
+        const AppStorage = {
+            cache: {},
+            init: async function() {
+                try {
+                    localforage.config({ name: 'MiracleAudioBook', storeName: 'app_data' });
+                    await localforage.iterate((value, key) => { this.cache[key] = value; });
+                } catch (e) { console.error("스토리지 초기화 실패:", e); }
+            },
+            getItem: function(key) { return this.cache[key] || null; },
+            setItem: async function(key, value) {
+                this.cache[key] = String(value);
+                await localforage.setItem(key, String(value));
+            },
+            removeItem: async function(key) {
+                delete this.cache[key];
+                await localforage.removeItem(key);
+            },
+            keys: function() { return Object.keys(this.cache); }
+        };
+
+        // =========================================================================
+        // 2. 기존 목차 데이터 (tocData)
+        // =========================================================================
+        const tocData = [
+            {
+                title: "교과서",
+                sublist: [
+                    { title: "기적수업 서문", playlist: ["audio_1_1.mp3", "audio_1_2.mp3", "audio_1_3.mp3"] },
+                    "교과서 서문",
+                    {
+                        title: "제1장 기적의 의미(5~11)",
+                        playlist: ["audio_5_1.mp3", "audio_5_2.mp3", "audio_6.mp3", "audio_7.mp3", "audio_8.mp3", "audio_9.mp3", "audio_10.mp3", "audio_11.mp3"],
+                        sublist: [
+                            { title: "T-1.I. 기적의 원리", playlist: ["audio_5_1.mp3", "audio_5_2.mp3"] },
+                            "T-1.II. 계시, 시간과 기적", "T-1.III. 속죄와 기적",
+                            "T-1.IV. 어둠에서 벗어나기", "T-1.V. 전일성과 영", "T-1.VI. 필요라는 허상", "T-1.VII. 기적충동의 왜곡"
+                        ]
+                    },
+                    {
+                        title: "제2장 분리와 속죄(14~22)",
+                        playlist: ["audio_14.mp3", "audio_15.mp3", "audio_16.mp3", "audio_17.mp3", "audio_18_1.mp3", "audio_18_2.mp3", "audio_19.mp3", "audio_20_1.mp3", "audio_20_2.mp3", "audio_21_1.mp3", "audio_21_2.mp3", "audio_22.mp3"],
+                        sublist: [
+                            "T-2.I. 분리의 기원", "T-2.II. 방어로서의 속죄", "T-2.III. 하나님의 제단", "T-2.IV. 두려움으로부터 해방인 치유",
+                            { title: "T-2.V. 기적을 행하는 자의 역할", playlist: ["audio_18_1.mp3", "audio_18_2.mp3"] },
+                            "T-2.V.A. 기적을 행하는 자가 알아야 할 특별한 원리",
+                            { title: "T-2.VI. 두려움과 갈등", playlist: ["audio_20_1.mp3", "audio_20_2.mp3"] },
+                            { title: "T-2.VII. 원인과 결과", playlist: ["audio_21_1.mp3", "audio_21_2.mp3"] },
+                            "T-2.VIII. 최후의 심판의 의미"
+                        ]
+                    },
+                    {
+                        title: "제3장 결백한 지각(25~31)",
+                        playlist: ["audio_25_1.mp3", "audio_25_2.mp3", "audio_26.mp3", "audio_27.mp3", "audio_28_1.mp3", "audio_28_2.mp3", "audio_29_1.mp3", "audio_29_2.mp3", "audio_30_1.mp3", "audio_30_2.mp3", "audio_31.mp3"],
+                        sublist: [
+                            { title: "T-3.I. 희생 없는 속죄", playlist: ["audio_25_1.mp3", "audio_25_2.mp3"] },
+                            "T-3.II. 참된 지각인 기적", "T-3.III. 지각 대 지식",
+                            { title: "T-3.IV. 오류와 에고", playlist: ["audio_28_1.mp3", "audio_28_2.mp3"] },
+                            { title: "T-3.V. 지각을 넘어서", playlist: ["audio_29_1.mp3", "audio_29_2.mp3"] },
+                            { title: "T-3.VI. 심판과 권위 문제", playlist: ["audio_30_1.mp3", "audio_30_2.mp3"]},
+                            "T-3.VII. 창조 대 자아상"
+                        ]
+                    },
+                    {
+                        title: "제4장 에고의 허상(34~41)",
+                        sublist: ["T-4.in. 서문",
+                                  {title : "T-4.I. 바른 교육과 바른 학습", playlist : ["audio_35_1.mp3", "audio_35_2.mp3"]},
+                                  {title : "T-4.II. 에고와 거짓 자율", playlist : ["audio_36_1.mp3", "audio_36_2.mp3"]},
+                                  {title : "T-4.III. 갈등 없는 사랑", playlist : ["audio_37_1.mp3", "audio_37_2.mp3"]},
+                                  {title : "T-4.IV. 그럴 필요가 없다", playlist : ["audio_38_1.mp3", "audio_38_2.mp3"]},
+                                  "T-4.V. 에고와 육체의 허상", "T-4.VI. 하나님의 상급賞給",
+                                  {title : "T-4.VII. 창조와 소통", playlist : ["audio_41_1.mp3", "audio_41_2.mp3"]}]
+                    },
+                    {
+                        title: "제5장 치유와 전일성(44~51)",
+                        sublist: ["T-5.in. 서문", "T-5.I. 성령에게 보내는 초대장",
+                            {title : "T-5.II. 하나님을 대변하는 음성", playlist : ["audio_46_1.mp3", "audio_46_2.mp3"]},
+                                "T-5.III. 구원으로 이끄는 안내자", "T-5.IV. 가르침과 치유", "T-5.V. 에고는 어떻게 죄책감을 이용하는가", "T-5.VI. 시간과 영원", "T-5.VII. 하나님을 택함"]
+                    },
+                    {
+                        title: "제6장 사랑의 가르침(54~62)",
+                        sublist: ["T-6.in. 서문",
+                                  {title : "T-6.I. 십자가의 메시지", playlist : ["audio_55_1.mp3", "audio_55_2.mp3", "audio_55_3.mp3"]},
+                                  {title : "T-6.II. 투사의 대안", playlist : ["audio_56_1.mp3", "audio_56_2.mp3"] },
+                                  "T-6.III. 공격의 포기",
+                                  {title : "T-6.IV. 유일한 답", playlist : ["audio_58_1.mp3", "audio_59_2.mp3"]},
+                                  "T-6.V. 성령의 가르침", "T-6.V.A. 가지려면 모두에게 모두 주라",
+                                  {title : "T-6.V.B. 평화를 가지려면, 평화를 가르쳐 평화를 배우라", playlist : ["audio_61_1.mp3", "audio_61_2.mp3"]},
+                                  {title : "T-6.V.C. 오직 하나님과 그 나라를 지키기 위해 경계하라", playlist : ["audio_62_1.mp3", "audio_62_2.mp3"]}]
+                    },
+                    {
+                        title: "제7장 왕국의 선물(65~75)",
+                        sublist: [{title : "T-7.I. 마지막 단계", playlist : ["audio_65_1.mp3", "audio_65_2.mp3"]},
+                                  {title : "T-7.II. 왕국의 법", playlist : ["audio_66_1.mp3", "audio_66_2.mp3"]},
+                                   "T-7.III. 왕국의 실재", "T-7.IV. 진리의 인식인 치유",
+                                  {title : "T-7.V. 치유와 마음의 불변성", playlist : ["audio_69_1.mp3", "audio_69_2.mp3"]},
+                                  {title : "T-7.VI. 경계에서 평화로", playlist : ["audio_70_1.mp3", "audio_70_2.mp3"]},
+                                  {title : "T-7.VII. 왕국의 전체성", playlist : ["audio_71_1.mp3", "audio_71_2.mp3"]},
+                                  "T-7.VIII. 믿기지 않는 믿음", "T-7.IX. 왕국의 확장",
+                                  {title : "T-7.X. 고통과 기쁨의 혼동", playlist : ["audio_74_1.mp3", "audio_74_2.mp3"]},
+                                {title : "T-7.XI. 은총의 상태", playlist : ["audio_75_1.mp3", "audio_75_2.mp3"]}]
+                    },
+                    {
+                        title: "제8장 귀환(78~86)",
+                        sublist: ["T-8.I. 교육과정의 방향",
+                                  {title : "T-8.II. 속박과 자유의 차이", playlist : ["audio_79_1.mp3", "audio_79_2.mp3"]},
+                                  {title : "T-8.III. 거룩한 만남", playlist : ["audio_80_1.mp3", "audio_80_2.mp3"]},
+                                  {title : "T-8.IV. 자유의 선물", playlist : ["audio_81_1.mp3", "audio_81_2.mp3"]},
+                                  "T-8.V. 성자단의 통합된 뜻",
+                                  {title : "T-8.VI. 하나님의 보물", playlist : ["audio_83_1.mp3", "audio_83_2.mp3"]},
+                                  {title : "T-8.VII. 소통 수단인 육체", playlist : ["audio_84_1.mp3", "audio_84_2.mp3"]},
+                                  {title : "T-8.VIII. 수단이나 목적이 되는 육체", playlist : ["audio_85_1.mp3", "audio_85_2.mp3"]},
+                                  {title : "T-8.IX. 교정된 지각인 치유", playlist : ["audio_86_1.mp3", "audio_86_2.mp3"]}]
+                    },
+                    {
+                        title: "제9장 속죄의 수용(89~96)",
+                        sublist: [{title : "T-9.I. 실재의 수용", playlist : ["audio_89_1.mp3", "audio_89_2.mp3"]},
+                                  {title : "T-9.II. 기도의 응답", playlist : ["audio_90_1.mp3", "audio_90_2.mp3"]},
+                                  {title : "T-9.III. 오류의 교정", playlist : ["audio_91_1.mp3", "audio_91_2.mp3"]},
+                                  {title : "T-9.IV. 성령의 용서 계획", playlist : ["audio_92_1.mp3", "audio_92_2.mp3"]},
+                                  {title : "T-9.V. 치유되지 않은 치유사", playlist : ["audio_93_1.mp3", "audio_93_2.mp3"]},
+                                   "T-9.VI. 형제를 받아들임",
+                                  {title : "T-9.VII. 두 평가", playlist : ["audio_95_1.mp3", "audio_95_2.mp3"]},
+                                  {title : "T-9.VIII. 장엄과 과장",playlist : ["audio_96_1.mp3", "audio_96_2.mp3"]}]
+                    },
+                    {
+                        title: "제10장 병이라는 우상(99~104)",
+                        sublist: ["T-10.in. 서문", "T-10.I. 하나님 안의 집에서", "T-10.II. 잊겠다는 결정",
+                                  {title : "T-10.III. 병의 신", playlist : ["audio_102_1.mp3", "audio_102_2.mp3"]},
+                                  {title : "T-10.IV. 병의 종말", playlist : ["audio_103_1.mp3", "audio_103_2.mp3"]},
+                                  {title : "T-10.V. 하나님에 대한 부인",playlist : ["audio_104_1.mp3", "audio_104_2.mp3"]}]
+                    },
+                    {
+                        title: "제11장 하나님인가 에고인가(107~115)",
+                        sublist: ["T-11.in. 서문",
+                                  {title : "T-11.I. 부권의 선물들", playlist : ["audio_108_1.mp3", "audio_108_2.mp3"]},
+                                   "T-11.II. 치유로의 초대",
+                                  { title: "T-11.III. 어둠에서 빛으로", playlist: ["audio_110_1.mp3", "audio_110_2.mp3"]},
+                                  {title : "T-11.IV. 하나님의 아들이 받은 유산", playlist : ["audio_111_1.mp3", "audio_111_2.mp3"]},
+                                  {title : "T-11.V. 에고의 '역동성動力性'", playlist :["audio_112_1.mp3", "audio_112_2.mp3", "audio_112_3.mp3"]},
+                                  {title : "T-11.VI. 속량贖良에 눈 뜸", playlist : ["audio_113_1.mp3", "audio_113_2.mp3"]},
+                                  "T-11.VII. 실재의 조건",
+                                  { title: "T-11.VIII. 문제와 답", playlist: ["audio_115_1.mp3", "audio_115_2.mp3"]}]
+                    },
+                    {
+                        title: "제12장 성령의 교육과정(118~125)",
+                        sublist: [{title : "T-12.I. 성령의 판단", playlist: ["audio_118_1.mp3", "audio_118_2.mp3"] },
+                                  {title : "T-12.II. 하나님을 기억하는 지름길", playlist : ["audio_119_1.mp3", "audio_119_2.mp3"]},
+                                  {title : "T-12.III. 실재에 대한 투자", playlist : ["audio_120_1.mp3", "audio_120_2.mp3"]},
+                                  "T-12.IV. 구함과 찾음",
+                                  {title : "T-12.V. 온전한 교육과정", playlist : ["audio_122_1.mp3", "audio_122_2.mp3"]},
+                                  "T-12.VI. 그리스도의 비전",
+                                  {title : "T-12.VII. 내면의 성찰", playlist : ["audio_124_1.mp3", "audio_124_2.mp3", "audio_124_3.mp3"]},
+                                  { title: "T-12.VIII. 사랑을 끌어당기는 사랑",playlist: ["audio_125_1.mp3", "audio_125_2.mp3"]}]
+                    },
+                    {
+                        title: "제13장 죄 없는 세상(128~139)",
+                        sublist: ["T-13.in. 서문",
+                                  {title : "T-13.I. 무죄와 상처받을 수 없음", playlist : ["audio_129_1.mp3", "audio_129_2.mp3"]},
+                                  {title : "T-13.II. 죄 없는 하나님의 아들", playlist : ["audio_130_1.mp3", "audio_130_2.mp3"]},
+                                  {title : "T-13.III. 속량에 대한 두려움", playlist : ["audio_131_1.mp3", "audio_131_2.mp3"]},
+                                  {title : "T-13.IV. 시간의 기능", playlist: ["audio_132_1.mp3", "audio_132_2.mp3"]},
+                                  {title : "T-13.V. 두 감정", playlist : ["audio_133_1.mp3", "audio_133_2.mp3"]},
+                                  { title: "T-13.VI. 현재의 발견", playlist: ["audio_134_1.mp3", "audio_134_2.mp3"] },
+                                  { title: "T-13.VII. 실재세상을 얻음", playlist: ["audio_135_1.mp3", "audio_135_2.mp3"] },
+                                  {title : "T-13.VIII. 지각에서 지식으로", playlist : ["audio_136_1.mp3", "audio_136_2.mp3"]},
+                                  {title : "T-13.IX. 죄책의 구름", playlist : ["audio_137_1.mp3", "audio_137_2.mp3"]},
+                                  {title : "T-13.X. 죄책감에서의 해방", playlist : ["audio_138_1.mp3", "audio_138_2.mp3"]},
+                                  {title : "T-13.XI. 천국의 평화",playlist : ["audio_139_1.mp3", "audio_139_2.mp3"]}]
+                    },
+                    {
+                        title: "제14장 진리의 가르침(142~153)",
+                        sublist: ["T-14.in. 서문", "T-14.I. 배움의 조건",
+                                  {title : "T-14.II. 행복한 학습자", playlist : ["audio_144_1.mp3", "audio_144_2.mp3"]},
+                                  {title : "T-14.III. 죄책감을 느끼지 않겠다는 결정", playlist : ["audio_145_1.mp3", "audio_145_2.mp3", "audio_145_3.mp3"]},
+                                  {title : "T-14.IV. 속죄에서 네가 맡은 역할", playlist : ["audio_146_1.mp3", "audio_146_2.mp3"]},
+                                  {title : "T-14.V. 속죄의 원圓", playlist : ["audio_147_1.mp3", "audio_147_2.mp3"]},
+                                  {title : "T-14.VI. 소통의 빛", playlist : ["audio_148_1.mp3", "audio_148_2.mp3"]},
+                                   "T-14.VII. 성령과 공유하는 지각", "T-14.VIII. 거룩한 만남의 장소",
+                                  {title : "T-14.IX. 거룩함의 반영", playlist : ["audio_151_1.mp3", "audio_151_2.mp3"]},
+                                  {title : "T-14.X. 기적의 동등함", playlist : ["audio_152_1.mp3", "audio_152_2.mp3"]},
+                                  {title : "T-14.XI. 진리에 대한 검증", playlist: ["audio_153_1.mp3", "audio_153_2.mp3"]}]
+                    },
+                    {
+                        title: "제15장 거룩한 순간(156~166)",
+                        sublist: [{title : "T-15.I. 시간을 사용하는 두 가지 방법", playlist : ["audio_156_1.mp3", "audio_156_2.mp3", "audio_156_3.mp3"]},
+                                  "T-15.II. 의심의 종말",
+                                  {title : "T-15.III. 왜소함과 장대함", playlist : ["audio_158_1.mp3", "audio_158_2.mp3"]},
+                                  {title : "T-15.IV. 거룩한 순간을 연습하기", playlist : ["audio_159_1.mp3", "audio_159_2.mp3"]},
+                                  {title : "T-15.V. 거룩한 순간과 특별한 관계", playlist : ["audio_160_1.mp3", "audio_160_2.mp3"]},
+                                  {title : "T-15.VI. 거룩한 순간과 하나님의 법", playlist : ["audio_161_1.mp3", "audio_161_2.mp3"]},
+                                  {title : "T-15.VII. 불필요한 희생", playlist : ["audio_162_1.mp3", "audio_162_2.mp3"]},
+                                   "T-15.VIII. 유일한 실재 관계", "T-15.IX. 거룩한 순간과 하나님의 끌어당김",
+                                  {title : "T-15.X. 거듭남의 시간", playlist : ["audio_165_1.mp3", "audio_165_2.mp3"]},
+                                  {title : "T-15.XI. 희생의 종말인 성탄절", playlist : ["audio_166_1.mp3", "audio_166_2.mp3"]}]
+                    },
+                    {
+                        title: "제16장 허상에 대한 용서(169~175)",
+                        sublist: ["T-16.I. 진정한 공감",
+                                  {title : "T-16.II. 거룩함의 권능", playlist : ["audio_170_1.mp3", "audio_170_2.mp3"]},
+                                  {title : "T-16.III. 가르침의 상급賞給", playlist : ["audio_172_1.mp3", "audio_171_2.mp3"]},
+                                  {title : "T-16.IV. 사랑의 실재와 허상", playlist: ["audio_172_1.mp3", "audio_172_2.mp3"] },
+                                  {title : "T-16.V. 완성을 위한 선택", playlist : ["audio_173_1.mp3", "audio_173_2.mp3", "audio_173_3.mp3"]},
+                                  {title : "T-16.VI. 실재세상을 건너는 다리", playlist : ["audio_174_1.mp3", "audio_174_2.mp3"]},
+                                  {title : "T-16.VII. 허상의 종말" , playlist : ["audio_175_1.mp3", "audio_175_2.mp3"]}]
+                    },
+                    {
+                        title: "제17장 용서와 거룩한 관계(178~185)",
+                        sublist: ["T-17.I. 환상을 진리로 가져오기",
+                                  {title : "T-17.II. 용서받은 세상", playlist : ["audio_179_1.mp3", "audio_179_2.mp3"]},
+                                  {title : "T-17.III. 과거의 그림자",playlist : ["audio_180_1.mp3", "audio_180_2.mp3"]},
+                                  {title : "T-17.IV. 두 그림", playlist : ["audio_181_1.mp3", "audio_181_2.mp3"]},
+                                  {title : "T-17.V. 치유된 관계", playlist : ["audio_182_1.mp3", "audio_182_2.mp3", "audio_182_3.mp3"]},
+                                  "T-17.VI. 목표 설정",
+                                  {title : "T-17.VII. 믿음의 요청", playlist : ["audio_184_1.mp3", "audio_184_2.mp3"]},
+                                   "T-17.VIII. 평화의 조건"]
+                    },
+                    {
+                        title: "제18장 꿈의 종결(188~196)",
+                        sublist: [{title : "T-18.I. 실재의 대체", playlist : ["audio_188_1.mp3", "audio_188_2.mp3"]},
+                                  {title : "T-18.II. 꿈의 기반", playlist : ["audio_189_1.mp3", "audio_189_2.mp3"]},
+                                  {title : "T-18.III. 꿈속의 빛", playlist : ["audio_190_1.mp3", "audio_190_2.mp3"]},
+                                  {title : "T-18.IV. 작은 용의", playlist : ["audio_191_1.mp3", "audio_191_2.mp3"]},
+                                  "T-18.V. 행복한 꿈",
+                                  {title : "T-18.VI. 몸을 넘어서", playlist: ["audio_193_1.mp3", "audio_193_2.mp3"] },
+                                  {title : "T-18.VII. 나는 아무것도 할 필요가 없다", playlist: ["audio_194_1.mp3", "audio_194_2.mp3"]},
+                                  {title : "T-18.VIII. 작은 동산", playlist : ["audio_195_1.mp3", "audio_195_2.mp3"]},
+                                  {title : "T-18.IX. 두 세상",playlist : ["audio_196_1.mp3", "audio_196_2.mp3"]}]
+                    },
+                    {
+                        title: "제19장 평화의 달성(199~210)",
+                        sublist: [{title : "T-19.I. 치유와 믿음", playlist : ["audio_199_1.mp3", "audio_199_2.mp3", "audio_199_3.mp3"]},
+                                  {title : "T-19.II. 죄와 오류", playlist : ["audio_200_1.mp3", "audio_200_2.mp3"]},
+                                  {title : "T-19.III. 죄의 비실재성", playlist : ["audio_201_1.mp3", "audio_201_2.mp3"]},
+                                  "T-19.IV. 평화를 가로막는 장애",
+                                  {title : "T-19.IV.A. 첫 번째 장애: 평화를 없애려는 열망", playlist : ["audio_203_1.mp3", "audio_203_2.mp3"]},
+                                  {title : "i. 죄책의 매력", playlist : ["audio_204_1.mp3", "audio_204_2.mp3", "audio_204_3.mp3"]},
+                                  {title : "T-19.IV.B. 두 번째 장애: 몸은 몸이 제공하는 것 때문에 가치 있다는 믿음", playlist : ["audio_205_1.mp3", "audio_205_2.mp3"]},
+                                  {title : "i. 고통의 매력", playlist : ["audio_206_1.mp3", "audio_206_2.mp3", "audio_206_3.mp3"]},
+                                  "T-19.IV.C. 세 번째 장애: 죽음의 매력",
+                                  {title : "i. 썩지 않는 몸", playlist : ["audio_208_1.mp3", "audio_208_2.mp3"]},
+                                  "T-19.IV.D. 네 번째 장애: 하나님에 대한 두려움",
+                                  {title : "i. 장막을 거둠", playlist : ["audio_210_1.mp3", "audio_210_2.mp3", "audio_210_3.mp3"]}]
+                    },
+                    {
+                        title: "제20장 거룩함의 비전(213~220)",
+                        sublist: ["T-20.I. 거룩한 주간",
+                                  {title : "T-20.II. 백합 선물", playlist : ["audio_214_1.mp3", "audio_214_2.mp3"]},
+                                  {title : "T-20.III. 조정으로서의 죄", playlist : ["audio_215_1.mp3", "audio_215_2.mp3"]},
+                                  {title : "T-20.IV. 방주에 오름", playlist : ["audio_216_1.mp3", "audio_216_2.mp3"]},
+                                  {title : "T-20.V. 영원을 알리는 전령", playlist : ["audio_217_1.mp3", "audio_217_2.mp3"]},
+                                  {title : "T-20.VI. 성령의 사원", playlist : ["audio_218_1.mp3", "audio_218_2.mp3"]},
+                                  {title : "T-20.VII. 수단과 목적의 일치", playlist : ["audio_219_1.mp3", "audio_219_2.mp3"]},
+                                  {title : "T-20.VIII. 무죄를 보는 비전", playlist: ["audio_220_1.mp3", "audio_220_2.mp3"] }]
+                    },
+                    {
+                        title: "제21장 이성과 지각(223~231)",
+                        sublist: ["T-21.in. 서문",
+                                  {title : "T-21.I. 잊혀진 노래", playlist: ["audio_224_1.mp3", "audio_224_2.mp3"]},
+                                  {title : "T-21.II. 보는 것에 대한 책임", playlist : ["audio_225_1.mp3", "audio_225_2.mp3"]},
+                                  {title : "T-21.III. 믿음과 신념과 비전", playlist: ["audio_226_1.mp3", "audio_226_2.mp3", "audio_226_3.mp3"] },
+                                  {title : "T-21.IV. 내면을 보는 두려움", playlist : ["audio_227_1.mp3", "audio_227_2.mp3"]},
+                                  {title : "T-21.V. 이성의 기능", playlist : ["audio_228_1.mp3", "audio_228_2.mp3"]},
+                                  {title : "T-21.VI. 이성과 정신이상", playlist : ["audio_229_1.mp3", "audio_229_2.mp3"]},
+                                  {title : "T-21.VII. 대답되지 않은 마지막 질문", playlist : ["audio_230_1.mp3", "audio_230_2.mp3"]},
+                                  "T-21.VIII. 내면의 변화"]
+                    },
+                    {
+                        title: "제22장 구원과 거룩한 관계(234~240)",
+                        sublist: ["T-22.in. 서문",
+                                  {title : "T-22.I. 거룩한 관계의 메시지", playlist : ["audio_235_1.mp3", "audio_235_2.mp3"]},
+                                  {title : "T-22.II. 형제의 무죄", playlist : ["audio_236_1.mp3", "audio_236_2.mp3"]},
+                                  {title : "T-22.III. 오류의 여러 형태와 이성", playlist : ["audio_237_1.mp3", "audio_237_2.mp3"]},
+                                  "T-22.IV. 갈림길", "T-22.V. 약함과 방어",
+                                  {title : "T-22.VI. 거룩한 관계의 빛", playlist : ["audio_240_1.mp3", "audio_240_2.mp3", "audio_240_3.mp3"]}]
+                    },
+                    {
+                        title: "제23장 자신과의 전쟁(243~247)",
+                        sublist: ["T-23.in. 서문",
+                                  {title : "T-23.I. 양립할 수 없는 신념", playlist : ["audio_244_1.mp3", "audio_244_2.mp3"]},
+                                  {title : "T-23.II. 혼돈의 법", playlist : ["audio_245_1.mp3", "audio_245_2.mp3", "audio_245_3.mp3", "audio_245_4.mp3"]},
+                                  "T-23.III. 타협 없는 구원",
+                                  {title : "T-23.IV. 전쟁터 위에서", playlist : ["audio_247_1.mp3", "audio_247_2.mp3"]}]
+                    },
+                    {
+                        title: "제24장 특별함의 목적(250~257)",
+                        sublist: ["T-24.in. 서문",
+                                  {title : "T-24.I. 사랑의 대체인 특별함", playlist : ["audio_251_1.mp3", "audio_251_2.mp3"]},
+                                  {title : "T-24.II. 특별함의 배반", playlist : ["audio_252_1.mp3", "audio_252_2.mp3"]},
+                                  {title : "T-24.III. 특별함의 용서", playlist : ["audio_253_1.mp3", "audio_253_2.mp3"]},
+                                  "T-24.IV. 특별함과 죄없음",
+                                  {title : "T-24.V. 네 안의 그리스도", playlist : ["audio_255_1.mp3", "audio_255_2.mp3"]},
+                                  {title : "T-24.VI. 두려움으로부터의 구원", playlist : ["audio_256_1.mp3", "audio_256_2.mp3"]},
+                                  {title : "T-24.VII. 만남의 장소", playlist : ["audio_257_1.mp3", "audio_257_2.mp3"]}]
+                    },
+                    {
+                        title: "제25장 하나님의 정의正義(260~269)",
+                        sublist: ["T-25.in. 서문", "T-25.I. 진리로의 연결 고리",
+                                  {title : "T-25.II. 어둠에서 건져내는 구원자", playlist : ["audio_263_1.mp3", "audio_263_2.mp3"]},
+                                  {title : "T-25.III. 지각과 선택", playlist : ["audio_263_1.mp3", "audio_263_2.mp3"]},
+                                  "T-25.IV. 네가 가져오는 빛", "T-25.V. 무죄 상태",
+                                  {title : "T-25.VI. 단일한 기능", playlist : ["audio_266_1.mp3", "audio_266_2.mp3"]},
+                                  {title : "T-25.VII. 구원의 반석", playlist : ["audio_267_1.mp3", "audio_267_2.mp3"]},
+                                  {title : "T-25.VIII. 사랑으로 돌아온 정의", playlist : ["audio_268_1.mp3", "audio_268_2.mp3"]},
+                                  {title : "T-25.IX. 천국의 정의正義", playlist : ["audio_269_1.mp3", "audio_269_2.mp3"]}]
+                    },
+                    {
+                        title: "제26장 변환(272~281)",
+                        sublist: [{title : "T-26.I. 하나님의 '희생'", playlist : ["audio_272_1.mp3", "audio_272_2.mp3"]},
+                                  {title : "T-26.II. 수많은 형태 그리고 단 하나의 교정", playlist: ["audio_273_1.mp3", "audio_273_2.mp3"]},
+                                  "T-26.III. 접경지대", "T-26.IV. 죄가 떠난 자리",
+                                  {title : "T-26.V. 작은 방해물", playlist : ["audio_276_1.mp3", "audio_276_2.mp3"]},
+                                  "T-26.VI. 정해진 친구",
+                                  {title : "T-26.VII. 치유의 법칙", playlist : ["audio_278_1.mp3", "audio_278_2.mp3", "audio_278_3.mp3"]},
+                                  {title : "T-26.VIII. 즉시 오는 구원", playlist : ["audio_279_1.mp3", "audio_279_2.mp3"]},
+                                  {title : "T-26.IX. 그들이 왔으므로", playlist : ["audio_280_1.mp3", "audio_280_2.mp3"]},
+                                  "T-26.X. 불의의 종말"]
+                    },
+                    {
+                        title: "제27장 꿈의 치유(284~291)",
+                        sublist: [{ title: "T-27.I. 십자가 그림", playlist: ["audio_284_1.mp3", "audio_284_2.mp3"] },
+                                  {title : "T-27.II. 치유에 대한 두려움", playlist : ["audio_285_1.mp3", "audio_285_2.mp3", "audio_285_3.mp3"]},
+                                  "T-27.III. 모든 상징 너머", "T-27.IV. 고요한 답",
+                                  {title : "T-27.V. 치유의 모범", playlist : ["audio_288_1.mp3", "audio_288_2.mp3"]},
+                                  {title : "T-27.VI. 죄의 증인들", playlist : ["audio_289_1.mp3", "audio_289_2.mp3"]},
+                                  {title : "T-27.VII. 꿈꾸는 자", playlist: ["audio_290_1.mp3", "audio_290_2.mp3"]},
+                                  {title : "T-27.VIII. 꿈의 '주인공'", playlist : ["audio_291_1.mp3", "audio_291_2.mp3"]}]
+                    },
+                    {
+                        title: "제28장 두려움의 해제(294~300)",
+                        sublist: [{title : "T-28.I. 현재의 기억", playlist: ["audio_294_1.mp3", "audio_294_2.mp3"]},
+                                  {title : "T-28.II. 결과와 원인의 역전", playlist : ["audio_295_1.mp3", "audio_295_2.mp3"]},
+                                  {title : "T-28.III. 결합하기로 동의함", playlist : ["audio_296_1.mp3", "audio_296_2.mp3"]},
+                                  {title : "T-28.IV. 더 위대한 결합", playlist : ["audio_297_1.mp3", "audio_297_2.mp3"]},
+                                  {title :"T-28.V. 두려운 꿈의 대체자", playlist : ["audio_298_1.mp3", "audio_298_2.mp3"]},
+                                  "T-28.VI. 비밀 맹세", "T-28.VII. 안전의 방주"]
+                    },
+                    {
+                        title: "제29장 깨어남(303~311)",
+                        sublist: [{title : "T-29.I. 간격을 메움", playlist : ["audio_303_1.mp3", "audio_303_2.mp3"]},
+                                  {title : "T-29.II. 손님이 오심", playlist : ["audio_304_1.mp3", "audio_304_2.mp3"]},
+                                  "T-29.III. 하나님의 증인", "T-29.IV. 꿈의 역할",
+                                  {title : "T-29.V. 변함없는 처소", playlist : ["audio_307_1.mp3", "audio_307_2.mp3"]},
+                                  "T-29.VI. 용서와 시간의 종말",
+                                  {title : "T-29.VII. 바깥에서 찾지 말라", playlist : ["audio_309_1.mp3", "audio_309_2.mp3"]},
+                                  {title : "T-29.VIII. 적그리스도", playlist : ["audio_310_1.mp3", "audio_310_2.mp3"]},
+                                  {title : "T-29.IX. 용서의 꿈", playlist : ["audio_311_1.mp3", "audio_311_2.mp3"]}]
+                    },
+                    {
+                        title: "제30장 새로운 시작(314~322)",
+                        sublist: ["T-30.in. 서문",
+                                  {title : "T-30.I. 결정 규칙", playlist: ["audio_315_1.mp3", "audio_314_2.mp3"] },
+                                  "T-30.II. 의지의 자유",
+                                  {title : "T-30.III. 모든 우상 너머", playlist : ["audio_317_1.mp3", "audio_317_2.mp3"]},
+                                  {title : "T-30.IV. 허상 뒤의 진실", playlist : ["audio_318_1.mp3", "audio_318_2.mp3"]},
+                                  {title : "T-30.V. 유일한 목적", playlist : ["audio_319_1.mp3", "audio_319_2.mp3"]},
+                                  {title : "T-30.VI. 용서의 정당성", playlist : ["audio_320_1.mp3", "audio_320_2.mp3"]},
+                                  "T-30.VII. 새로운 해석", "T-30.VIII. 변함없는 실재"]
+                    },
+                    {
+                        title: "제31장 마지막 비전(325~332)",
+                        sublist: [{title : "T-31.I. 구원의 단순성", playlist : ["audio_325_1.mp3", "audio_325_2.mp3"]},
+                                  {title : "T-31.II. 그리스도와의 동행", playlist : ["audio_326_1.mp3", "audio_326_2.mp3"]},
+                                  "T-31.III. 자신을 고소하는 자",
+                                  {title : "T-31.IV. 진정한 대안", playlist: ["audio_328_1.mp3", "audio_328_2.mp3"]},
+                                  {title :"T-31.V. 자아개념 대 자아", playlist: ["audio_329_1.mp3", "audio_329_2.mp3"]},
+                                  "T-31.VI. 영을 인식함",
+                                  { title:"T-31.VII. 구원자의 비전", playlist: ["audio_331_1.mp3", "audio_331_2.mp3"]},
+                                  {title : "T-31.VIII. 다시 선택하라", playlist: ["audio_332_1.mp3","audio_332_2.mp3"]}]
+                    }
+                ]
+            },
+            {
+                title: "연습서 1부",
+                sublist: ["연습서 서문", "1~20과", "21~40과", "41~60과", "61~80과", "81~100과", "101~120과", "121~140과", "141~160과", "161~180과", "181~200과", "201~220과"]
+            },
+            {
+                title: "연습서 2부",
+                sublist: ["221~240과", "241~260과", "261~280과", "281~300과", "301~320과", "321~340과", "341~360과", "361~365과", "맺음말"]
+            },
+            {
+                title: "부록",
+                sublist: [
+                    {
+                        title: "교사용 지침서",
+                        sublist: ["서문", "1. 하나님의 교사는 누구인가?", "2. 그들의 학생은 누구인가?", "3. 교육 수준이란 무엇인가?", "4. 하나님 교사의 특성은 무엇인가?", { title: "5. 치유는 어떻게 이루어지는가?", sublist: ["I. 지각된 병의 목적", "II. 지각의 변화", "III. 하나님 교사의 역할"] }, "6. 치유는 확실한가?", "7. 치유는 반복되어야 하는가?", "8. 어떻게 해야 난이도를 지각하지 않을 수 있을까?", "9. 하나님의 교사에게 생활 환경의 변화가 요구되는가?", "10. 어떻게 판단을 포기하는가?", "11. 이 세상에서 어떻게 평화가 가능한가?", "12. 세상을 구원하려면 하나님의 교사는 몇 명이 필요한가?", "13. 희생의 진정한 의미는 무엇인가?", "14. 세상은 어떻게 끝나는가?", "15. 최후에는 모두가 심판을 받는가?", "16. 하나님의 교사는 어떻게 하루를 보내야 하는가?", "17. 하나님의 교사는 마술적인 생각을 어떻게 다루는가?", "18. 교정은 어떻게 이루어지는가?", "19. 정의란 무엇인가?", "20. 하나님의 평화란 무엇인가?", "21. 말은 치유에서 어떤 역할을 하는가?", "22. 치유와 속죄는 어떤 관련이 있는가?", "23. 예수는 치유에서 특별한 위치에 있는가?", "24. 환생은 있는가?", "25. '초'능력은 바람직한가?", "26. 하나님께 직접 도달할 수 있는가?", "27. 죽음이란 무엇인가?", "28. 부활이란 무엇인가?", "29. 기타"]
+                    },
+                    {
+                        title: "용어 해설",
+                        sublist: ["서문", "1. 마음 - 영", "2. 에고와 기적", "3. 용서와 그리스도의 얼굴", "4. 참된 지각과 지식", "5. 예수 - 그리스도", "6. 성령", "맺음말"]
+                    },
+                    {
+                        title: "심리치료",
+                        sublist: ["서문", "1. 심리치료의 목적", { title: "2. 심리치료의 과정", sublist: ["서문", "I. 심리치료의 한계", "II. 심리치료에서 종교의 위치", "III. 심리치료사의 역할", "IV. 병의 경과", "V. 치유의 과정", "VI. 치유의 정의定義", "VII. 환자와 치료사의 이상적인 관계"] }, { title: "3. 심리치료의 실행", sublist: ["I. 환자의 선정", "II. 심리치료는 전문직인가?", "III. 지불 문제"] }]
+                    },
+                    {
+                        title: "기도의 노래",
+                        sublist: ["서문", { title: "1. 기도", sublist: ["서문", "I. 진정한 기도", "II. 기도의 사다리", "III. 다른 사람을 위한 기도", "IV. 다른 사람과 함께 드리는 기도", "V. 사다리의 끝"] }, { title: "2. 용서", sublist: ["서문", "I. 너 자신을 용서하기", "II. 파괴를 위한 용서", "III. 구원을 위한 용서"] }, { title: "3. 치유", sublist: ["서문", "I. 질병의 원인", "II. 거짓 치유와 진정한 치유", "III. 분리 대 결합", "IV. 치유의 거룩함"] }]
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 3. 기존 audio_1, audio_2 ... ID 체계 100% 보존하면서 구조화
+        // =========================================================================
+        let allChapters = [];
+        let generalChapters = [];
+        let workbookChapters = [];
+        let textbookChapters = [];
+        let sectionsMap = {};
+
+        function buildDataModel() {
+            let globalIndex = 1;
+            const getNextIndex = () => globalIndex++;
+
+            tocData.forEach(sec => {
+                const sectionName = sec.title;
+                sectionsMap[sectionName] = [];
+
+                sec.sublist.forEach(subItem => {
+                    const subId = `audio_${getNextIndex()}`;
+                    const isObj = typeof subItem === 'object' && subItem !== null && !Array.isArray(subItem);
+                    const rawTitle = isObj ? subItem.title : subItem;
+                    const rangeMatch = typeof rawTitle === 'string' ? rawTitle.match(/(\d+)(?:과)?\s*~\s*(\d+)과/) : null;
+
+                    if (isObj && subItem.sublist) {
+                        const group = {
+                            title: rawTitle.replace(/\([^)]*\)/, '').trim(),
+                            items: []
+                        };
+                        const allPlayId = `audio_${getNextIndex()}`;
+                        const allPlayObj = {
+                            id: allPlayId,
+                            title: `${rawTitle} (전체 듣기)`,
+                            shortTitle: "전체 듣기",
+                            playlist: subItem.playlist || null,
+                            audioFile: subItem.playlist ? null : `${allPlayId}.mp3`,
+                            section: sectionName,
+                            groupTitle: group.title,
+                            isAllPlay: true
+                        };
+                        allChapters.push(allPlayObj);
+                        group.items.push(allPlayObj);
+
+                        subItem.sublist.forEach(nestedItem => {
+                            if (typeof nestedItem === 'object' && nestedItem !== null && nestedItem.sublist) {
+                                const deepAllId = `audio_${getNextIndex()}`;
+                                const deepAllObj = {
+                                    id: deepAllId,
+                                    title: `${nestedItem.title} (전체 듣기)`,
+                                    shortTitle: `${nestedItem.title} (전체)`,
+                                    playlist: nestedItem.playlist || null,
+                                    audioFile: nestedItem.playlist ? null : `${deepAllId}.mp3`,
+                                    section: sectionName,
+                                    groupTitle: group.title,
+                                    isAllPlay: true
+                                };
+                                allChapters.push(deepAllObj);
+                                group.items.push(deepAllObj);
+
+                                nestedItem.sublist.forEach(deepItem => {
+                                    const dId = `audio_${getNextIndex()}`;
+                                    const dTitle = typeof deepItem === 'object' ? deepItem.title : deepItem;
+                                    const dObj = {
+                                        id: dId,
+                                        title: `${rawTitle} > ${nestedItem.title} > ${dTitle}`,
+                                        shortTitle: dTitle,
+                                        playlist: (typeof deepItem === 'object' && deepItem.playlist) ? deepItem.playlist : null,
+                                        audioFile: (typeof deepItem === 'object' && deepItem.playlist) ? null : `${dId}.mp3`,
+                                        section: sectionName,
+                                        groupTitle: group.title
+                                    };
+                                    allChapters.push(dObj);
+                                    group.items.push(dObj);
+                                });
+                            } else {
+                                const dId = `audio_${getNextIndex()}`;
+                                const dTitle = typeof nestedItem === 'object' ? nestedItem.title : nestedItem;
+                                const dObj = {
+                                    id: dId,
+                                    title: `${rawTitle} > ${dTitle}`,
+                                    shortTitle: dTitle,
+                                    playlist: (typeof nestedItem === 'object' && nestedItem.playlist) ? nestedItem.playlist : null,
+                                    audioFile: (typeof nestedItem === 'object' && nestedItem.playlist) ? null : `${dId}.mp3`,
+                                    section: sectionName,
+                                    groupTitle: group.title
+                                };
+                                allChapters.push(dObj);
+                                group.items.push(dObj);
+                            }
+                        });
+                        sectionsMap[sectionName].push(group);
+                    } else if (rangeMatch) {
+                        const startNum = parseInt(rangeMatch[1], 10);
+                        const endNum = parseInt(rangeMatch[2], 10);
+                        const formattedTitle = rawTitle.replace(/^(\d+)~(\d+)과$/, "$1과~$2과");
+                        const group = { title: formattedTitle, items: [] };
+
+                        for (let i = startNum; i <= endNum; i++) {
+                            let preItems = [];
+                            if (rawTitle === "41~60과" && i === 51) preItems.push("복습 1 서문");
+                            if (rawTitle === "81~100과" && i === 81) preItems.push("복습 2 서문");
+                            if (rawTitle === "101~120과" && i === 111) preItems.push("복습 3 서문");
+                            if (rawTitle === "141~160과" && i === 141) preItems.push("복습 4 서문");
+                            if (rawTitle === "161~180과" && i === 171) preItems.push("복습 5 서문");
+                            if (rawTitle === "181~200과" && i === 181) preItems.push("연습서 181~200 서문");
+                            if (rawTitle === "201~220과" && i === 201) preItems.push("복습 6 서문");
+                            if (rawTitle === "221~240과" && i === 221) { preItems.push("2부 서문"); preItems.push("1. 용서란 무엇인가? (221~230과 주제)"); }
+                            if (rawTitle === "221~240과" && i === 231) preItems.push("2. 구원이란 무엇인가? (231~240과 주제)");
+                            if (rawTitle === "241~260과" && i === 241) preItems.push("3. 세상이란 무엇인가? (241~250과 주제)");
+                            if (rawTitle === "241~260과" && i === 251) preItems.push("4. 죄란 무엇인가? (251~260과 주제)");
+                            if (rawTitle === "261~280과" && i === 261) preItems.push("5. 육체란 무엇인가? (261~270과 주제)");
+                            if (rawTitle === "261~280과" && i === 271) preItems.push("6. 그리스도란 무엇인가? (271~280과 주제)");
+                            if (rawTitle === "281~300과" && i === 281) preItems.push("7. 성령이란 무엇인가 (연습서281~290과)");
+                            if (rawTitle === "281~300과" && i === 291) preItems.push("8. 실재세상이란 무엇인가? (291~300과 주제)");
+                            if (rawTitle === "301~320과" && i === 301) preItems.push("9. 재림이란 무엇인가? (301~310과 주제)");
+                            if (rawTitle === "301~320과" && i === 311) preItems.push("10. 최후의 심판은 무엇인가? (311~320과 주제)");
+                            if (rawTitle === "321~340과" && i === 321) preItems.push("11. 창조물이란 무엇인가? (321~330과 주제)");
+                            if (rawTitle === "321~340과" && i === 331) preItems.push("12. 에고란 무엇인가? (331~340과 주제)");
+                            if (rawTitle === "341~360과" && i === 341) preItems.push("13. 기적이란 무엇인가? (341~350과 주제)");
+                            if (rawTitle === "341~360과" && i === 351) preItems.push("14. 나는 무엇인가? (351~360과 주제)");
+                            if (rawTitle === "361~365과" && i === 361) preItems.push("마지막과 서문");
+
+                            preItems.forEach(pTitle => {
+                                const pId = `audio_${getNextIndex()}`;
+                                const pObj = { id: pId, title: pTitle, shortTitle: pTitle, audioFile: `${pId}.mp3`, section: sectionName, groupTitle: group.title };
+                                allChapters.push(pObj);
+                                group.items.push(pObj);
+                            });
+
+                            if (i >= 362 && i <= 365) continue;
+                            const lessonTitle = i === 361 ? "제361과~365과" : `제${i}과`;
+                            const lessonId = `audio_${getNextIndex()}`;
+                            const isDual = [72,73,75,76,78,79].includes(i);
+                            const lObj = {
+                                id: lessonId,
+                                title: lessonTitle,
+                                shortTitle: lessonTitle,
+                                playlist: isDual ? [`${lessonId}_1.mp3`, `${lessonId}_2.mp3`] : null,
+                                audioFile: isDual ? null : `${lessonId}.mp3`,
+                                section: sectionName,
+                                groupTitle: group.title
+                            };
+                            allChapters.push(lObj);
+                            group.items.push(lObj);
+                        }
+                        sectionsMap[sectionName].push(group);
+                    } else {
+                        const singleObj = {
+                            id: subId,
+                            title: rawTitle,
+                            shortTitle: rawTitle,
+                            playlist: (isObj && subItem.playlist) ? subItem.playlist : null,
+                            audioFile: (isObj && subItem.playlist) ? null : `${subId}.mp3`,
+                            section: sectionName,
+                            groupTitle: rawTitle
+                        };
+                        allChapters.push(singleObj);
+                        sectionsMap[sectionName].push({
+                            title: rawTitle,
+                            items: [singleObj]
+                        });
+                    }
+                });
+            });
+
+            allChapters.forEach(ch => {
+                if (ch.section === "연습서 1부" || ch.section === "연습서 2부") {
+                    workbookChapters.push(ch);
+                } else {
+                    generalChapters.push(ch);
+                    if (ch.section === "교과서") textbookChapters.push(ch);
+                }
+            });
+        }
+
+        // =========================================================================
+        // 4. UI 상태 관리
+        // =========================================================================
+        let activeSection = "교과서";
+        let activeGroupIdx = 0;
+        let currentOpenedReadId = null;
+        let playingChapterId = null;
+        let currentPlaylist = [];
+        let currentPlaylistIndex = 0;
+        let activeGeminiType = 'general';
+
+        const readAudioPlayer = document.getElementById('read-audio-player');
+        const playBtnEl = document.getElementById('audio-play-btn');
+        const pauseBtnEl = document.getElementById('audio-pause-btn');
+        const stopBtnEl = document.getElementById('audio-stop-btn');
+        const prevTrackBtnEl = document.getElementById('audio-prev-track-btn');
+        const nextTrackBtnEl = document.getElementById('audio-next-track-btn');
+        const backwardBtnEl = document.getElementById('audio-backward-btn');
+        const forwardBtnEl = document.getElementById('audio-forward-btn');
+        const currentTimeEl = document.getElementById('audio-current-time');
+        const durationEl = document.getElementById('audio-duration');
+        const progressBarEl = document.getElementById('audio-progress-bar');
+        const progressSliderEl = document.getElementById('audio-progress-slider');
+        const playerStatusText = document.getElementById('player-status-text');
+        const returnAudioBtn = document.getElementById('return-audio-btn');
+
+        function renderDarkCardBar() {
+            const bar = document.getElementById('dark-card-bar');
+            bar.innerHTML = '';
+            bar.className = 'dark-card-bar';
+            if (activeSection === '연습서 1부') bar.classList.add('theme-wb1');
+            else if (activeSection === '연습서 2부') bar.classList.add('theme-wb2');
+            else if (activeSection === '부록') bar.classList.add('theme-appendix');
+
+            const groups = sectionsMap[activeSection] || [];
+            groups.forEach((grp, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'chapter-card' + (idx === activeGroupIdx ? ' active' : '');
+                btn.innerHTML = `<div class="chapter-card-title">${grp.title}</div>`;
+                btn.addEventListener('click', () => {
+                    activeGroupIdx = idx;
+                    renderDarkCardBar();
+                    renderSidebarList();
+                    if (grp.items && grp.items.length > 0) {
+                        selectChapter(grp.items[0].id);
+                    }
+                });
+                bar.appendChild(btn);
+            });
+        }
+
+        function renderSidebarList() {
+            const listEl = document.getElementById('sidebar-list');
+            const titleEl = document.getElementById('sidebar-title');
+            const badgeEl = document.getElementById('sidebar-progress-badge');
+            const searchQuery = (document.getElementById('sidebar-search-input').value || '').trim().toLowerCase();
+
+            titleEl.textContent = `${activeSection} 목차`;
+
+            const groups = sectionsMap[activeSection] || [];
+            const activeGroup = groups[activeGroupIdx];
+            let itemsToShow = [];
+
+            if (searchQuery) {
+                itemsToShow = allChapters.filter(ch =>
+                    ch.section === activeSection &&
+                    (ch.title.toLowerCase().includes(searchQuery) || (ch.shortTitle && ch.shortTitle.toLowerCase().includes(searchQuery)))
+                );
+            } else if (activeGroup) {
+                itemsToShow = activeGroup.items || [];
+            }
+
+            const sectionItems = allChapters.filter(ch => ch.section === activeSection && !ch.isAllPlay);
+            const checkedCount = sectionItems.filter(ch => AppStorage.getItem(ch.id + '_checked') === 'true').length;
+            badgeEl.textContent = `완료 ${checkedCount} / ${sectionItems.length}`;
+
+            listEl.innerHTML = '';
+            if (itemsToShow.length === 0) {
+                listEl.innerHTML = '<div style="padding:20px; text-align:center; color:#94A3B8; font-size:13px;">검색 결과가 없습니다.</div>';
+                return;
+            }
+
+            const headphoneSvg = `<svg class="ui-ico" style="width:13px;height:13px;color:#475569;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`;
+
+            itemsToShow.forEach((ch, idx) => {
+                const isChecked = AppStorage.getItem(ch.id + '_checked') === 'true';
+                const row = document.createElement('div');
+                row.className = 'sidebar-item' + (ch.id === currentOpenedReadId ? ' active' : '');
+                const numStr = String(idx + 1).padStart(2, '0');
+                const titleHtml = ch.isAllPlay ? `${headphoneSvg}<span>${ch.shortTitle || ch.title}</span>` : `<span>${ch.shortTitle || ch.title}</span>`;
+                row.innerHTML = `
+                    <div class="item-num-badge">${numStr}</div>
+                    <div class="item-text-wrap">
+                        <div class="item-title">${titleHtml}</div>
+                    </div>
+                    <button type="button" class="item-status-dot ${isChecked ? 'checked' : ''}" title="완료 체크 토글"></button>
+                `;
+                row.querySelector('.item-status-dot').addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    await toggleChapterCheck(ch.id);
+                });
+                row.addEventListener('click', () => {
+                    selectChapter(ch.id);
+                    closeMobileDrawer();
+                });
+                listEl.appendChild(row);
+            });
+        }
+
+        function formatNoteContent(text) {
+            let processedText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            processedText = processedText.replace(/(["“”])([^\s"“”][^"“”]*?[^\s"“”]|[^\s"“”])(["“”])/g, '<span style="display:block; text-align:center; color:#15803D;">$1<span style="font-weight:600; font-style:italic;">$2</span>$3</span>');
+            processedText = processedText.replace(/(['‘])([^\s'‘’][^'‘’]*?[^\s'‘’]|[^\s'‘’])(['’])/g, '<span style="font-weight:600; color:#2563EB;">$1$2$3</span>');
+            processedText = processedText.replace(/([\(（])([^)）]+)([\)）])/g, '<span style="color:#15803D;">$1$2$3</span>');
+
+            return processedText.split('\n').map(line => {
+                const rawText = line.trim().replace(/<[^>]*>?/gm, '');
+                if (rawText.startsWith('##')) return `<span style="font-size:1.15em; font-weight:700;">${line.replace(/^\s*##\s*/, '')}</span>`;
+                if (rawText.startsWith('#')) return `<span style="font-size:1.08em; font-weight:700;">${line.replace(/^\s*#\s*/, '')}</span>`;
+                if (/^\s*(?:[A-Z0-9\-]+\.)+\s+/.test(rawText) || /^\s*\d+\.\s+/.test(rawText)) return `<span class="note-main-number">${line}</span>`;
+                if (/^\s*(?:\([0-9a-zA-Z]+\)|[0-9a-zA-Z]+\))\s+/.test(rawText)) return `<span class="note-sub-number">${line}</span>`;
+                return line;
+            }).join('<br>');
+        }
+
+        function formatSummaryAndPracticeText(text) {
+            let processed = text.replace(/>/g, '').replace(/</g, '&lt;');
+            return processed.split('\n').map(line => {
+                let isBullet = /^\s*\*/.test(line);
+                let isSubNum = /^\s*\d+(?:\.\d+)+/.test(line);
+                let isMainNum = /^\s*\d+\./.test(line);
+                let part = isBullet ? line.replace(/^\s*\*\s*/, '') : line;
+                part = part.replace(/\*/g, '');
+                part = part.replace(/(["“”])([^"“”]+)(["“”])/g, '<span style="color:#15803D; font-weight:600; font-style:italic;">$1$2$3</span>');
+                part = part.replace(/(['‘’])([^'‘’]+)(['‘’])/g, '<span style="color:#2563EB; font-weight:600;">$1$2$3</span>');
+                if (isBullet) part = '<span style="margin-left:8px; margin-right:6px; font-weight:bold;">•</span>' + part;
+                if (isMainNum) part = `<span style="font-weight:700; font-size:1.08em;">${part}</span>`;
+                else if (isSubNum) part = `<span style="font-weight:600; font-size:1.04em;">${part}</span>`;
+                return part;
+            }).join('<br>');
+        }
+
+        function extractStickyAndBodyNote(ch, noteText) {
+            if (!noteText) return { stickyHeadline: '', bodyText: '' };
+            const lines = noteText.split('\n');
+            const firstLine = (lines[0] || '').trim();
+            const cleanedFirst = firstLine.replace(/^#+\s*/, '').trim();
+            const chapterLabel = (ch.shortTitle || ch.title || '').trim();
+
+            const isWorkbookLesson = (ch.section === '연습서 1부' || ch.section === '연습서 2부') && /^제\d+과/.test(ch.title);
+            const isExactTitle = cleanedFirst === chapterLabel || cleanedFirst === (ch.title || '').trim();
+
+            if (isWorkbookLesson || isExactTitle) {
+                let rest = lines.slice(1);
+                while (rest.length > 0 && rest[0].trim() === '') rest.shift();
+                return {
+                    stickyHeadline: cleanedFirst || chapterLabel,
+                    bodyText: rest.join('\n')
+                };
+            }
+            return {
+                stickyHeadline: chapterLabel,
+                bodyText: noteText
+            };
+        }
+
+        function selectChapter(id, autoScrollTop = true) {
+            const ch = allChapters.find(c => c.id === id);
+            if (!ch) return;
+            currentOpenedReadId = id;
+            AppStorage.setItem("last_read_chapter_id", id);
+            AppStorage.setItem("last_active_section", ch.section);
+
+            const isChecked = AppStorage.getItem(id + '_checked') === 'true';
+            document.getElementById('reader-check-btn').classList.toggle('checked', isChecked);
+
+            const cleanText = (val) => {
+                if (!val) return '';
+                const s = String(val).trim();
+                if (!s || s === 'null' || s === 'undefined') return '';
+                return s;
+            };
+
+            const noteText = cleanText(AppStorage.getItem(id + '_note'));
+            const sumText = cleanText(AppStorage.getItem(id + '_summary'));
+            const pracText = cleanText(AppStorage.getItem(id + '_practice'));
+
+            const { stickyHeadline, bodyText } = extractStickyAndBodyNote(ch, noteText);
+            const stickyEl = document.getElementById('reader-sticky-title');
+            if (stickyHeadline) {
+                stickyEl.innerHTML = formatNoteContent(stickyHeadline);
+                stickyEl.classList.add('visible');
+                stickyEl.style.display = 'block';
+            } else {
+                stickyEl.innerHTML = '';
+                stickyEl.classList.remove('visible');
+                stickyEl.style.display = 'none';
+            }
+
+            const paneNote = document.getElementById('pane-note');
+            paneNote.innerHTML = bodyText ? formatNoteContent(bodyText) : '<div class="empty-placeholder">작성된 노트가 없습니다. <b>편집</b> 버튼을 눌러 본문을 입력하세요.</div>';
+
+            const paneSum = document.getElementById('pane-summary');
+            paneSum.innerHTML = sumText ? formatSummaryAndPracticeText(sumText) : '<div class="empty-placeholder">작성된 제미나이 정리가 없습니다.</div>';
+
+            const panePrac = document.getElementById('pane-practice');
+            panePrac.innerHTML = pracText ? formatSummaryAndPracticeText(pracText) : '<div class="empty-placeholder">작성된 나의 정리가 없습니다.</div>';
+
+            document.querySelectorAll('.subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.pane === 'pane-note'));
+            document.querySelectorAll('.reader-content-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-note'));
+            renderRelatedSection(ch);
+
+            if (playingChapterId !== id) {
+                loadAudio(id);
+            }
+            if (autoScrollTop) {
+                document.getElementById('reader-body').scrollTop = 0;
+            }
+            renderSidebarList();
+        }
+
+        function renderRelatedSection(ch) {
+            const relSec = document.getElementById('read-related-section');
+            const relList = document.getElementById('related-list');
+            relList.innerHTML = '';
+            returnAudioBtn.style.display = 'none';
+
+            if (ch.section === '연습서 1부' || ch.section === '연습서 2부') {
+                const relIds = [AppStorage.getItem(ch.id + '_rel1'), AppStorage.getItem(ch.id + '_rel2'), AppStorage.getItem(ch.id + '_rel3')].filter(Boolean);
+                if (relIds.length > 0) {
+                    relSec.style.display = 'block';
+                    relIds.forEach(relId => {
+                        const target = allChapters.find(c => c.id === relId);
+                        if (!target) return;
+                        const div = document.createElement('div');
+                        div.className = 'related-item';
+                        div.innerHTML = `
+                            <span class="related-title-text">${target.title}</span>
+                            <button type="button" class="map-btn map-btn--play" style="width:34px; height:34px; border-radius:10px;">
+                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>
+                            </button>
+                        `;
+                        div.querySelector('.related-title-text').addEventListener('click', () => {
+                            openRelatedModal(target);
+                        });
+                        div.querySelector('button').addEventListener('click', () => {
+                            loadAudio(target.id);
+                            playCurrentAudio();
+                            returnAudioBtn.style.display = 'inline-block';
+                        });
+                        relList.appendChild(div);
+                    });
+                    return;
+                }
+            }
+            relSec.style.display = 'none';
+        }
+
+        let currentRelatedChapter = null;
+        let relPlaylist = [];
+        let relPlaylistIdx = 0;
+
+        function loadRelatedAudio(target) {
+            const player = document.getElementById('rel-audio-player');
+            player.pause();
+            if (target && target.playlist && target.playlist.length > 0) {
+                relPlaylist = target.playlist;
+                relPlaylistIdx = 0;
+                player.src = `audio/${relPlaylist[0]}`;
+            } else if (target && target.audioFile) {
+                relPlaylist = [target.audioFile];
+                relPlaylistIdx = 0;
+                player.src = `audio/${target.audioFile}`;
+            } else {
+                relPlaylist = [];
+                player.src = '';
+            }
+            document.getElementById('rel-audio-current').textContent = '00:00';
+            document.getElementById('rel-audio-duration').textContent = '00:00';
+            document.getElementById('rel-audio-bar').style.width = '0%';
+            document.getElementById('rel-audio-slider').value = 0;
+            document.getElementById('rel-audio-status').textContent = '대기 중';
+            document.getElementById('rel-audio-play-btn').style.display = 'inline-flex';
+            document.getElementById('rel-audio-pause-btn').style.display = 'none';
+        }
+
+        function playRelatedAudio() {
+            const player = document.getElementById('rel-audio-player');
+            if (!player.src) return;
+            player.play().catch(() => {
+                const fname = relPlaylist[relPlaylistIdx] || '알 수 없음';
+                showCustomAlert(`[${currentRelatedChapter ? currentRelatedChapter.title : '오디오'}]\n오디오 파일을 찾거나 재생할 수 없습니다.\n\n파일 이름: audio/${fname}`);
+            });
+        }
+
+        function openRelatedModal(target) {
+            currentRelatedChapter = target;
+            const cleanText = (val) => {
+                if (!val) return '';
+                const s = String(val).trim();
+                if (!s || s === 'null' || s === 'undefined') return '';
+                return s;
+            };
+            const modal = document.getElementById('related-modal-overlay');
+            document.getElementById('related-modal-title').textContent = target.title;
+
+            const isChecked = AppStorage.getItem(target.id + '_checked') === 'true';
+            document.getElementById('rel-check-btn').classList.toggle('checked', isChecked);
+
+            const noteText = cleanText(AppStorage.getItem(target.id + '_note'));
+            const sumText = cleanText(AppStorage.getItem(target.id + '_summary'));
+            const pracText = cleanText(AppStorage.getItem(target.id + '_practice'));
+
+            document.getElementById('rel-tab-note').innerHTML = noteText ? formatNoteContent(noteText) : '<div class="empty-placeholder">작성된 노트가 없습니다.</div>';
+            document.getElementById('rel-tab-summary').innerHTML = sumText ? formatSummaryAndPracticeText(sumText) : '<div class="empty-placeholder">작성된 제미나이 정리가 없습니다.</div>';
+            document.getElementById('rel-tab-practice').innerHTML = pracText ? formatSummaryAndPracticeText(pracText) : '<div class="empty-placeholder">작성된 나의 정리가 없습니다.</div>';
+
+            loadRelatedAudio(target);
+            resetModalTabs('related-modal-overlay');
+            modal.querySelector('.modal-body-scroll').scrollTop = 0;
+            modal.style.display = 'flex';
+        }
+
+        function switchSectionAndSelect(sectionName, chapterId) {
+            activeSection = sectionName;
+            document.querySelectorAll('.folder-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.section === sectionName));
+            const groups = sectionsMap[sectionName] || [];
+            const foundIdx = groups.findIndex(g => g.items.some(i => i.id === chapterId));
+            activeGroupIdx = foundIdx >= 0 ? foundIdx : 0;
+            renderDarkCardBar();
+            selectChapter(chapterId);
+        }
+
+        async function toggleChapterCheck(id) {
+            const isChecked = AppStorage.getItem(id + '_checked') === 'true';
+            if (isChecked) await AppStorage.removeItem(id + '_checked');
+            else await AppStorage.setItem(id + '_checked', 'true');
+
+            if (id === currentOpenedReadId) {
+                document.getElementById('reader-check-btn').classList.toggle('checked', !isChecked);
+            }
+            renderSidebarList();
+        }
+
+        // =========================================================================
+        // 5. 오디오 재생 제어
+        // =========================================================================
+        function formatTime(sec) {
+            if (isNaN(sec) || sec < 0) return "00:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function loadAudio(id) {
+            const ch = allChapters.find(c => c.id === id);
+            playingChapterId = id;
+            if (ch && ch.playlist && ch.playlist.length > 0) {
+                currentPlaylist = ch.playlist;
+                currentPlaylistIndex = 0;
+                readAudioPlayer.src = `audio/${currentPlaylist[0]}`;
+            } else if (ch && ch.audioFile) {
+                currentPlaylist = [ch.audioFile];
+                currentPlaylistIndex = 0;
+                readAudioPlayer.src = `audio/${ch.audioFile}`;
+            } else {
+                currentPlaylist = [];
+                readAudioPlayer.src = '';
+            }
+            currentTimeEl.textContent = "00:00";
+            durationEl.textContent = "00:00";
+            progressBarEl.style.width = "0%";
+            progressSliderEl.value = 0;
+            playerStatusText.textContent = "대기 중";
+
+            if (ch && 'mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: ch.shortTitle || ch.title,
+                    artist: '기적수업 오디오북',
+                    album: ch.section
+                });
+            }
+        }
+
+        function playCurrentAudio() {
+            if (!readAudioPlayer.src) return;
+            readAudioPlayer.play().catch(() => {
+                const ch = allChapters.find(c => c.id === playingChapterId);
+                const fname = currentPlaylist[currentPlaylistIndex] || '알 수 없음';
+                showCustomAlert(`[${ch ? ch.title : '오디오'}]\n오디오 파일을 찾거나 재생할 수 없습니다.\n\n파일 이름: audio/${fname}`);
+            });
+        }
+
+        // =========================================================================
+        // 6. 모바일 드로어 제어 + 좌->우 터치 슬라이드
+        // =========================================================================
+        function openMobileDrawer() {
+            document.getElementById('sidebar-panel').classList.add('drawer-open');
+            document.getElementById('drawer-backdrop').classList.add('open');
+        }
+        function closeMobileDrawer() {
+            document.getElementById('sidebar-panel').classList.remove('drawer-open');
+            document.getElementById('drawer-backdrop').classList.remove('open');
+        }
+
+        function initMobileSwipeDrawer() {
+            const sidebar = document.getElementById('sidebar-panel');
+            const workspace = document.querySelector('.main-workspace');
+            let startX = 0, startY = 0, trackingOpen = false, trackingClose = false;
+
+            workspace.addEventListener('touchstart', (e) => {
+                if (window.innerWidth > 768 || e.touches.length !== 1) return;
+                const t = e.touches[0];
+                if (!sidebar.classList.contains('drawer-open') && t.clientX <= 28) {
+                    startX = t.clientX;
+                    startY = t.clientY;
+                    trackingOpen = true;
+                }
+            }, { passive: true });
+
+            workspace.addEventListener('touchmove', (e) => {
+                if (!trackingOpen || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - startX;
+                const dy = Math.abs(e.touches[0].clientY - startY);
+                if (dx > 55 && dy < 45) {
+                    trackingOpen = false;
+                    openMobileDrawer();
+                }
+            }, { passive: true });
+
+            workspace.addEventListener('touchend', () => { trackingOpen = false; }, { passive: true });
+
+            sidebar.addEventListener('touchstart', (e) => {
+                if (window.innerWidth > 768 || e.touches.length !== 1) return;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+                trackingClose = true;
+            }, { passive: true });
+
+            sidebar.addEventListener('touchmove', (e) => {
+                if (!trackingClose || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - startX;
+                const dy = Math.abs(e.touches[0].clientY - startY);
+                if (dx < -55 && dy < 45) {
+                    trackingClose = false;
+                    closeMobileDrawer();
+                }
+            }, { passive: true });
+
+            sidebar.addEventListener('touchend', () => { trackingClose = false; }, { passive: true });
+        }
+
+        // =========================================================================
+        // 7. 커스텀 드롭다운 (편집 모달용)
+        // =========================================================================
+        function setupCustomDropdown(containerId, items, onSelect, defaultText = "선택하세요") {
+            const container = document.getElementById(containerId);
+            const toggle = container.querySelector('.dropdown-toggle');
+            const menu = container.querySelector('.dropdown-menu');
+            const searchInput = container.querySelector('.dropdown-search');
+            const optionsContainer = container.querySelector('.dropdown-options-container');
+            let selectedValue = "";
+
+            function renderOptions(filter = "") {
+                optionsContainer.innerHTML = "";
+                const lower = filter.toLowerCase();
+                items.forEach(item => {
+                    if (!filter || item.title.toLowerCase().includes(lower)) {
+                        const li = document.createElement('li');
+                        li.className = 'dropdown-option' + (item.id === selectedValue ? ' selected' : '');
+                        li.textContent = item.title;
+                        li.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            selectedValue = item.id;
+                            toggle.textContent = item.title;
+                            menu.classList.remove('open');
+                            onSelect(item.id);
+                        });
+                        optionsContainer.appendChild(li);
+                    }
+                });
+            }
+
+            toggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.querySelectorAll('.dropdown-menu.open').forEach(m => { if (m !== menu) m.classList.remove('open'); });
+                menu.classList.toggle('open');
+                if (menu.classList.contains('open')) {
+                    searchInput.value = "";
+                    renderOptions("");
+                    searchInput.focus();
+                }
+            });
+            searchInput.addEventListener('input', (e) => renderOptions(e.target.value));
+            searchInput.addEventListener('click', (e) => e.stopPropagation());
+
+            return {
+                setValue: (id) => {
+                    selectedValue = id;
+                    const found = items.find(i => i.id === id);
+                    toggle.textContent = found ? found.title : defaultText;
+                },
+                getValue: () => selectedValue
+            };
+        }
+
+        function resetModalTabs(modalId) {
+            const modal = document.getElementById(modalId);
+            const btns = modal.querySelectorAll('.modal-tab-btn');
+            const panes = modal.querySelectorAll('.modal-tab-content');
+            btns.forEach((b, i) => b.classList.toggle('active', i === 0));
+            panes.forEach((p, i) => p.classList.toggle('active', i === 0));
+        }
+
+        function showCustomAlert(msg) {
+            document.getElementById('custom-alert-message').textContent = msg;
+            document.getElementById('custom-alert-overlay').style.display = 'flex';
+        }
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        // =========================================================================
+        // 8. 백업 & 복원 (기존 호환 100% 유지)
+        // =========================================================================
+        async function handleBackup(isSummary) {
+            const backupData = {
+                global_gemini_prompt_general: AppStorage.getItem("global_gemini_prompt_general") || "",
+                global_gemini_prompt_wb: AppStorage.getItem("global_gemini_prompt_wb") || ""
+            };
+            AppStorage.keys().forEach(key => {
+                if (key.startsWith('audio_')) {
+                    const isSumKey = key.endsWith('_summary') || key.endsWith('_practice');
+                    if (isSummary && isSumKey) backupData[key] = AppStorage.getItem(key);
+                    else if (!isSummary && !isSumKey) backupData[key] = AppStorage.getItem(key);
+                }
+            });
+            const jsonData = JSON.stringify(backupData, null, 2);
+            const d = new Date();
+            const fileName = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${isSummary ? '정리' : '본문'}.json`;
+            const file = new File([jsonData], fileName, { type: 'application/json' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try { await navigator.share({ files: [file] }); showToast("공유가 완료되었습니다."); return; } catch (e) {}
+            }
+            const a = document.createElement('a');
+            a.href = "data:text/json;charset=utf-8," + encodeURIComponent(jsonData);
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast("백업 파일이 다운로드되었습니다.");
+        }
+
+        function handleRestore(event, isSummary) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (confirm(`기존 ${isSummary ? '정리/실천하기' : '본문/체크/연결 정보'}를 백업 파일로 덮어씌우시겠습니까?`)) {
+                        const removeKeys = AppStorage.keys().filter(k => {
+                            if (!k.startsWith('audio_')) return false;
+                            const isSumKey = k.endsWith('_summary') || k.endsWith('_practice');
+                            return isSummary ? isSumKey : !isSumKey;
+                        });
+                        for (const k of removeKeys) await AppStorage.removeItem(k);
+                        for (const [k, v] of Object.entries(data)) await AppStorage.setItem(k, v);
+                        showToast("복원되었습니다. 새로고침합니다.");
+                        setTimeout(() => location.reload(), 900);
+                    }
+                } catch (err) { showCustomAlert("복원 오류: " + err.message); }
+                finally { event.target.value = ""; }
+            };
+            reader.readAsText(file);
+        }
+
+        // =========================================================================
+        // 9. 이벤트 바인딩 & 부트스트랩
+        // =========================================================================
+        function initEvents() {
+            initMobileSwipeDrawer();
+
+            document.getElementById('custom-alert-ok-btn').addEventListener('click', () => {
+                document.getElementById('custom-alert-overlay').style.display = 'none';
+            });
+
+            document.querySelectorAll('.folder-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeSection = btn.dataset.section;
+                    activeGroupIdx = 0;
+                    document.getElementById('sidebar-search-input').value = '';
+                    document.querySelectorAll('.folder-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+                    renderDarkCardBar();
+                    const groups = sectionsMap[activeSection] || [];
+                    if (groups.length > 0 && groups[0].items.length > 0) {
+                        selectChapter(groups[0].items[0].id);
+                    } else {
+                        renderSidebarList();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.subtab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetPane = btn.dataset.pane;
+                    document.querySelectorAll('.subtab-btn').forEach(b => b.classList.toggle('active', b === btn));
+                    document.querySelectorAll('.reader-content-pane').forEach(p => p.classList.toggle('active', p.id === targetPane));
+                    const stickyEl = document.getElementById('reader-sticky-title');
+                    if (stickyEl) {
+                        stickyEl.style.display = (targetPane === 'pane-note' && stickyEl.textContent.trim()) ? 'block' : 'none';
+                    }
+                    const relSec = document.getElementById('read-related-section');
+                    const relList = document.getElementById('related-list');
+                    if (relSec) {
+                        const hasRel = relList && relList.children.length > 0;
+                        relSec.style.display = (targetPane === 'pane-note' && hasRel) ? 'block' : 'none';
+                    }
+                });
+            });
+
+            document.getElementById('sidebar-search-input').addEventListener('input', () => renderSidebarList());
+
+            document.getElementById('reader-check-btn').addEventListener('click', () => {
+                if (currentOpenedReadId) toggleChapterCheck(currentOpenedReadId);
+            });
+
+            document.getElementById('drawer-close-btn').addEventListener('click', closeMobileDrawer);
+            document.getElementById('drawer-backdrop').addEventListener('click', closeMobileDrawer);
+
+            document.getElementById('edge-prev-btn').addEventListener('click', () => {
+                const idx = allChapters.findIndex(c => c.id === currentOpenedReadId);
+                if (idx > 0) {
+                    const prev = allChapters[idx - 1];
+                    switchSectionAndSelect(prev.section, prev.id);
+                } else showToast("첫 번째 항목입니다.");
+            });
+
+            document.getElementById('edge-next-btn').addEventListener('click', () => {
+                const idx = allChapters.findIndex(c => c.id === currentOpenedReadId);
+                if (idx >= 0 && idx < allChapters.length - 1) {
+                    const next = allChapters[idx + 1];
+                    switchSectionAndSelect(next.section, next.id);
+                } else showToast("마지막 항목입니다.");
+            });
+
+            playBtnEl.addEventListener('click', playCurrentAudio);
+            pauseBtnEl.addEventListener('click', () => readAudioPlayer.pause());
+            stopBtnEl.addEventListener('click', () => { readAudioPlayer.pause(); readAudioPlayer.currentTime = 0; playerStatusText.textContent = "정지됨"; });
+            backwardBtnEl.addEventListener('click', () => { readAudioPlayer.currentTime = Math.max(0, readAudioPlayer.currentTime - 10); });
+            forwardBtnEl.addEventListener('click', () => { if (!isNaN(readAudioPlayer.duration)) readAudioPlayer.currentTime = Math.min(readAudioPlayer.duration, readAudioPlayer.currentTime + 10); });
+            prevTrackBtnEl.addEventListener('click', () => {
+                if (currentPlaylist.length > 1 && currentPlaylistIndex > 0) {
+                    currentPlaylistIndex--;
+                    readAudioPlayer.src = `audio/${currentPlaylist[currentPlaylistIndex]}`;
+                    playCurrentAudio();
+                } else { readAudioPlayer.currentTime = 0; }
+            });
+            nextTrackBtnEl.addEventListener('click', () => {
+                if (currentPlaylist.length > 1 && currentPlaylistIndex < currentPlaylist.length - 1) {
+                    currentPlaylistIndex++;
+                    readAudioPlayer.src = `audio/${currentPlaylist[currentPlaylistIndex]}`;
+                    playCurrentAudio();
+                } else showToast("마지막 음성입니다.");
+            });
+            readAudioPlayer.addEventListener('play', () => {
+                playBtnEl.style.display = 'none';
+                pauseBtnEl.style.display = 'inline-flex';
+                playerStatusText.textContent = "오디오북 재생 중";
+            });
+            readAudioPlayer.addEventListener('pause', () => {
+                playBtnEl.style.display = 'inline-flex';
+                pauseBtnEl.style.display = 'none';
+                if (readAudioPlayer.currentTime > 0) playerStatusText.textContent = "일시정지";
+            });
+            readAudioPlayer.addEventListener('timeupdate', () => {
+                if (!isNaN(readAudioPlayer.duration) && readAudioPlayer.duration > 0) {
+                    const pct = (readAudioPlayer.currentTime / readAudioPlayer.duration) * 100;
+                    progressBarEl.style.width = `${pct}%`;
+                    progressSliderEl.value = pct;
+                    currentTimeEl.textContent = formatTime(readAudioPlayer.currentTime);
+                    durationEl.textContent = formatTime(readAudioPlayer.duration);
+                }
+            });
+            readAudioPlayer.addEventListener('ended', () => {
+                if (currentPlaylistIndex < currentPlaylist.length - 1) {
+                    currentPlaylistIndex++;
+                    readAudioPlayer.src = `audio/${currentPlaylist[currentPlaylistIndex]}`;
+                    playCurrentAudio();
+                } else {
+                    playBtnEl.style.display = 'inline-flex';
+                    pauseBtnEl.style.display = 'none';
+                    playerStatusText.textContent = "재생 완료";
+                }
+            });
+            progressSliderEl.addEventListener('input', (e) => {
+                if (!isNaN(readAudioPlayer.duration)) readAudioPlayer.currentTime = (e.target.value / 100) * readAudioPlayer.duration;
+            });
+            returnAudioBtn.addEventListener('click', () => {
+                if (currentOpenedReadId) {
+                    loadAudio(currentOpenedReadId);
+                    playCurrentAudio();
+                    returnAudioBtn.style.display = 'none';
+                }
+            });
+
+            const settingsBtn = document.getElementById('header-settings-btn');
+            const editBar = document.getElementById('bottom-edit-bar');
+            settingsBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                editBar.classList.toggle('hidden');
+            });
+            document.getElementById('close-bar-btn').addEventListener('click', () => {
+                editBar.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const currentBtn = e.currentTarget;
+                    const modal = currentBtn.closest('.modal');
+                    modal.querySelectorAll('.modal-tab-btn').forEach(b => b.classList.toggle('active', b === currentBtn));
+                    modal.querySelectorAll('.modal-tab-content').forEach(c => c.classList.toggle('active', c.id === currentBtn.dataset.target));
+                });
+            });
+
+            let generalSelectedId = generalChapters[0]?.id || "";
+            const generalDD = setupCustomDropdown('custom-dropdown-general', generalChapters, (id) => {
+                generalSelectedId = id;
+                loadGeneralEdit();
+            });
+            function loadGeneralEdit() {
+                document.getElementById('edit-note-textarea').value = AppStorage.getItem(generalSelectedId + '_note') || '';
+                document.getElementById('edit-summary-textarea').value = AppStorage.getItem(generalSelectedId + '_summary') || '';
+                document.getElementById('edit-practice-textarea').value = AppStorage.getItem(generalSelectedId + '_practice') || '';
+            }
+
+            let wbSelectedId = workbookChapters[0]?.id || "";
+            const wbDD = setupCustomDropdown('custom-dropdown-wb', workbookChapters, (id) => {
+                wbSelectedId = id;
+                loadWbEdit();
+            });
+            const relOpts = [{ id: "", title: "- 관련 교과서 선택 안함 -" }, ...textbookChapters];
+            const rel1DD = setupCustomDropdown('custom-dropdown-rel1', relOpts, () => {}, "- 관련 교과서 선택 안함 -");
+            const rel2DD = setupCustomDropdown('custom-dropdown-rel2', relOpts, () => {}, "- 관련 교과서 선택 안함 -");
+            const rel3DD = setupCustomDropdown('custom-dropdown-rel3', relOpts, () => {}, "- 관련 교과서 선택 안함 -");
+            function loadWbEdit() {
+                document.getElementById('wb-note-textarea').value = AppStorage.getItem(wbSelectedId + '_note') || '';
+                document.getElementById('wb-summary-textarea').value = AppStorage.getItem(wbSelectedId + '_summary') || '';
+                document.getElementById('wb-practice-textarea').value = AppStorage.getItem(wbSelectedId + '_practice') || '';
+                rel1DD.setValue(AppStorage.getItem(wbSelectedId + '_rel1') || '');
+                rel2DD.setValue(AppStorage.getItem(wbSelectedId + '_rel2') || '');
+                rel3DD.setValue(AppStorage.getItem(wbSelectedId + '_rel3') || '');
+            }
+
+            document.getElementById('reader-inline-edit-btn').addEventListener('click', () => {
+                const ch = allChapters.find(c => c.id === currentOpenedReadId);
+                if (!ch) return;
+                if (ch.section === '연습서 1부' || ch.section === '연습서 2부') {
+                    wbSelectedId = ch.id;
+                    wbDD.setValue(wbSelectedId);
+                    loadWbEdit();
+                    resetModalTabs('wb-edit-modal-overlay');
+                    document.getElementById('wb-edit-modal-overlay').style.display = 'flex';
+                } else {
+                    generalSelectedId = ch.id;
+                    generalDD.setValue(generalSelectedId);
+                    loadGeneralEdit();
+                    document.getElementById('edit-dropdown-container').style.display = 'none';
+                    document.getElementById('edit-modal-header-title').textContent = `${ch.shortTitle || ch.title} 편집`;
+                    resetModalTabs('edit-modal-overlay');
+                    document.getElementById('edit-modal-overlay').style.display = 'flex';
+                }
+            });
+            document.getElementById('open-general-edit-btn').addEventListener('click', () => {
+                generalDD.setValue(generalSelectedId);
+                loadGeneralEdit();
+                document.getElementById('edit-dropdown-container').style.display = 'block';
+                document.getElementById('edit-modal-header-title').textContent = '일반 노트 편집';
+                resetModalTabs('edit-modal-overlay');
+                document.getElementById('edit-modal-overlay').style.display = 'flex';
+            });
+            document.getElementById('open-wb-edit-btn').addEventListener('click', () => {
+                wbDD.setValue(wbSelectedId);
+                loadWbEdit();
+                resetModalTabs('wb-edit-modal-overlay');
+                document.getElementById('wb-edit-modal-overlay').style.display = 'flex';
+            });
+
+            document.getElementById('close-edit-modal').addEventListener('click', () => document.getElementById('edit-modal-overlay').style.display = 'none');
+            document.getElementById('close-wb-edit-modal').addEventListener('click', () => document.getElementById('wb-edit-modal-overlay').style.display = 'none');
+            document.getElementById('close-gemini-modal').addEventListener('click', () => document.getElementById('gemini-modal-overlay').style.display = 'none');
+            const closeRelatedModal = () => {
+                document.getElementById('rel-audio-player').pause();
+                document.getElementById('related-modal-overlay').style.display = 'none';
+            };
+            document.getElementById('close-related-modal').addEventListener('click', closeRelatedModal);
+            document.getElementById('related-modal-close-btn').addEventListener('click', closeRelatedModal);
+            document.getElementById('related-modal-overlay').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) closeRelatedModal();
+            });
+
+            const relPlayer = document.getElementById('rel-audio-player');
+            const relPlayBtn = document.getElementById('rel-audio-play-btn');
+            const relPauseBtn = document.getElementById('rel-audio-pause-btn');
+            const relSlider = document.getElementById('rel-audio-slider');
+
+            relPlayBtn.addEventListener('click', playRelatedAudio);
+            relPauseBtn.addEventListener('click', () => relPlayer.pause());
+            document.getElementById('rel-audio-stop-btn').addEventListener('click', () => {
+                relPlayer.pause();
+                relPlayer.currentTime = 0;
+                document.getElementById('rel-audio-status').textContent = '정지됨';
+            });
+            document.getElementById('rel-audio-back-btn').addEventListener('click', () => {
+                relPlayer.currentTime = Math.max(0, relPlayer.currentTime - 10);
+            });
+            document.getElementById('rel-audio-fwd-btn').addEventListener('click', () => {
+                if (!isNaN(relPlayer.duration)) relPlayer.currentTime = Math.min(relPlayer.duration, relPlayer.currentTime + 10);
+            });
+            document.getElementById('rel-audio-prev-btn').addEventListener('click', () => {
+                if (relPlaylist.length > 1 && relPlaylistIdx > 0) {
+                    relPlaylistIdx--;
+                    relPlayer.src = `audio/${relPlaylist[relPlaylistIdx]}`;
+                    playRelatedAudio();
+                } else relPlayer.currentTime = 0;
+            });
+            document.getElementById('rel-audio-next-btn').addEventListener('click', () => {
+                if (relPlaylist.length > 1 && relPlaylistIdx < relPlaylist.length - 1) {
+                    relPlaylistIdx++;
+                    relPlayer.src = `audio/${relPlaylist[relPlaylistIdx]}`;
+                    playRelatedAudio();
+                } else showToast('마지막 음성입니다.');
+            });
+            relPlayer.addEventListener('play', () => {
+                relPlayBtn.style.display = 'none';
+                relPauseBtn.style.display = 'inline-flex';
+                document.getElementById('rel-audio-status').textContent = '재생 중';
+            });
+            relPlayer.addEventListener('pause', () => {
+                relPlayBtn.style.display = 'inline-flex';
+                relPauseBtn.style.display = 'none';
+                if (relPlayer.currentTime > 0) document.getElementById('rel-audio-status').textContent = '일시정지';
+            });
+            relPlayer.addEventListener('timeupdate', () => {
+                if (!isNaN(relPlayer.duration) && relPlayer.duration > 0) {
+                    const pct = (relPlayer.currentTime / relPlayer.duration) * 100;
+                    document.getElementById('rel-audio-bar').style.width = `${pct}%`;
+                    relSlider.value = pct;
+                    document.getElementById('rel-audio-current').textContent = formatTime(relPlayer.currentTime);
+                    document.getElementById('rel-audio-duration').textContent = formatTime(relPlayer.duration);
+                }
+            });
+            relPlayer.addEventListener('ended', () => {
+                if (relPlaylistIdx < relPlaylist.length - 1) {
+                    relPlaylistIdx++;
+                    relPlayer.src = `audio/${relPlaylist[relPlaylistIdx]}`;
+                    playRelatedAudio();
+                } else {
+                    relPlayBtn.style.display = 'inline-flex';
+                    relPauseBtn.style.display = 'none';
+                    document.getElementById('rel-audio-status').textContent = '재생 완료';
+                }
+            });
+            relSlider.addEventListener('input', (e) => {
+                if (!isNaN(relPlayer.duration)) relPlayer.currentTime = (e.target.value / 100) * relPlayer.duration;
+            });
+
+            document.getElementById('rel-check-btn').addEventListener('click', async () => {
+                if (!currentRelatedChapter) return;
+                await toggleChapterCheck(currentRelatedChapter.id);
+                const isChecked = AppStorage.getItem(currentRelatedChapter.id + '_checked') === 'true';
+                document.getElementById('rel-check-btn').classList.toggle('checked', isChecked);
+            });
+            document.getElementById('rel-edit-btn').addEventListener('click', () => {
+                if (!currentRelatedChapter) return;
+                generalSelectedId = currentRelatedChapter.id;
+                generalDD.setValue(generalSelectedId);
+                loadGeneralEdit();
+                document.getElementById('edit-dropdown-container').style.display = 'none';
+                document.getElementById('edit-modal-header-title').textContent = `${currentRelatedChapter.shortTitle || currentRelatedChapter.title} 편집`;
+                resetModalTabs('edit-modal-overlay');
+                document.getElementById('edit-modal-overlay').style.display = 'flex';
+            });
+
+            document.getElementById('save-btn').addEventListener('click', async () => {
+                if (!generalSelectedId) return;
+                await AppStorage.setItem(generalSelectedId + '_note', document.getElementById('edit-note-textarea').value);
+                await AppStorage.setItem(generalSelectedId + '_summary', document.getElementById('edit-summary-textarea').value);
+                await AppStorage.setItem(generalSelectedId + '_practice', document.getElementById('edit-practice-textarea').value);
+                document.getElementById('edit-modal-overlay').style.display = 'none';
+                if (currentOpenedReadId === generalSelectedId) selectChapter(currentOpenedReadId, false);
+                if (currentRelatedChapter && currentRelatedChapter.id === generalSelectedId && document.getElementById('related-modal-overlay').style.display === 'flex') {
+                    openRelatedModal(currentRelatedChapter);
+                }
+                showToast("저장되었습니다.");
+            });
+
+            document.getElementById('save-wb-btn').addEventListener('click', async () => {
+                if (!wbSelectedId) return;
+                await AppStorage.setItem(wbSelectedId + '_note', document.getElementById('wb-note-textarea').value);
+                await AppStorage.setItem(wbSelectedId + '_summary', document.getElementById('wb-summary-textarea').value);
+                await AppStorage.setItem(wbSelectedId + '_practice', document.getElementById('wb-practice-textarea').value);
+                await AppStorage.setItem(wbSelectedId + '_rel1', rel1DD.getValue());
+                await AppStorage.setItem(wbSelectedId + '_rel2', rel2DD.getValue());
+                await AppStorage.setItem(wbSelectedId + '_rel3', rel3DD.getValue());
+                document.getElementById('wb-edit-modal-overlay').style.display = 'none';
+                if (currentOpenedReadId === wbSelectedId) selectChapter(currentOpenedReadId, false);
+                showToast("저장되었습니다.");
+            });
+
+            document.getElementById('gemini-general-btn').addEventListener('click', () => {
+                activeGeminiType = 'general';
+                document.getElementById('gemini-modal-title').textContent = '교과서 제미나이 질문 작성';
+                document.getElementById('gemini-prompt-textarea').value = AppStorage.getItem('global_gemini_prompt_general') || '';
+                document.getElementById('gemini-modal-overlay').style.display = 'flex';
+            });
+            document.getElementById('gemini-btn').addEventListener('click', () => {
+                activeGeminiType = 'wb';
+                document.getElementById('gemini-modal-title').textContent = '연습서 제미나이 질문 작성';
+                document.getElementById('gemini-prompt-textarea').value = AppStorage.getItem('global_gemini_prompt_wb') || '';
+                document.getElementById('gemini-modal-overlay').style.display = 'flex';
+            });
+            document.getElementById('save-gemini-btn').addEventListener('click', async () => {
+                const key = activeGeminiType === 'general' ? 'global_gemini_prompt_general' : 'global_gemini_prompt_wb';
+                await AppStorage.setItem(key, document.getElementById('gemini-prompt-textarea').value);
+                document.getElementById('gemini-modal-overlay').style.display = 'none';
+                showToast("제미나이 질문이 저장되었습니다.");
+            });
+
+            document.getElementById('copy-general-btn').addEventListener('click', () => {
+                const text = `[본문 내용]\n${document.getElementById('edit-note-textarea').value}\n\n[제미나이 질문]\n${AppStorage.getItem('global_gemini_prompt_general') || ''}`;
+                navigator.clipboard.writeText(text).then(() => showToast("복사되었습니다."));
+            });
+            document.getElementById('copy-btn').addEventListener('click', () => {
+                const text = `[본문 내용]\n${document.getElementById('wb-note-textarea').value}\n\n[제미나이 질문]\n${AppStorage.getItem('global_gemini_prompt_wb') || ''}`;
+                navigator.clipboard.writeText(text).then(() => showToast("복사되었습니다."));
+            });
+
+            document.getElementById('reset-general-btn').addEventListener('click', async () => {
+                if (confirm("교과서 및 부록의 완료 체크를 초기화하시겠습니까?")) {
+                    for (const ch of generalChapters) await AppStorage.removeItem(ch.id + '_checked');
+                    renderSidebarList();
+                    if (currentOpenedReadId) selectChapter(currentOpenedReadId, false);
+                    showToast("초기화되었습니다.");
+                }
+            });
+            document.getElementById('reset-wb-btn').addEventListener('click', async () => {
+                if (confirm("연습서의 완료 체크를 초기화하시겠습니까?")) {
+                    for (const ch of workbookChapters) await AppStorage.removeItem(ch.id + '_checked');
+                    renderSidebarList();
+                    if (currentOpenedReadId) selectChapter(currentOpenedReadId, false);
+                    showToast("초기화되었습니다.");
+                }
+            });
+            document.getElementById('backup-note-btn').addEventListener('click', () => handleBackup(false));
+            document.getElementById('backup-summary-btn').addEventListener('click', () => handleBackup(true));
+            document.getElementById('restore-note-input').addEventListener('change', (e) => handleRestore(e, false));
+            document.getElementById('restore-summary-input').addEventListener('change', (e) => handleRestore(e, true));
+
+            window.addEventListener('click', (e) => {
+                document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+                if (!editBar.classList.contains('hidden') && !editBar.contains(e.target) && !settingsBtn.contains(e.target)) {
+                    editBar.classList.add('hidden');
+                }
+            });
+        }
+
+        async function bootstrapApp() {
+            await AppStorage.init();
+            buildDataModel();
+            initEvents();
+
+            const savedId = AppStorage.getItem("last_read_chapter_id");
+            const savedCh = savedId ? allChapters.find(c => c.id === savedId) : null;
+            if (savedCh) {
+                switchSectionAndSelect(savedCh.section, savedCh.id);
+            } else {
+                renderDarkCardBar();
+                if (allChapters.length > 0) selectChapter(allChapters[0].id);
+            }
+            document.getElementById('app-loading').style.display = 'none';
+        }
+
+        bootstrapApp();
+    </script>
+</body>
+</html>
