@@ -2617,6 +2617,33 @@
             });
         }
 
+        function getSidebarDisplayTitle(ch) {
+            const baseTitle = ch.shortTitle || ch.title || '';
+            const isWorkbookLesson =
+                (ch.section === '연습서 1부' || ch.section === '연습서 2부') &&
+                /^제\d+과/.test(ch.title || '');
+
+            if (!isWorkbookLesson) return baseTitle;
+
+            const rawNote = AppStorage.getItem(ch.id + '_note');
+            if (!rawNote) return baseTitle;
+
+            const firstLine = String(rawNote)
+                .split('\n')
+                .map(line => line.trim())
+                .find(Boolean);
+
+            if (!firstLine) return baseTitle;
+
+            const cleanedLine = firstLine
+                .replace(/^#+\s*/, '')
+                .replace(/^제\d+과(?:~\d+과)?\s*[:.\-]?\s*/, '')
+                .trim();
+
+            if (!cleanedLine || cleanedLine === baseTitle) return baseTitle;
+            return `${baseTitle} ${cleanedLine}`;
+        }
+
         function renderSidebarList() {
             const listEl = document.getElementById('sidebar-list');
             const titleEl = document.getElementById('sidebar-title');
@@ -2655,11 +2682,14 @@
                 const row = document.createElement('div');
                 row.className = 'sidebar-item' + (ch.id === currentOpenedReadId ? ' active' : '');
                 const numStr = String(idx + 1).padStart(2, '0');
-                const titleHtml = ch.isAllPlay ? `${headphoneSvg}<span>${ch.shortTitle || ch.title}</span>` : `<span>${ch.shortTitle || ch.title}</span>`;
+                const displayTitle = getSidebarDisplayTitle(ch);
+                const titleHtml = ch.isAllPlay
+                    ? `${headphoneSvg}<span>${displayTitle}</span>`
+                    : `<span>${displayTitle}</span>`;
                 row.innerHTML = `
                     <div class="item-num-badge">${numStr}</div>
                     <div class="item-text-wrap">
-                        <div class="item-title">${titleHtml}</div>
+                        <div class="item-title" title="${displayTitle.replace(/"/g, '&quot;')}">${titleHtml}</div>
                     </div>
                     <button type="button" class="item-status-dot ${isChecked ? 'checked' : ''}" title="완료 체크 토글"></button>
                 `;
@@ -3459,6 +3489,7 @@
                 await AppStorage.setItem(generalSelectedId + '_summary', document.getElementById('edit-summary-textarea').value);
                 await AppStorage.setItem(generalSelectedId + '_practice', document.getElementById('edit-practice-textarea').value);
                 document.getElementById('edit-modal-overlay').style.display = 'none';
+                renderSidebarList();
                 if (currentOpenedReadId === generalSelectedId) selectChapter(currentOpenedReadId, false);
                 if (currentRelatedChapter && currentRelatedChapter.id === generalSelectedId && document.getElementById('related-modal-overlay').style.display === 'flex') {
                     openRelatedModal(currentRelatedChapter);
@@ -3475,6 +3506,7 @@
                 await AppStorage.setItem(wbSelectedId + '_rel2', rel2DD.getValue());
                 await AppStorage.setItem(wbSelectedId + '_rel3', rel3DD.getValue());
                 document.getElementById('wb-edit-modal-overlay').style.display = 'none';
+                renderSidebarList();
                 if (currentOpenedReadId === wbSelectedId) selectChapter(currentOpenedReadId, false);
                 showToast("저장되었습니다.");
             });
