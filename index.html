@@ -223,9 +223,7 @@
         .folder-tab-btn[data-section="연습서 2부"] { background: var(--tab-wb2); }
         .folder-tab-btn[data-section="부록"] { background: var(--tab-appendix); }
 
-        .folder-tab-btn:hover {
-            filter: brightness(1.08);
-        }
+        .folder-tab-btn:hover { filter: brightness(1.08); }
 
         .folder-tab-btn.active {
             padding-top: 11px;
@@ -253,9 +251,7 @@
         .dark-card-bar.theme-wb2 { background: #1E3A8A; }
         .dark-card-bar.theme-appendix { background: #7C2D12; }
 
-        .dark-card-bar::-webkit-scrollbar {
-            height: 5px;
-        }
+        .dark-card-bar::-webkit-scrollbar { height: 5px; }
         .dark-card-bar::-webkit-scrollbar-thumb {
             background: rgba(255, 255, 255, 0.25);
             border-radius: 999px;
@@ -431,19 +427,17 @@
         }
 
         .item-title {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 400;
             color: #1E293B;
-            line-height: 1.5;
+            line-height: 1.48;
             display: flex;
             align-items: flex-start;
             gap: 6px;
             word-break: keep-all;
         }
 
-        .sidebar-item.active .item-title {
-            color: #B91C1C;
-        }
+        .sidebar-item.active .item-title { color: #B91C1C; }
 
         .item-status-dot {
             width: 10px;
@@ -517,23 +511,21 @@
             z-index: 12;
         }
 
-        /* 모든 모드에서 스크롤 시 고정되는 제목 바 */
+        /* 모든 모드에서 스크롤 시 고정되는 제목 바 (검은색, 일반체) */
         .reader-sticky-title {
             display: none;
             padding: 10px 28px;
             background: #FFFFFF;
             border-bottom: 1px solid #E2E8F0;
-            font-size: 16.5px;
-            font-weight: 700;
-            color: var(--sage-green);
+            font-size: 16px;
+            font-weight: 400;
+            color: #0F172A;
             line-height: 1.45;
             flex-shrink: 0;
             z-index: 11;
             word-break: keep-all;
         }
-        .reader-sticky-title.visible {
-            display: block;
-        }
+        .reader-sticky-title.visible { display: block; }
 
         .reader-action-btn {
             border: 1px solid #CBD5E1;
@@ -552,9 +544,7 @@
             font-family: inherit;
         }
 
-        .reader-action-btn:hover {
-            background: #E2E8F0;
-        }
+        .reader-action-btn:hover { background: #E2E8F0; }
 
         .reader-action-btn.checked {
             background: #DCFCE7;
@@ -568,9 +558,7 @@
             color: #FFFFFF;
         }
 
-        .reader-action-btn.btn-edit:hover {
-            background: #0D9488;
-        }
+        .reader-action-btn.btn-edit:hover { background: #0D9488; }
 
         .btn-icon {
             display: none;
@@ -578,7 +566,7 @@
         }
 
         /* =========================================================
-           Miracle Audio Player Bar (miracle-audio-player.css)
+           Miracle Audio Player Bar
         ========================================================= */
         .map-bar {
             --map-bg: #F8FAFC;
@@ -609,9 +597,7 @@
 
         .map-bar *,
         .map-bar *::before,
-        .map-bar *::after {
-            box-sizing: border-box;
-        }
+        .map-bar *::after { box-sizing: border-box; }
 
         .map-controls {
             display: flex;
@@ -644,8 +630,11 @@
             border-color: #94A3B8;
         }
 
-        .map-btn:active {
-            transform: scale(0.95);
+        .map-btn:active { transform: scale(0.95); }
+
+        .map-btn svg {
+            display: block;
+            flex-shrink: 0;
         }
 
         .map-btn--svg {
@@ -656,7 +645,6 @@
         .map-btn--svg svg {
             width: 22px;
             height: 22px;
-            display: block;
         }
 
         .map-btn--play {
@@ -664,15 +652,19 @@
             height: 38px;
             border-radius: 11px;
             background: linear-gradient(135deg, var(--map-navy-start) 0%, var(--map-navy-end) 100%);
-            border: 1.5px solid rgba(253, 230, 138, 0.55);
+            border: 1.5px solid rgba(253, 230, 138, 0.7);
             color: var(--map-gold);
-            font-size: 15px;
-            box-shadow: 0 2px 8px rgba(9, 15, 32, 0.22);
+            box-shadow: 0 2px 8px rgba(9, 15, 32, 0.25);
+        }
+
+        .map-btn--play svg {
+            width: 16px;
+            height: 16px;
         }
 
         .map-btn--play:hover {
             background: linear-gradient(135deg, #162447 0%, #1E325C 100%);
-            border-color: rgba(253, 230, 138, 0.85);
+            border-color: rgba(253, 230, 138, 0.95);
             color: #FFFBEB;
         }
 
@@ -788,9 +780,7 @@
             overflow-wrap: break-word;
         }
 
-        .reader-content-pane.active {
-            display: block;
-        }
+        .reader-content-pane.active { display: block; }
 
         .empty-placeholder {
             color: #94A3B8;
@@ -877,9 +867,7 @@
             backdrop-filter: blur(2px);
         }
 
-        .drawer-backdrop.open {
-            display: block;
-        }
+        .drawer-backdrop.open { display: block; }
 
         .drawer-close-btn {
             display: none;
@@ -896,26 +884,12 @@
 
         /* 모바일 레이아웃 (@media max-width: 768px) */
         @media (max-width: 768px) {
-            .hero-header {
-                padding: 10px 12px;
-            }
-            .hero-emblem {
-                width: 34px;
-                height: 34px;
-            }
-            .hero-title {
-                font-size: 17px;
-            }
-            .hero-subtitle {
-                font-size: 9.5px;
-            }
-            .header-settings-btn {
-                width: 34px;
-                height: 34px;
-            }
-            .top-nav-wrapper {
-                padding: 8px 8px 0 8px;
-            }
+            .hero-header { padding: 10px 12px; }
+            .hero-emblem { width: 34px; height: 34px; }
+            .hero-title { font-size: 17px; }
+            .hero-subtitle { font-size: 9.5px; }
+            .header-settings-btn { width: 34px; height: 34px; }
+            .top-nav-wrapper { padding: 8px 8px 0 8px; }
             .folder-tab-btn {
                 flex: 1 1 0;
                 width: auto;
@@ -923,9 +897,7 @@
                 font-size: 12px;
                 border-radius: 10px 10px 0 0;
             }
-            .folder-tab-btn.active {
-                padding: 9px 6px 10px 6px;
-            }
+            .folder-tab-btn.active { padding: 9px 6px 10px 6px; }
             .dark-card-bar {
                 padding: 8px 10px;
                 gap: 8px;
@@ -935,9 +907,7 @@
                 min-width: 112px;
                 padding: 8px 10px;
             }
-            .chapter-card-title {
-                font-size: 11.5px;
-            }
+            .chapter-card-title { font-size: 11.5px; }
 
             /* 모바일에서는 사이드바를 좌->우 슬라이딩 드로어로 전환 */
             .sidebar-panel {
@@ -956,14 +926,10 @@
                 transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1);
                 z-index: 70;
             }
-            .sidebar-panel.drawer-open {
-                transform: translateX(0);
-            }
-            .drawer-close-btn {
-                display: inline-flex;
-            }
+            .sidebar-panel.drawer-open { transform: translateX(0); }
+            .drawer-close-btn { display: inline-flex; }
             .item-title {
-                font-size: 13.5px;
+                font-size: 12.5px;
                 line-height: 1.45;
             }
 
@@ -977,6 +943,8 @@
             .reader-sticky-title {
                 padding: 8px 14px;
                 font-size: 14.5px;
+                font-weight: 400;
+                color: #0F172A;
             }
 
             /* 플레이바 폭 확보 + 2줄 구성 */
@@ -1009,16 +977,16 @@
                 height: 33px;
                 border-radius: 9px;
             }
+            .map-btn--play svg {
+                width: 14px;
+                height: 14px;
+            }
             .map-progress-wrap {
                 min-width: 0;
                 gap: 5px;
             }
-            .map-time {
-                font-size: 10.5px;
-            }
-            .map-status {
-                display: none;
-            }
+            .map-time { font-size: 10.5px; }
+            .map-status { display: none; }
 
             /* 우측 2줄 아이콘 블록 */
             .reader-subtabs {
@@ -1064,9 +1032,7 @@
             #reader-check-btn                      { grid-column: 1 / 4; grid-row: 2; }
             #reader-inline-edit-btn                { grid-column: 4 / 7; grid-row: 2; }
 
-            .reader-body {
-                padding: 14px 16px calc(36px + env(safe-area-inset-bottom)) 16px;
-            }
+            .reader-body { padding: 14px 16px calc(36px + env(safe-area-inset-bottom)) 16px; }
             .reader-content-pane {
                 font-size: 15px;
                 line-height: 1.75;
@@ -1179,12 +1145,8 @@
             box-sizing: border-box;
         }
 
-        .bottom-edit-bar button:hover, .bottom-edit-bar label:hover {
-            filter: brightness(1.1);
-        }
-        .bottom-edit-bar button:active, .bottom-edit-bar label:active {
-            transform: scale(0.98);
-        }
+        .bottom-edit-bar button:hover, .bottom-edit-bar label:hover { filter: brightness(1.1); }
+        .bottom-edit-bar button:active, .bottom-edit-bar label:active { transform: scale(0.98); }
 
         .rst-btn { background-color: #DC2626; }
         .btn-general-edit { background-color: #15803D; }
@@ -1288,9 +1250,7 @@
             flex-direction: column;
         }
 
-        .modal-tab-content.active {
-            display: flex;
-        }
+        .modal-tab-content.active { display: flex; }
 
         textarea {
             width: 100%;
@@ -1478,9 +1438,7 @@
             color: rgba(253, 230, 138, 0.85);
             font-size: 26px;
         }
-        #related-modal-overlay .close-btn:hover {
-            color: #FFFBEB;
-        }
+        #related-modal-overlay .close-btn:hover { color: #FFFBEB; }
         #related-modal-overlay .modal-tab-menu {
             background: transparent;
             padding: 0 0 12px 0;
@@ -1615,7 +1573,7 @@
             <div class="reader-header">
                 <!-- Miracle Audio Player Bar -->
                 <div class="map-bar" id="inline-player-bar">
-                    <audio id="read-audio-player" preload="auto" playsinline></audio>
+                    <audio id="read-audio-player" preload="metadata" playsinline></audio>
                     <div class="map-controls">
                         <button type="button" class="map-btn map-btn--svg" id="audio-prev-track-btn" title="이전 음성" aria-label="이전 음성">
                             <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -1632,12 +1590,12 @@
                             </svg>
                         </button>
                         <button type="button" class="map-btn map-btn--play" id="audio-play-btn" title="재생" aria-label="재생">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M7 5.5v13l11-6.5-11-6.5z"/>
+                            <svg viewBox="0 0 24 24" fill="#FDE68A">
+                                <path d="M7.5 5.5v13l11-6.5-11-6.5z"/>
                             </svg>
                         </button>
                         <button type="button" class="map-btn map-btn--play" id="audio-pause-btn" title="일시정지" aria-label="일시정지" style="display:none;">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
+                            <svg viewBox="0 0 24 24" fill="#FDE68A">
                                 <rect x="6.5" y="5.5" width="4" height="13" rx="1"/>
                                 <rect x="13.5" y="5.5" width="4" height="13" rx="1"/>
                             </svg>
@@ -1727,7 +1685,7 @@
                 </div>
             </div>
 
-            <!-- 모든 모드에서 스크롤 시 고정되는 제목 바 (목록에서 연동) -->
+            <!-- 모든 모드에서 스크롤 시 고정되는 제목 바 (검은색, 일반체) -->
             <div class="reader-sticky-title" id="reader-sticky-title"></div>
 
             <div class="reader-body" id="reader-body">
@@ -1902,7 +1860,7 @@
             </div>
             <div class="modal-body-scroll" style="background:#FFFFFF;">
                 <div class="map-bar rel-audio-bar" style="margin-bottom:10px; max-width:none;">
-                    <audio id="rel-audio-player" preload="auto" playsinline></audio>
+                    <audio id="rel-audio-player" preload="metadata" playsinline></audio>
                     <div class="map-controls rel-audio-controls">
                         <button type="button" class="map-btn map-btn--svg" id="rel-audio-prev-btn" title="이전 음성">
                             <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -1919,10 +1877,10 @@
                             </svg>
                         </button>
                         <button type="button" class="map-btn map-btn--play" id="rel-audio-play-btn" title="재생">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="#FDE68A"><path d="M7.5 5.5v13l11-6.5-11-6.5z"/></svg>
                         </button>
                         <button type="button" class="map-btn map-btn--play" id="rel-audio-pause-btn" title="일시정지" style="display:none;">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+                            <svg viewBox="0 0 24 24" fill="#FDE68A"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
                         </button>
                         <button type="button" class="map-btn" id="rel-audio-stop-btn" title="정지">
                             <svg class="ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="#334155"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
@@ -2417,10 +2375,7 @@
                     const rangeMatch = typeof rawTitle === 'string' ? rawTitle.match(/(\d+)(?:과)?\s*~\s*(\d+)과/) : null;
 
                     if (isObj && subItem.sublist) {
-                        const group = {
-                            title: rawTitle.replace(/\([^)]*\)/, '').trim(),
-                            items: []
-                        };
+                        const group = { title: rawTitle.replace(/\([^)]*\)/, '').trim(), items: [] };
                         const allPlayId = `audio_${getNextIndex()}`;
                         const allPlayObj = {
                             id: allPlayId,
@@ -2549,10 +2504,7 @@
                             groupTitle: rawTitle
                         };
                         allChapters.push(singleObj);
-                        sectionsMap[sectionName].push({
-                            title: rawTitle,
-                            items: [singleObj]
-                        });
+                        sectionsMap[sectionName].push({ title: rawTitle, items: [singleObj] });
                     }
                 });
             });
@@ -2611,9 +2563,7 @@
                     activeGroupIdx = idx;
                     renderDarkCardBar();
                     renderSidebarList();
-                    if (grp.items && grp.items.length > 0) {
-                        selectChapter(grp.items[0].id);
-                    }
+                    if (grp.items && grp.items.length > 0) selectChapter(grp.items[0].id);
                 });
                 bar.appendChild(btn);
             });
@@ -2630,11 +2580,7 @@
             const rawNote = AppStorage.getItem(ch.id + '_note');
             if (!rawNote) return baseTitle;
 
-            const firstLine = String(rawNote)
-                .split('\n')
-                .map(line => line.trim())
-                .find(Boolean);
-
+            const firstLine = String(rawNote).split('\n').map(line => line.trim()).find(Boolean);
             if (!firstLine) return baseTitle;
 
             const cleanedLine = firstLine
@@ -2677,7 +2623,7 @@
                 return;
             }
 
-            const headphoneSvg = `<svg class="ui-ico" style="width:14px;height:14px;color:#475569;margin-top:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`;
+            const headphoneSvg = `<svg class="ui-ico" style="width:14px;height:14px;color:#475569;margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`;
 
             itemsToShow.forEach((ch, idx) => {
                 const isChecked = AppStorage.getItem(ch.id + '_checked') === 'true';
@@ -2755,15 +2701,9 @@
             if (isWorkbookLesson || isExactTitle) {
                 let rest = lines.slice(1);
                 while (rest.length > 0 && rest[0].trim() === '') rest.shift();
-                return {
-                    stickyHeadline: listLabel,
-                    bodyText: rest.join('\n')
-                };
+                return { stickyHeadline: listLabel, bodyText: rest.join('\n') };
             }
-            return {
-                stickyHeadline: listLabel,
-                bodyText: noteText
-            };
+            return { stickyHeadline: listLabel, bodyText: noteText };
         }
 
         function selectChapter(id, autoScrollTop = true) {
@@ -2790,11 +2730,11 @@
             const { stickyHeadline, bodyText } = extractStickyAndBodyNote(ch, noteText);
             const stickyEl = document.getElementById('reader-sticky-title');
             if (stickyHeadline) {
-                stickyEl.innerHTML = formatNoteContent(stickyHeadline);
+                stickyEl.textContent = stickyHeadline;
                 stickyEl.classList.add('visible');
                 stickyEl.style.display = 'block';
             } else {
-                stickyEl.innerHTML = '';
+                stickyEl.textContent = '';
                 stickyEl.classList.remove('visible');
                 stickyEl.style.display = 'none';
             }
@@ -2812,12 +2752,8 @@
             document.querySelectorAll('.reader-content-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-note'));
             renderRelatedSection(ch);
 
-            if (playingChapterId !== id) {
-                loadAudio(id);
-            }
-            if (autoScrollTop) {
-                document.getElementById('reader-body').scrollTop = 0;
-            }
+            if (playingChapterId !== id) loadAudio(id);
+            if (autoScrollTop) document.getElementById('reader-body').scrollTop = 0;
             renderSidebarList();
         }
 
@@ -2839,12 +2775,10 @@
                         div.innerHTML = `
                             <span class="related-title-text">${target.title}</span>
                             <button type="button" class="map-btn map-btn--play" style="width:34px; height:34px; border-radius:10px;">
-                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="#FDE68A" style="width:14px;height:14px;"><path d="M7.5 5.5v13l11-6.5-11-6.5z"/></svg>
                             </button>
                         `;
-                        div.querySelector('.related-title-text').addEventListener('click', () => {
-                            openRelatedModal(target);
-                        });
+                        div.querySelector('.related-title-text').addEventListener('click', () => openRelatedModal(target));
                         div.querySelector('button').addEventListener('click', () => {
                             loadAudio(target.id);
                             playCurrentAudio();
@@ -2862,20 +2796,27 @@
         let relPlaylist = [];
         let relPlaylistIdx = 0;
 
+        function buildAudioSrc(filename) {
+            return `./audio/${filename}`;
+        }
+
         function loadRelatedAudio(target) {
             const player = document.getElementById('rel-audio-player');
             player.pause();
             if (target && target.playlist && target.playlist.length > 0) {
                 relPlaylist = target.playlist;
                 relPlaylistIdx = 0;
-                player.src = `audio/${relPlaylist[0]}`;
+                player.src = buildAudioSrc(relPlaylist[0]);
+                player.load();
             } else if (target && target.audioFile) {
                 relPlaylist = [target.audioFile];
                 relPlaylistIdx = 0;
-                player.src = `audio/${target.audioFile}`;
+                player.src = buildAudioSrc(target.audioFile);
+                player.load();
             } else {
                 relPlaylist = [];
-                player.src = '';
+                player.removeAttribute('src');
+                player.load();
             }
             document.getElementById('rel-audio-current').textContent = '00:00';
             document.getElementById('rel-audio-duration').textContent = '00:00';
@@ -2888,11 +2829,18 @@
 
         function playRelatedAudio() {
             const player = document.getElementById('rel-audio-player');
-            if (!player.src) return;
-            player.play().catch(() => {
-                const fname = relPlaylist[relPlaylistIdx] || '알 수 없음';
-                showCustomAlert(`[${currentRelatedChapter ? currentRelatedChapter.title : '오디오'}]\n오디오 파일을 찾거나 재생할 수 없습니다.\n\n파일 이름: audio/${fname}`);
-            });
+            const fname = relPlaylist[relPlaylistIdx];
+            if (!fname) return;
+            if (!player.getAttribute('src')) {
+                player.src = buildAudioSrc(fname);
+                player.load();
+            }
+            const promise = player.play();
+            if (promise && typeof promise.catch === 'function') {
+                promise.catch((err) => {
+                    showCustomAlert(`[${currentRelatedChapter ? currentRelatedChapter.title : '오디오'}]\n오디오 파일을 찾거나 재생할 수 없습니다.\n\n파일 이름: audio/${fname}\n오류: ${err && err.message ? err.message : '재생 차단/미존재'}`);
+                });
+            }
         }
 
         function openRelatedModal(target) {
@@ -2957,23 +2905,29 @@
         function loadAudio(id) {
             const ch = allChapters.find(c => c.id === id);
             playingChapterId = id;
+            readAudioPlayer.pause();
             if (ch && ch.playlist && ch.playlist.length > 0) {
                 currentPlaylist = ch.playlist;
                 currentPlaylistIndex = 0;
-                readAudioPlayer.src = `audio/${currentPlaylist[0]}`;
+                readAudioPlayer.src = buildAudioSrc(currentPlaylist[0]);
+                readAudioPlayer.load();
             } else if (ch && ch.audioFile) {
                 currentPlaylist = [ch.audioFile];
                 currentPlaylistIndex = 0;
-                readAudioPlayer.src = `audio/${ch.audioFile}`;
+                readAudioPlayer.src = buildAudioSrc(ch.audioFile);
+                readAudioPlayer.load();
             } else {
                 currentPlaylist = [];
-                readAudioPlayer.src = '';
+                readAudioPlayer.removeAttribute('src');
+                readAudioPlayer.load();
             }
             currentTimeEl.textContent = "00:00";
             durationEl.textContent = "00:00";
             progressBarEl.style.width = "0%";
             progressSliderEl.value = 0;
             playerStatusText.textContent = "대기 중";
+            playBtnEl.style.display = 'inline-flex';
+            pauseBtnEl.style.display = 'none';
 
             if (ch && 'mediaSession' in navigator) {
                 navigator.mediaSession.metadata = new MediaMetadata({
@@ -2985,12 +2939,22 @@
         }
 
         function playCurrentAudio() {
-            if (!readAudioPlayer.src) return;
-            readAudioPlayer.play().catch(() => {
-                const ch = allChapters.find(c => c.id === playingChapterId);
-                const fname = currentPlaylist[currentPlaylistIndex] || '알 수 없음';
-                showCustomAlert(`[${ch ? ch.title : '오디오'}]\n오디오 파일을 찾거나 재생할 수 없습니다.\n\n파일 이름: audio/${fname}`);
-            });
+            const fname = currentPlaylist[currentPlaylistIndex];
+            if (!fname) {
+                showToast("연결된 오디오 파일이 없습니다.");
+                return;
+            }
+            if (!readAudioPlayer.getAttribute('src')) {
+                readAudioPlayer.src = buildAudioSrc(fname);
+                readAudioPlayer.load();
+            }
+            const promise = readAudioPlayer.play();
+            if (promise && typeof promise.catch === 'function') {
+                promise.catch((err) => {
+                    const ch = allChapters.find(c => c.id === playingChapterId);
+                    showCustomAlert(`[${ch ? ch.title : '오디오'}]\n오디오 파일을 찾거나 재생할 수 없습니다.\n\n파일 이름: audio/${fname}\n오류: ${err && err.message ? err.message : '재생 차단/미존재'}`);
+                });
+            }
         }
 
         // =========================================================================
@@ -3198,11 +3162,8 @@
                     document.querySelectorAll('.folder-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
                     renderDarkCardBar();
                     const groups = sectionsMap[activeSection] || [];
-                    if (groups.length > 0 && groups[0].items.length > 0) {
-                        selectChapter(groups[0].items[0].id);
-                    } else {
-                        renderSidebarList();
-                    }
+                    if (groups.length > 0 && groups[0].items.length > 0) selectChapter(groups[0].items[0].id);
+                    else renderSidebarList();
                 });
             });
 
@@ -3251,22 +3212,35 @@
 
             playBtnEl.addEventListener('click', playCurrentAudio);
             pauseBtnEl.addEventListener('click', () => readAudioPlayer.pause());
-            stopBtnEl.addEventListener('click', () => { readAudioPlayer.pause(); readAudioPlayer.currentTime = 0; playerStatusText.textContent = "정지됨"; });
+            stopBtnEl.addEventListener('click', () => {
+                readAudioPlayer.pause();
+                readAudioPlayer.currentTime = 0;
+                playBtnEl.style.display = 'inline-flex';
+                pauseBtnEl.style.display = 'none';
+                playerStatusText.textContent = "정지됨";
+            });
             backwardBtnEl.addEventListener('click', () => { readAudioPlayer.currentTime = Math.max(0, readAudioPlayer.currentTime - 10); });
             forwardBtnEl.addEventListener('click', () => { if (!isNaN(readAudioPlayer.duration)) readAudioPlayer.currentTime = Math.min(readAudioPlayer.duration, readAudioPlayer.currentTime + 10); });
             prevTrackBtnEl.addEventListener('click', () => {
                 if (currentPlaylist.length > 1 && currentPlaylistIndex > 0) {
                     currentPlaylistIndex--;
-                    readAudioPlayer.src = `audio/${currentPlaylist[currentPlaylistIndex]}`;
+                    readAudioPlayer.src = buildAudioSrc(currentPlaylist[currentPlaylistIndex]);
+                    readAudioPlayer.load();
                     playCurrentAudio();
                 } else { readAudioPlayer.currentTime = 0; }
             });
             nextTrackBtnEl.addEventListener('click', () => {
                 if (currentPlaylist.length > 1 && currentPlaylistIndex < currentPlaylist.length - 1) {
                     currentPlaylistIndex++;
-                    readAudioPlayer.src = `audio/${currentPlaylist[currentPlaylistIndex]}`;
+                    readAudioPlayer.src = buildAudioSrc(currentPlaylist[currentPlaylistIndex]);
+                    readAudioPlayer.load();
                     playCurrentAudio();
                 } else showToast("마지막 음성입니다.");
+            });
+            readAudioPlayer.addEventListener('loadedmetadata', () => {
+                if (!isNaN(readAudioPlayer.duration) && readAudioPlayer.duration > 0) {
+                    durationEl.textContent = formatTime(readAudioPlayer.duration);
+                }
             });
             readAudioPlayer.addEventListener('play', () => {
                 playBtnEl.style.display = 'none';
@@ -3277,6 +3251,11 @@
                 playBtnEl.style.display = 'inline-flex';
                 pauseBtnEl.style.display = 'none';
                 if (readAudioPlayer.currentTime > 0) playerStatusText.textContent = "일시정지";
+            });
+            readAudioPlayer.addEventListener('error', () => {
+                playBtnEl.style.display = 'inline-flex';
+                pauseBtnEl.style.display = 'none';
+                playerStatusText.textContent = "파일 오류";
             });
             readAudioPlayer.addEventListener('timeupdate', () => {
                 if (!isNaN(readAudioPlayer.duration) && readAudioPlayer.duration > 0) {
@@ -3290,7 +3269,8 @@
             readAudioPlayer.addEventListener('ended', () => {
                 if (currentPlaylistIndex < currentPlaylist.length - 1) {
                     currentPlaylistIndex++;
-                    readAudioPlayer.src = `audio/${currentPlaylist[currentPlaylistIndex]}`;
+                    readAudioPlayer.src = buildAudioSrc(currentPlaylist[currentPlaylistIndex]);
+                    readAudioPlayer.load();
                     playCurrentAudio();
                 } else {
                     playBtnEl.style.display = 'inline-flex';
@@ -3315,9 +3295,7 @@
                 e.stopPropagation();
                 editBar.classList.toggle('hidden');
             });
-            document.getElementById('close-bar-btn').addEventListener('click', () => {
-                editBar.classList.add('hidden');
-            });
+            document.getElementById('close-bar-btn').addEventListener('click', () => editBar.classList.add('hidden'));
 
             document.querySelectorAll('.modal-tab-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
@@ -3414,6 +3392,8 @@
             document.getElementById('rel-audio-stop-btn').addEventListener('click', () => {
                 relPlayer.pause();
                 relPlayer.currentTime = 0;
+                relPlayBtn.style.display = 'inline-flex';
+                relPauseBtn.style.display = 'none';
                 document.getElementById('rel-audio-status').textContent = '정지됨';
             });
             document.getElementById('rel-audio-back-btn').addEventListener('click', () => {
@@ -3425,14 +3405,16 @@
             document.getElementById('rel-audio-prev-btn').addEventListener('click', () => {
                 if (relPlaylist.length > 1 && relPlaylistIdx > 0) {
                     relPlaylistIdx--;
-                    relPlayer.src = `audio/${relPlaylist[relPlaylistIdx]}`;
+                    relPlayer.src = buildAudioSrc(relPlaylist[relPlaylistIdx]);
+                    relPlayer.load();
                     playRelatedAudio();
                 } else relPlayer.currentTime = 0;
             });
             document.getElementById('rel-audio-next-btn').addEventListener('click', () => {
                 if (relPlaylist.length > 1 && relPlaylistIdx < relPlaylist.length - 1) {
                     relPlaylistIdx++;
-                    relPlayer.src = `audio/${relPlaylist[relPlaylistIdx]}`;
+                    relPlayer.src = buildAudioSrc(relPlaylist[relPlaylistIdx]);
+                    relPlayer.load();
                     playRelatedAudio();
                 } else showToast('마지막 음성입니다.');
             });
@@ -3458,7 +3440,8 @@
             relPlayer.addEventListener('ended', () => {
                 if (relPlaylistIdx < relPlaylist.length - 1) {
                     relPlaylistIdx++;
-                    relPlayer.src = `audio/${relPlaylist[relPlaylistIdx]}`;
+                    relPlayer.src = buildAudioSrc(relPlaylist[relPlaylistIdx]);
+                    relPlayer.load();
                     playRelatedAudio();
                 } else {
                     relPlayBtn.style.display = 'inline-flex';
@@ -3565,7 +3548,7 @@
             document.getElementById('restore-summary-input').addEventListener('change', (e) => handleRestore(e, true));
 
             window.addEventListener('click', (e) => {
-                document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+                document.querySelectorAll('.dropdown-menu.open').forEach(m => { if (m !== menu) m.classList.remove('open'); });
                 if (!editBar.classList.contains('hidden') && !editBar.contains(e.target) && !settingsBtn.contains(e.target)) {
                     editBar.classList.add('hidden');
                 }
@@ -3579,9 +3562,8 @@
 
             const savedId = AppStorage.getItem("last_read_chapter_id");
             const savedCh = savedId ? allChapters.find(c => c.id === savedId) : null;
-            if (savedCh) {
-                switchSectionAndSelect(savedCh.section, savedCh.id);
-            } else {
+            if (savedCh) switchSectionAndSelect(savedCh.section, savedCh.id);
+            else {
                 renderDarkCardBar();
                 if (allChapters.length > 0) selectChapter(allChapters[0].id);
             }
