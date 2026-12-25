@@ -578,6 +578,12 @@
             background: #0D9488;
         }
 
+        .btn-icon {
+            display: none;
+            font-size: 15px;
+            line-height: 1;
+        }
+
         .reader-title-row {
             display: flex;
             align-items: baseline;
@@ -602,60 +608,114 @@
             word-break: keep-all;
         }
 
-        /* 인라인 오디오 플레이어 바 */
-        .inline-player-bar {
+        /* =========================================================
+           Miracle Audio Player Bar (miracle-audio-player.css)
+        ========================================================= */
+        .map-bar {
+            --map-bg: #F8FAFC;
+            --map-border: #E2E8F0;
+            --map-btn-bg: #FFFFFF;
+            --map-btn-border: #CBD5E1;
+            --map-btn-hover: #E2E8F0;
+            --map-ink: #0F172A;
+            --map-muted: #64748B;
+            --map-accent: #2F6F62;
+            --map-navy-start: #090F20;
+            --map-navy-end: #162447;
+            --map-gold: #FDE68A;
+
             display: flex;
             align-items: center;
             gap: 10px;
             padding: 8px 14px;
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: var(--map-bg);
+            border: 1px solid var(--map-border);
             border-radius: 12px;
             flex-wrap: wrap;
             max-width: 820px;
             width: 100%;
+            box-sizing: border-box;
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
         }
 
-        .player-controls {
+        .map-bar *,
+        .map-bar *::before,
+        .map-bar *::after {
+            box-sizing: border-box;
+        }
+
+        .map-controls {
             display: flex;
             align-items: center;
             gap: 4px;
             flex-shrink: 0;
         }
 
-        .p-btn {
-            width: 32px;
-            height: 32px;
-            border: none;
-            background: transparent;
-            border-radius: 50%;
+        .map-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--map-btn-border);
+            background: var(--map-btn-bg);
+            border-radius: 9px;
             color: #334155;
-            font-size: 14px;
-            display: flex;
+            font-size: 16px;
+            line-height: 1;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: background 0.15s, color 0.15s;
+            padding: 0;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .p-btn:hover {
-            background: #E2E8F0;
-            color: #0F172A;
+        .map-btn:hover {
+            background: var(--map-btn-hover);
+            color: var(--map-ink);
+            border-color: #94A3B8;
         }
 
-        .p-btn.play-main {
-            width: 34px;
-            height: 34px;
-            background: #0F172A;
-            color: #FFFFFF;
-            font-size: 13px;
+        .map-btn:active {
+            transform: scale(0.95);
         }
 
-        .p-btn.play-main:hover {
-            background: #1E293B;
+        .map-btn--svg {
+            color: var(--map-ink);
+            padding: 0;
         }
 
-        .player-time {
+        .map-btn--svg svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        .map-btn--play {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--map-navy-start) 0%, var(--map-navy-end) 100%);
+            border: 1.5px solid rgba(253, 230, 138, 0.55);
+            color: var(--map-gold);
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(9, 15, 32, 0.22);
+        }
+
+        .map-btn--play:hover {
+            background: linear-gradient(135deg, #162447 0%, #1E325C 100%);
+            border-color: rgba(253, 230, 138, 0.85);
+            color: #FFFBEB;
+        }
+
+        .map-progress-wrap {
+            flex: 1;
+            min-width: 110px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .map-time {
             font-size: 12.5px;
             font-weight: 600;
             color: #475569;
@@ -663,15 +723,7 @@
             white-space: nowrap;
         }
 
-        .player-progress-wrap {
-            flex: 1;
-            min-width: 100px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .player-range-container {
+        .map-range-container {
             flex: 1;
             position: relative;
             height: 6px;
@@ -680,18 +732,18 @@
             cursor: pointer;
         }
 
-        .player-range-fill {
+        .map-range-fill {
             position: absolute;
             top: 0;
             left: 0;
             height: 100%;
             width: 0%;
-            background: var(--sage-green);
+            background: var(--map-accent);
             border-radius: 999px;
             pointer-events: none;
         }
 
-        .player-range-input {
+        .map-range-input {
             position: absolute;
             inset: -8px 0;
             width: 100%;
@@ -700,9 +752,9 @@
             margin: 0;
         }
 
-        .player-status-text {
+        .map-status {
             font-size: 12px;
-            color: #64748B;
+            color: var(--map-muted);
             font-weight: 500;
             white-space: nowrap;
         }
@@ -720,6 +772,7 @@
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         .subtab-btn {
@@ -732,6 +785,10 @@
             border-radius: 8px;
             cursor: pointer;
             font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
             transition: all 0.15s;
         }
 
@@ -947,26 +1004,57 @@
             }
 
             .reader-header {
-                padding: 12px 14px 10px 14px;
+                padding: 10px 14px 10px 14px;
             }
-            .reader-title {
-                font-size: 20px;
+            /* 플레이바 위 제목 숨김 */
+            .reader-title-row {
+                display: none;
             }
-            .reader-title-sub {
-                font-size: 13px;
-            }
-            .inline-player-bar {
+
+            /* 첨부된 miracle-audio-player.css 모바일 레이아웃 */
+            .map-bar {
                 flex-direction: column;
                 align-items: stretch;
                 gap: 6px;
                 padding: 10px 12px;
+                max-width: none;
             }
-            .player-controls {
+            .map-controls {
                 justify-content: space-between;
             }
-            .player-status-text {
+            .map-status {
                 display: none;
             }
+
+            /* 본문내용~편집 글씨 숨기고 심플한 아이콘으로 교체 */
+            .reader-subtabs {
+                margin-top: 8px;
+            }
+            .reader-subtabs-left {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 6px;
+            }
+            .subtab-btn,
+            .reader-action-btn {
+                padding: 8px 0;
+                font-size: 0;
+                gap: 0;
+                border-radius: 10px;
+                justify-content: center;
+            }
+            .subtab-btn .btn-icon,
+            .reader-action-btn .btn-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+            }
+            .reader-action-btn.checked .btn-icon {
+                font-weight: 800;
+            }
+
             .reader-body {
                 padding: 16px 16px 96px 16px;
             }
@@ -1430,32 +1518,6 @@
             cursor: pointer;
         }
 
-
-
-        #related-modal-overlay .rel-audio-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 12px;
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-        #related-modal-overlay .rel-audio-controls {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
-        }
-        #related-modal-overlay .rel-audio-progress-wrap {
-            flex: 1;
-            min-width: 110px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
         #related-modal-overlay .rel-tab-row {
             display: flex;
             align-items: center;
@@ -1616,36 +1678,51 @@
                     <span class="reader-title-sub" id="reader-title-sub"></span>
                 </div>
 
-                <!-- 인라인 오디오 플레이어 -->
-                <div class="inline-player-bar">
+                <!-- Miracle Audio Player Bar -->
+                <div class="map-bar" id="inline-player-bar">
                     <audio id="read-audio-player" preload="auto" playsinline></audio>
-                    <div class="player-controls">
-                        <button class="p-btn" id="audio-prev-track-btn" title="이전 음성">⏮</button>
-                        <button class="p-btn" id="audio-backward-btn" title="10초 뒤로">⏪</button>
-                        <button class="p-btn play-main" id="audio-play-btn" title="재생">▶</button>
-                        <button class="p-btn play-main" id="audio-pause-btn" title="일시정지" style="display:none;">⏸</button>
-                        <button class="p-btn" id="audio-stop-btn" title="정지">⏹</button>
-                        <button class="p-btn" id="audio-forward-btn" title="10초 앞으로">⏩</button>
-                        <button class="p-btn" id="audio-next-track-btn" title="다음 음성">⏭</button>
+                    <div class="map-controls">
+                        <button type="button" class="map-btn map-btn--svg" id="audio-prev-track-btn" title="이전 음성" aria-label="이전 음성">⏮</button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-backward-btn" title="10초 뒤로" aria-label="10초 뒤로">⏪</button>
+                        <button type="button" class="map-btn map-btn--play" id="audio-play-btn" title="재생" aria-label="재생">▶</button>
+                        <button type="button" class="map-btn map-btn--play" id="audio-pause-btn" title="일시정지" aria-label="일시정지" style="display:none;">⏸</button>
+                        <button type="button" class="map-btn" id="audio-stop-btn" title="정지" aria-label="정지">⏹</button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-forward-btn" title="10초 앞으로" aria-label="10초 앞으로">⏩</button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-next-track-btn" title="다음 음성" aria-label="다음 음성">⏭</button>
                     </div>
-                    <div class="player-progress-wrap">
-                        <span class="player-time" id="audio-current-time">00:00</span>
-                        <div class="player-range-container">
-                            <div class="player-range-fill" id="audio-progress-bar"></div>
-                            <input type="range" class="player-range-input" id="audio-progress-slider" value="0" min="0" max="100" step="0.1">
+                    <div class="map-progress-wrap">
+                        <span class="map-time" id="audio-current-time">00:00</span>
+                        <div class="map-range-container">
+                            <div class="map-range-fill" id="audio-progress-bar"></div>
+                            <input type="range" class="map-range-input" id="audio-progress-slider" value="0" min="0" max="100" step="0.1" aria-label="재생 위치">
                         </div>
-                        <span class="player-time" id="audio-duration">00:00</span>
+                        <span class="map-time" id="audio-duration">00:00</span>
                     </div>
-                    <span class="player-status-text" id="player-status-text">대기 중</span>
+                    <span class="map-status" id="player-status-text">대기 중</span>
                 </div>
 
                 <div class="reader-subtabs">
                     <div class="reader-subtabs-left">
-                        <button class="subtab-btn active" data-pane="pane-note">본문내용</button>
-                        <button class="subtab-btn" data-pane="pane-summary">제미나이</button>
-                        <button class="subtab-btn" data-pane="pane-practice">나의 정리</button>
-                        <button class="reader-action-btn" id="reader-check-btn" title="완료 체크">✔️ 완료</button>
-                        <button class="reader-action-btn btn-edit" id="reader-inline-edit-btn">편집</button>
+                        <button type="button" class="subtab-btn active" data-pane="pane-note" title="본문내용" aria-label="본문내용">
+                            <span class="btn-icon" aria-hidden="true">📄</span>
+                            <span class="btn-label">본문내용</span>
+                        </button>
+                        <button type="button" class="subtab-btn" data-pane="pane-summary" title="제미나이" aria-label="제미나이">
+                            <span class="btn-icon" aria-hidden="true">✨</span>
+                            <span class="btn-label">제미나이</span>
+                        </button>
+                        <button type="button" class="subtab-btn" data-pane="pane-practice" title="나의 정리" aria-label="나의 정리">
+                            <span class="btn-icon" aria-hidden="true">📝</span>
+                            <span class="btn-label">나의 정리</span>
+                        </button>
+                        <button type="button" class="reader-action-btn" id="reader-check-btn" title="완료 체크" aria-label="완료 체크">
+                            <span class="btn-icon" aria-hidden="true">✓</span>
+                            <span class="btn-label">✔️ 완료</span>
+                        </button>
+                        <button type="button" class="reader-action-btn btn-edit" id="reader-inline-edit-btn" title="편집" aria-label="편집">
+                            <span class="btn-icon" aria-hidden="true">✏️</span>
+                            <span class="btn-label">편집</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1680,7 +1757,6 @@
     </div>
 
     <!-- 플로팅 설정 버튼 & 편집/백업 도구 바 -->
-
     <div class="bottom-edit-bar hidden" id="bottom-edit-bar">
         <div class="bar-header">
             <span class="bar-title">편집 및 백업 도구</span>
@@ -1819,7 +1895,6 @@
         </div>
     </div>
 
-
     <!-- 관련 교과서 미리보기 모달 -->
     <div class="modal-overlay" id="related-modal-overlay">
         <div class="modal" style="max-width:760px; height:86vh;">
@@ -1828,26 +1903,26 @@
                 <button class="close-btn" id="close-related-modal">&times;</button>
             </div>
             <div class="modal-body-scroll" style="background:#FFFFFF;">
-                <div class="rel-audio-bar">
+                <div class="map-bar rel-audio-bar" style="margin-bottom:10px; max-width:none;">
                     <audio id="rel-audio-player" preload="auto" playsinline></audio>
-                    <div class="rel-audio-controls">
-                        <button type="button" class="p-btn" id="rel-audio-prev-btn" title="이전 음성">⏮</button>
-                        <button type="button" class="p-btn" id="rel-audio-back-btn" title="10초 뒤로">⏪</button>
-                        <button type="button" class="p-btn play-main" id="rel-audio-play-btn" title="재생">▶</button>
-                        <button type="button" class="p-btn play-main" id="rel-audio-pause-btn" title="일시정지" style="display:none;">⏸</button>
-                        <button type="button" class="p-btn" id="rel-audio-stop-btn" title="정지">⏹</button>
-                        <button type="button" class="p-btn" id="rel-audio-fwd-btn" title="10초 앞으로">⏩</button>
-                        <button type="button" class="p-btn" id="rel-audio-next-btn" title="다음 음성">⏭</button>
+                    <div class="map-controls rel-audio-controls">
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-prev-btn" title="이전 음성">⏮</button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-back-btn" title="10초 뒤로">⏪</button>
+                        <button type="button" class="map-btn map-btn--play" id="rel-audio-play-btn" title="재생">▶</button>
+                        <button type="button" class="map-btn map-btn--play" id="rel-audio-pause-btn" title="일시정지" style="display:none;">⏸</button>
+                        <button type="button" class="map-btn" id="rel-audio-stop-btn" title="정지">⏹</button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-fwd-btn" title="10초 앞으로">⏩</button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-next-btn" title="다음 음성">⏭</button>
                     </div>
-                    <div class="rel-audio-progress-wrap">
-                        <span class="player-time" id="rel-audio-current">00:00</span>
-                        <div class="player-range-container">
-                            <div class="player-range-fill" id="rel-audio-bar"></div>
-                            <input type="range" class="player-range-input" id="rel-audio-slider" value="0" min="0" max="100" step="0.1">
+                    <div class="map-progress-wrap rel-audio-progress-wrap">
+                        <span class="map-time" id="rel-audio-current">00:00</span>
+                        <div class="map-range-container">
+                            <div class="map-range-fill" id="rel-audio-bar"></div>
+                            <input type="range" class="map-range-input" id="rel-audio-slider" value="0" min="0" max="100" step="0.1">
                         </div>
-                        <span class="player-time" id="rel-audio-duration">00:00</span>
+                        <span class="map-time" id="rel-audio-duration">00:00</span>
                     </div>
-                    <span class="player-status-text" id="rel-audio-status">대기 중</span>
+                    <span class="map-status" id="rel-audio-status">대기 중</span>
                 </div>
 
                 <div class="rel-tab-row">
@@ -1857,8 +1932,14 @@
                         <button type="button" class="modal-tab-btn" data-target="rel-tab-practice">나의 정리</button>
                     </div>
                     <div class="rel-actions-right">
-                        <button type="button" class="reader-action-btn" id="rel-check-btn" title="완료 체크">✔️ 완료</button>
-                        <button type="button" class="reader-action-btn btn-edit" id="rel-edit-btn">편집</button>
+                        <button type="button" class="reader-action-btn" id="rel-check-btn" title="완료 체크">
+                            <span class="btn-icon" aria-hidden="true">✓</span>
+                            <span class="btn-label">✔️ 완료</span>
+                        </button>
+                        <button type="button" class="reader-action-btn btn-edit" id="rel-edit-btn" title="편집">
+                            <span class="btn-icon" aria-hidden="true">✏️</span>
+                            <span class="btn-label">편집</span>
+                        </button>
                     </div>
                 </div>
 
@@ -1960,7 +2041,7 @@
                         title: "제6장 사랑의 가르침(54~62)",
                         sublist: ["T-6.in. 서문",
                                   {title : "T-6.I. 십자가의 메시지", playlist : ["audio_55_1.mp3", "audio_55_2.mp3", "audio_55_3.mp3"]},
-                                  {title: "T-6.II. 투사의 대안", playlist: ["audio_56_1.mp3", "audio_56_2.mp3"] },
+                                  {title : "T-6.II. 투사의 대안", playlist : ["audio_56_1.mp3", "audio_56_2.mp3"] },
                                   "T-6.III. 공격의 포기",
                                   {title : "T-6.IV. 유일한 답", playlist : ["audio_58_1.mp3", "audio_59_2.mp3"]},
                                   "T-6.V. 성령의 가르침", "T-6.V.A. 가지려면 모두에게 모두 주라",
@@ -2023,8 +2104,8 @@
                     },
                     {
                         title: "제12장 성령의 교육과정(118~125)",
-                        sublist: [{title: "T-12.I. 성령의 판단", playlist: ["audio_118_1.mp3", "audio_118_2.mp3"] },
-                                  {title: "T-12.II. 하나님을 기억하는 지름길", playlist: ["audio_119_1.mp3", "audio_119_2.mp3"]},
+                        sublist: [{title : "T-12.I. 성령의 판단", playlist: ["audio_118_1.mp3", "audio_118_2.mp3"] },
+                                  {title : "T-12.II. 하나님을 기억하는 지름길", playlist : ["audio_119_1.mp3", "audio_119_2.mp3"]},
                                   {title : "T-12.III. 실재에 대한 투자", playlist : ["audio_120_1.mp3", "audio_120_2.mp3"]},
                                   "T-12.IV. 구함과 찾음",
                                   {title : "T-12.V. 온전한 교육과정", playlist : ["audio_122_1.mp3", "audio_122_2.mp3"]},
@@ -2136,7 +2217,7 @@
                         title: "제21장 이성과 지각(223~231)",
                         sublist: ["T-21.in. 서문",
                                   {title : "T-21.I. 잊혀진 노래", playlist: ["audio_224_1.mp3", "audio_224_2.mp3"]},
-                                  {title : "T-21.II. 보는 것에 대한 책임", playlist: ["audio_225_1.mp3", "audio_225_2.mp3"]},
+                                  {title : "T-21.II. 보는 것에 대한 책임", playlist : ["audio_225_1.mp3", "audio_225_2.mp3"]},
                                   {title : "T-21.III. 믿음과 신념과 비전", playlist: ["audio_226_1.mp3", "audio_226_2.mp3", "audio_226_3.mp3"] },
                                   {title : "T-21.IV. 내면을 보는 두려움", playlist : ["audio_227_1.mp3", "audio_227_2.mp3"]},
                                   {title : "T-21.V. 이성의 기능", playlist : ["audio_228_1.mp3", "audio_228_2.mp3"]},
@@ -2287,7 +2368,7 @@
         let generalChapters = [];
         let workbookChapters = [];
         let textbookChapters = [];
-        let sectionsMap = {}; // { "교과서": [ { title, sub, items: [] } ] }
+        let sectionsMap = {};
 
         function buildDataModel() {
             let globalIndex = 1;
@@ -2617,16 +2698,6 @@
             AppStorage.setItem("last_read_chapter_id", id);
             AppStorage.setItem("last_active_section", ch.section);
 
-            const pill = document.getElementById('reader-section-pill');
-            if (pill) {
-                pill.textContent = ch.section;
-                pill.className = 'section-pill';
-                if (ch.section === '연습서 1부') pill.classList.add('theme-wb1');
-                else if (ch.section === '연습서 2부') pill.classList.add('theme-wb2');
-                else if (ch.section === '부록') pill.classList.add('theme-appendix');
-            }
-            const metaDesc = document.getElementById('reader-meta-desc');
-            if (metaDesc) metaDesc.textContent = ch.groupTitle || "";
             document.getElementById('reader-title').textContent = ch.shortTitle || ch.title;
             const isChecked = AppStorage.getItem(id + '_checked') === 'true';
             const checkBtn = document.getElementById('reader-check-btn');
@@ -2693,7 +2764,7 @@
                         div.className = 'related-item';
                         div.innerHTML = `
                             <span class="related-title-text">${target.title}</span>
-                            <button type="button" class="p-btn" style="background:#0F172A; color:#fff; width:30px; height:30px; font-size:12px;">▶</button>
+                            <button type="button" class="map-btn map-btn--play" style="width:32px; height:32px; font-size:12px;">▶</button>
                         `;
                         div.querySelector('.related-title-text').addEventListener('click', () => {
                             openRelatedModal(target);
@@ -2710,7 +2781,6 @@
             }
             relSec.style.display = 'none';
         }
-
 
         let currentRelatedChapter = null;
         let relPlaylist = [];
@@ -2736,7 +2806,7 @@
             document.getElementById('rel-audio-bar').style.width = '0%';
             document.getElementById('rel-audio-slider').value = 0;
             document.getElementById('rel-audio-status').textContent = '대기 중';
-            document.getElementById('rel-audio-play-btn').style.display = 'flex';
+            document.getElementById('rel-audio-play-btn').style.display = 'inline-flex';
             document.getElementById('rel-audio-pause-btn').style.display = 'none';
         }
 
@@ -3073,11 +3143,11 @@
             });
             readAudioPlayer.addEventListener('play', () => {
                 playBtnEl.style.display = 'none';
-                pauseBtnEl.style.display = 'flex';
+                pauseBtnEl.style.display = 'inline-flex';
                 playerStatusText.textContent = "오디오북 재생 중";
             });
             readAudioPlayer.addEventListener('pause', () => {
-                playBtnEl.style.display = 'flex';
+                playBtnEl.style.display = 'inline-flex';
                 pauseBtnEl.style.display = 'none';
                 if (readAudioPlayer.currentTime > 0) playerStatusText.textContent = "일시정지";
             });
@@ -3096,7 +3166,7 @@
                     readAudioPlayer.src = `audio/${currentPlaylist[currentPlaylistIndex]}`;
                     playCurrentAudio();
                 } else {
-                    playBtnEl.style.display = 'flex';
+                    playBtnEl.style.display = 'inline-flex';
                     pauseBtnEl.style.display = 'none';
                     playerStatusText.textContent = "재생 완료";
                 }
@@ -3245,11 +3315,11 @@
             });
             relPlayer.addEventListener('play', () => {
                 relPlayBtn.style.display = 'none';
-                relPauseBtn.style.display = 'flex';
+                relPauseBtn.style.display = 'inline-flex';
                 document.getElementById('rel-audio-status').textContent = '재생 중';
             });
             relPlayer.addEventListener('pause', () => {
-                relPlayBtn.style.display = 'flex';
+                relPlayBtn.style.display = 'inline-flex';
                 relPauseBtn.style.display = 'none';
                 if (relPlayer.currentTime > 0) document.getElementById('rel-audio-status').textContent = '일시정지';
             });
@@ -3268,7 +3338,7 @@
                     relPlayer.src = `audio/${relPlaylist[relPlaylistIdx]}`;
                     playRelatedAudio();
                 } else {
-                    relPlayBtn.style.display = 'flex';
+                    relPlayBtn.style.display = 'inline-flex';
                     relPauseBtn.style.display = 'none';
                     document.getElementById('rel-audio-status').textContent = '재생 완료';
                 }
@@ -3293,7 +3363,6 @@
                 resetModalTabs('edit-modal-overlay');
                 document.getElementById('edit-modal-overlay').style.display = 'flex';
             });
-
 
             document.getElementById('save-btn').addEventListener('click', async () => {
                 if (!generalSelectedId) return;
