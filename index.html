@@ -63,6 +63,13 @@
             -webkit-text-size-adjust: 100%;
         }
 
+        .ui-ico {
+            width: 18px;
+            height: 18px;
+            display: block;
+            flex-shrink: 0;
+        }
+
         /* =========================================================
            1. 상단 화려한 헤더 배너 (기적수업 오디오북)
         ========================================================= */
@@ -108,7 +115,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            color: #0F172A;
             box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
         }
 
@@ -135,7 +142,8 @@
         }
 
         .hero-sparkle {
-            font-size: 16px;
+            display: inline-flex;
+            color: #FDE68A;
             -webkit-text-fill-color: #FDE68A;
             filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.8));
         }
@@ -160,7 +168,6 @@
             background: transparent;
             border: none;
             color: #FDE68A;
-            font-size: 22px;
             cursor: pointer;
             transition: transform 0.25s ease, opacity 0.2s ease;
             padding: 0;
@@ -257,7 +264,7 @@
         .chapter-card {
             min-width: 148px;
             max-width: 210px;
-            padding: 9px 14px;
+            padding: 10px 14px;
             border-radius: 10px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -290,19 +297,6 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-        }
-
-        .chapter-card-sub {
-            font-size: 11px;
-            color: #94A3B8;
-            margin-top: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .chapter-card.active .chapter-card-sub {
-            color: #CBD5E1;
         }
 
         /* =========================================================
@@ -444,19 +438,13 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .sidebar-item.active .item-title {
             color: #B91C1C;
-        }
-
-        .item-sub {
-            font-size: 11.5px;
-            color: #64748B;
-            margin-top: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .item-status-dot {
@@ -496,52 +484,6 @@
             flex-shrink: 0;
         }
 
-        .reader-meta-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-        }
-
-        .reader-meta-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .section-pill {
-            background: #0F172A;
-            color: #FFFFFF;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .section-pill.theme-wb1 { background: var(--tab-wb1); }
-        .section-pill.theme-wb2 { background: var(--tab-wb2); }
-        .section-pill.theme-appendix { background: var(--tab-appendix); }
-
-        .reader-meta-desc {
-            font-size: 13px;
-            color: #475569;
-            font-weight: 500;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .reader-actions-right {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
         .reader-action-btn {
             border: 1px solid #CBD5E1;
             background: #F8FAFC;
@@ -553,6 +495,7 @@
             cursor: pointer;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 4px;
             transition: all 0.15s;
             font-family: inherit;
@@ -580,36 +523,11 @@
 
         .btn-icon {
             display: none;
-            font-size: 15px;
             line-height: 1;
         }
 
-        .reader-title-row {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-
-        .reader-title {
-            margin: 0;
-            font-size: 26px;
-            font-weight: 800;
-            color: var(--sage-green);
-            line-height: 1.25;
-        }
-
-        .reader-title-sub {
-            font-size: 15.5px;
-            font-weight: 600;
-            color: #334155;
-            line-height: 1.4;
-            word-break: keep-all;
-        }
-
         /* =========================================================
-           Miracle Audio Player Bar (miracle-audio-player.css)
+           Miracle Audio Player Bar (image_e5bacd.png 스타일)
         ========================================================= */
         .map-bar {
             --map-bg: #F8FAFC;
@@ -924,7 +842,6 @@
             width: 30px;
             height: 30px;
             border-radius: 8px;
-            font-size: 16px;
             cursor: pointer;
             align-items: center;
             justify-content: center;
@@ -938,7 +855,6 @@
             .hero-emblem {
                 width: 34px;
                 height: 34px;
-                font-size: 16px;
             }
             .hero-title {
                 font-size: 18px;
@@ -949,7 +865,6 @@
             .header-settings-btn {
                 width: 34px;
                 height: 34px;
-                font-size: 19px;
             }
             .top-nav-wrapper {
                 padding: 8px 8px 0 8px;
@@ -971,13 +886,10 @@
             }
             .chapter-card {
                 min-width: 112px;
-                padding: 7px 10px;
+                padding: 8px 10px;
             }
             .chapter-card-title {
                 font-size: 12.5px;
-            }
-            .chapter-card-sub {
-                font-size: 10px;
             }
 
             /* 모바일에서는 사이드바를 바텀 시트 드로어로 전환 */
@@ -1006,10 +918,6 @@
             .reader-header {
                 padding: 10px 14px 10px 14px;
             }
-            /* 플레이바 위 제목 숨김 */
-            .reader-title-row {
-                display: none;
-            }
 
             /* 첨부된 miracle-audio-player.css 모바일 레이아웃 */
             .map-bar {
@@ -1026,7 +934,7 @@
                 display: none;
             }
 
-            /* 본문내용~편집 글씨 숨기고 심플한 아이콘으로 교체 */
+            /* 본문내용~편집 글씨 숨기고 모노톤 심플 아이콘으로 교체 */
             .reader-subtabs {
                 margin-top: 8px;
             }
@@ -1049,12 +957,7 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 16px;
             }
-            .reader-action-btn.checked .btn-icon {
-                font-weight: 800;
-            }
-
             .reader-body {
                 padding: 16px 16px 96px 16px;
             }
@@ -1108,19 +1011,11 @@
                 border: none;
                 background: #F1F5F9;
                 border-radius: 10px;
-                font-size: 15px;
                 color: #334155;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 cursor: pointer;
-            }
-            .menu-fab {
-                bottom: calc(68px + env(safe-area-inset-bottom)) !important;
-                right: 14px !important;
-                width: 46px !important;
-                height: 46px !important;
-                font-size: 19px !important;
             }
             .bottom-edit-bar {
                 top: 60px !important;
@@ -1133,35 +1028,8 @@
         }
 
         /* =========================================================
-           6. 플로팅 설정 버튼 & 하단 편집/백업 바
+           6. 상단 설정 드롭다운 편집/백업 바
         ========================================================= */
-        .menu-fab {
-            position: fixed;
-            bottom: calc(20px + env(safe-area-inset-bottom));
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            border-radius: 25px;
-            background: #0F172A;
-            color: #FFFFFF;
-            border: 1.5px solid rgba(253, 230, 138, 0.5);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-            z-index: 490;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 20px;
-            transition: transform 0.25s, opacity 0.25s;
-        }
-
-        .menu-fab:hover { transform: scale(1.06); }
-        .menu-fab.hidden {
-            transform: scale(0) rotate(-45deg);
-            opacity: 0;
-            pointer-events: none;
-        }
-
         .bottom-edit-bar {
             position: fixed;
             top: 68px;
@@ -1212,7 +1080,6 @@
             border-radius: 7px !important;
             background: rgba(255, 255, 255, 0.08) !important;
             border: 1px solid rgba(253, 230, 138, 0.35) !important;
-            font-size: 13px !important;
             line-height: 1 !important;
             cursor: pointer;
             color: #FDE68A !important;
@@ -1264,9 +1131,7 @@
             transform: scale(0.98);
         }
 
-        .rst-btn {
-            background-color: #DC2626;
-        }
+        .rst-btn { background-color: #DC2626; }
         .btn-general-edit { background-color: #15803D; }
         .btn-wb-edit { background-color: var(--wb-color); }
         .btn-backup-note { background-color: #2563EB; }
@@ -1413,7 +1278,6 @@
         .btn-save { background: #15803D; }
         .btn-save-wb { background: var(--wb-color); }
 
-        /* 검색 가능한 커스텀 드롭다운 */
         .custom-dropdown { position: relative; width: 100%; }
         .dropdown-toggle {
             padding: 10px 12px;
@@ -1541,7 +1405,6 @@
             margin-left: 4px;
         }
 
-        /* 관련 교과서 모달 - 메인 테마 및 서브탭 통일 */
         #related-modal-overlay .modal {
             border: 1.5px solid rgba(245, 158, 11, 0.45);
             box-shadow: 0 16px 45px rgba(9, 15, 32, 0.45);
@@ -1614,7 +1477,7 @@
     </style>
 </head>
 <body>
-    <div id="app-loading">✨ 기적수업 오디오북을 불러오는 중...</div>
+    <div id="app-loading">기적수업 오디오북을 불러오는 중...</div>
 
     <!-- 커스텀 알림창 -->
     <div class="custom-alert-overlay" id="custom-alert-overlay">
@@ -1627,17 +1490,35 @@
     <!-- 1. 화려한 헤더 배너 -->
     <header class="hero-header">
         <div class="hero-left-deco">
-            <div class="hero-emblem" aria-hidden="true">🎧</div>
+            <div class="hero-emblem" aria-hidden="true">
+                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                </svg>
+            </div>
         </div>
         <div class="hero-center">
             <h1 class="hero-title">
-                <span class="hero-sparkle">✨</span>
+                <span class="hero-sparkle" aria-hidden="true">
+                    <svg class="ui-ico" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l5.8-1.9z"/>
+                    </svg>
+                </span>
                 기적수업 오디오북
-                <span class="hero-sparkle">✨</span>
+                <span class="hero-sparkle" aria-hidden="true">
+                    <svg class="ui-ico" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l5.8-1.9z"/>
+                    </svg>
+                </span>
             </h1>
             <div class="hero-subtitle">A Course in Miracles Audiobook · Premium Edition</div>
         </div>
-        <button id="header-settings-btn" class="header-settings-btn" title="편집 및 백업 설정" aria-label="설정">⚙️</button>
+        <button id="header-settings-btn" class="header-settings-btn" title="편집 및 백업 설정" aria-label="설정">
+            <svg class="ui-ico" style="width:22px;height:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+        </button>
     </header>
 
     <!-- 2. 상단 4색 폴더 탭 & 다크 가로 카드 바 -->
@@ -1662,7 +1543,11 @@
                     <h2 class="sidebar-title" id="sidebar-title">교과서 목차</h2>
                     <div style="display:flex; align-items:center; gap:6px;">
                         <span class="progress-badge" id="sidebar-progress-badge">완료 0 / 0</span>
-                        <button class="drawer-close-btn" id="drawer-close-btn" title="닫기">✕</button>
+                        <button class="drawer-close-btn" id="drawer-close-btn" title="닫기" aria-label="닫기">
+                            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
                     </div>
                 </div>
                 <input type="text" class="sidebar-search-input" id="sidebar-search-input" placeholder="목차 및 장 검색...">
@@ -1673,22 +1558,54 @@
         <!-- 우측 본문 & 오디오 플레이어 패널 -->
         <main class="reader-panel">
             <div class="reader-header">
-                <div class="reader-title-row">
-                    <h2 class="reader-title" id="reader-title">기적수업 서문</h2>
-                    <span class="reader-title-sub" id="reader-title-sub"></span>
-                </div>
-
-                <!-- Miracle Audio Player Bar -->
+                <!-- Miracle Audio Player Bar (image_e5bacd.png 스타일) -->
                 <div class="map-bar" id="inline-player-bar">
                     <audio id="read-audio-player" preload="auto" playsinline></audio>
                     <div class="map-controls">
-                        <button type="button" class="map-btn map-btn--svg" id="audio-prev-track-btn" title="이전 음성" aria-label="이전 음성">⏮</button>
-                        <button type="button" class="map-btn map-btn--svg" id="audio-backward-btn" title="10초 뒤로" aria-label="10초 뒤로">⏪</button>
-                        <button type="button" class="map-btn map-btn--play" id="audio-play-btn" title="재생" aria-label="재생">▶</button>
-                        <button type="button" class="map-btn map-btn--play" id="audio-pause-btn" title="일시정지" aria-label="일시정지" style="display:none;">⏸</button>
-                        <button type="button" class="map-btn" id="audio-stop-btn" title="정지" aria-label="정지">⏹</button>
-                        <button type="button" class="map-btn map-btn--svg" id="audio-forward-btn" title="10초 앞으로" aria-label="10초 앞으로">⏩</button>
-                        <button type="button" class="map-btn map-btn--svg" id="audio-next-track-btn" title="다음 음성" aria-label="다음 음성">⏭</button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-prev-track-btn" title="이전 음성" aria-label="이전 음성">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <text x="18" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">P</text>
+                                <path d="M27 25H10" stroke-width="2.4"/>
+                                <path d="M15 20l-5 5 5 5" stroke-width="2.4"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-backward-btn" title="10초 뒤로" aria-label="10초 뒤로">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.5 14.5A8.5 8.5 0 1 1 10 21.5" stroke-width="2.2"/>
+                                <path d="M9.5 10.5v4.5h4.5" stroke-width="2.2"/>
+                                <text x="18.5" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">10</text>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--play" id="audio-play-btn" title="재생" aria-label="재생">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 5.5v13l11-6.5-11-6.5z"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--play" id="audio-pause-btn" title="일시정지" aria-label="일시정지" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6.5" y="5.5" width="4" height="13" rx="1"/>
+                                <rect x="13.5" y="5.5" width="4" height="13" rx="1"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn" id="audio-stop-btn" title="정지" aria-label="정지">
+                            <svg class="ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="#334155">
+                                <rect x="5" y="5" width="14" height="14" rx="2"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-forward-btn" title="10초 앞으로" aria-label="10초 앞으로">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M25.5 14.5A8.5 8.5 0 1 0 26 21.5" stroke-width="2.2"/>
+                                <path d="M26.5 10.5v4.5H22" stroke-width="2.2"/>
+                                <text x="17.5" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">10</text>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="audio-next-track-btn" title="다음 음성" aria-label="다음 음성">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <text x="18" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">N</text>
+                                <path d="M9 25h17" stroke-width="2.4"/>
+                                <path d="M21 20l5 5-5 5" stroke-width="2.4"/>
+                            </svg>
+                        </button>
                     </div>
                     <div class="map-progress-wrap">
                         <span class="map-time" id="audio-current-time">00:00</span>
@@ -1704,23 +1621,51 @@
                 <div class="reader-subtabs">
                     <div class="reader-subtabs-left">
                         <button type="button" class="subtab-btn active" data-pane="pane-note" title="본문내용" aria-label="본문내용">
-                            <span class="btn-icon" aria-hidden="true">📄</span>
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="8" y1="13" x2="16" y2="13"/>
+                                    <line x1="8" y1="17" x2="13" y2="17"/>
+                                </svg>
+                            </span>
                             <span class="btn-label">본문내용</span>
                         </button>
                         <button type="button" class="subtab-btn" data-pane="pane-summary" title="제미나이" aria-label="제미나이">
-                            <span class="btn-icon" aria-hidden="true">✨</span>
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3l1.8 5.4L19 10.2l-5.2 1.8L12 17.4l-1.8-5.4L5 10.2l5.2-1.8z"/>
+                                    <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>
+                                </svg>
+                            </span>
                             <span class="btn-label">제미나이</span>
                         </button>
                         <button type="button" class="subtab-btn" data-pane="pane-practice" title="나의 정리" aria-label="나의 정리">
-                            <span class="btn-icon" aria-hidden="true">📝</span>
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                    <line x1="8" y1="7" x2="16" y2="7"/>
+                                    <line x1="8" y1="11" x2="14" y2="11"/>
+                                </svg>
+                            </span>
                             <span class="btn-label">나의 정리</span>
                         </button>
                         <button type="button" class="reader-action-btn" id="reader-check-btn" title="완료 체크" aria-label="완료 체크">
-                            <span class="btn-icon" aria-hidden="true">✓</span>
-                            <span class="btn-label">✔️ 완료</span>
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </span>
+                            <span class="btn-label">완료</span>
                         </button>
                         <button type="button" class="reader-action-btn btn-edit" id="reader-inline-edit-btn" title="편집" aria-label="편집">
-                            <span class="btn-icon" aria-hidden="true">✏️</span>
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"/>
+                                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                                </svg>
+                            </span>
                             <span class="btn-label">편집</span>
                         </button>
                     </div>
@@ -1734,7 +1679,7 @@
 
                 <div id="read-related-section" class="related-section" style="display: none;">
                     <h3>
-                        📄 함께 읽으면 좋은 교과서
+                        함께 읽으면 좋은 교과서
                         <button id="return-audio-btn" class="return-audio-btn" style="display:none;">본문 오디오로 복귀</button>
                     </h3>
                     <div id="related-list"></div>
@@ -1746,21 +1691,35 @@
     <!-- 모바일 전용 하단 목차 바 -->
     <div class="mobile-bottom-bar">
         <button class="mobile-toc-trigger" id="mobile-toc-trigger">
-            <span>☰</span>
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
             <span id="mobile-toc-label">교과서 목차</span>
             <span class="mobile-toc-meta" id="mobile-toc-meta">(0/0 완료)</span>
         </button>
         <div class="mobile-bar-actions">
-            <button class="mobile-icon-btn" id="mobile-search-btn" title="검색">🔍</button>
-            <button class="mobile-icon-btn" id="mobile-next-btn" title="다음 항목">⏭</button>
+            <button class="mobile-icon-btn" id="mobile-search-btn" title="검색" aria-label="검색">
+                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+            <button class="mobile-icon-btn" id="mobile-next-btn" title="다음 항목" aria-label="다음 항목">
+                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+                </svg>
+            </button>
         </div>
     </div>
 
-    <!-- 플로팅 설정 버튼 & 편집/백업 도구 바 -->
+    <!-- 상단 설정 드롭다운 편집/백업 도구 바 -->
     <div class="bottom-edit-bar hidden" id="bottom-edit-bar">
         <div class="bar-header">
             <span class="bar-title">편집 및 백업 도구</span>
-            <button class="bar-close-btn" id="close-bar-btn" title="메뉴 숨기기">✖</button>
+            <button class="bar-close-btn" id="close-bar-btn" title="메뉴 숨기기" aria-label="메뉴 숨기기">
+                <svg class="ui-ico" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
         </div>
         <div class="bottom-bar-row half-split">
             <button id="open-general-edit-btn" class="btn-general-edit">일반편집</button>
@@ -1784,16 +1743,16 @@
     <div class="modal-overlay" id="edit-modal-overlay">
         <div class="modal">
             <div class="modal-header">
-                <h2 class="modal-title" id="edit-modal-header-title" style="color:#15803D;">✏️ 일반 노트 편집</h2>
+                <h2 class="modal-title" id="edit-modal-header-title" style="color:#15803D;">일반 노트 편집</h2>
                 <button class="close-btn" id="close-edit-modal">&times;</button>
             </div>
             <div class="modal-body-scroll">
                 <div id="edit-dropdown-container">
-                    <label style="display:block; margin-bottom:5px; font-size:13px; font-weight:700; color:#475569;">📖 편집할 목차 선택 (교과서 및 부록)</label>
+                    <label style="display:block; margin-bottom:5px; font-size:13px; font-weight:700; color:#475569;">편집할 목차 선택 (교과서 및 부록)</label>
                     <div id="custom-dropdown-general" class="custom-dropdown">
                         <div class="dropdown-toggle">선택하세요</div>
                         <div class="dropdown-menu">
-                            <input type="text" class="dropdown-search" placeholder="🔍 목차 검색...">
+                            <input type="text" class="dropdown-search" placeholder="목차 검색...">
                             <ul class="dropdown-options-container"></ul>
                         </div>
                     </div>
@@ -1825,16 +1784,16 @@
     <div class="modal-overlay" id="wb-edit-modal-overlay">
         <div class="modal">
             <div class="modal-header">
-                <h2 class="modal-title" style="color:var(--wb-color);">📘 연습서 노트 편집</h2>
+                <h2 class="modal-title" style="color:var(--wb-color);">연습서 노트 편집</h2>
                 <button class="close-btn" id="close-wb-edit-modal">&times;</button>
             </div>
             <div class="modal-body-scroll">
                 <div>
-                    <label style="display:block; margin-bottom:5px; font-size:13px; font-weight:700; color:#475569;">📖 편집할 연습서 선택</label>
+                    <label style="display:block; margin-bottom:5px; font-size:13px; font-weight:700; color:#475569;">편집할 연습서 선택</label>
                     <div id="custom-dropdown-wb" class="custom-dropdown">
                         <div class="dropdown-toggle">선택하세요</div>
                         <div class="dropdown-menu">
-                            <input type="text" class="dropdown-search" placeholder="🔍 연습서 검색...">
+                            <input type="text" class="dropdown-search" placeholder="연습서 검색...">
                             <ul class="dropdown-options-container"></ul>
                         </div>
                     </div>
@@ -1854,19 +1813,19 @@
                     <textarea id="wb-practice-textarea" placeholder="여기에 나의 정리를 작성하세요..."></textarea>
                 </div>
                 <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:12px;">
-                    <label style="display:block; margin-bottom:8px; font-size:13px; font-weight:700; color:#475569;">🔗 관련 교과서 연결 (최대 3개)</label>
+                    <label style="display:block; margin-bottom:8px; font-size:13px; font-weight:700; color:#475569;">관련 교과서 연결 (최대 3개)</label>
                     <div style="display:flex; flex-direction:column; gap:8px;">
                         <div id="custom-dropdown-rel1" class="custom-dropdown">
                             <div class="dropdown-toggle">- 관련 교과서 선택 안함 -</div>
-                            <div class="dropdown-menu"><input type="text" class="dropdown-search" placeholder="🔍 교과서 검색..."><ul class="dropdown-options-container"></ul></div>
+                            <div class="dropdown-menu"><input type="text" class="dropdown-search" placeholder="교과서 검색..."><ul class="dropdown-options-container"></ul></div>
                         </div>
                         <div id="custom-dropdown-rel2" class="custom-dropdown">
                             <div class="dropdown-toggle">- 관련 교과서 선택 안함 -</div>
-                            <div class="dropdown-menu"><input type="text" class="dropdown-search" placeholder="🔍 교과서 검색..."><ul class="dropdown-options-container"></ul></div>
+                            <div class="dropdown-menu"><input type="text" class="dropdown-search" placeholder="교과서 검색..."><ul class="dropdown-options-container"></ul></div>
                         </div>
                         <div id="custom-dropdown-rel3" class="custom-dropdown">
                             <div class="dropdown-toggle">- 관련 교과서 선택 안함 -</div>
-                            <div class="dropdown-menu"><input type="text" class="dropdown-search" placeholder="🔍 교과서 검색..."><ul class="dropdown-options-container"></ul></div>
+                            <div class="dropdown-menu"><input type="text" class="dropdown-search" placeholder="교과서 검색..."><ul class="dropdown-options-container"></ul></div>
                         </div>
                     </div>
                 </div>
@@ -1883,7 +1842,7 @@
     <div class="modal-overlay" id="gemini-modal-overlay">
         <div class="modal" style="max-width:600px; height:70vh;">
             <div class="modal-header">
-                <h2 class="modal-title" id="gemini-modal-title" style="color:#7C3AED;">✨ 제미나이 질문 작성</h2>
+                <h2 class="modal-title" id="gemini-modal-title" style="color:#7C3AED;">제미나이 질문 작성</h2>
                 <button class="close-btn" id="close-gemini-modal">&times;</button>
             </div>
             <div class="modal-body-scroll">
@@ -1899,20 +1858,50 @@
     <div class="modal-overlay" id="related-modal-overlay">
         <div class="modal" style="max-width:760px; height:86vh;">
             <div class="modal-header">
-                <h2 class="modal-title" id="related-modal-title" style="color:var(--sage-green);">📄 교과서 본문</h2>
+                <h2 class="modal-title" id="related-modal-title" style="color:var(--sage-green);">교과서 본문</h2>
                 <button class="close-btn" id="close-related-modal">&times;</button>
             </div>
             <div class="modal-body-scroll" style="background:#FFFFFF;">
                 <div class="map-bar rel-audio-bar" style="margin-bottom:10px; max-width:none;">
                     <audio id="rel-audio-player" preload="auto" playsinline></audio>
                     <div class="map-controls rel-audio-controls">
-                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-prev-btn" title="이전 음성">⏮</button>
-                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-back-btn" title="10초 뒤로">⏪</button>
-                        <button type="button" class="map-btn map-btn--play" id="rel-audio-play-btn" title="재생">▶</button>
-                        <button type="button" class="map-btn map-btn--play" id="rel-audio-pause-btn" title="일시정지" style="display:none;">⏸</button>
-                        <button type="button" class="map-btn" id="rel-audio-stop-btn" title="정지">⏹</button>
-                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-fwd-btn" title="10초 앞으로">⏩</button>
-                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-next-btn" title="다음 음성">⏭</button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-prev-btn" title="이전 음성">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <text x="18" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">P</text>
+                                <path d="M27 25H10" stroke-width="2.4"/>
+                                <path d="M15 20l-5 5 5 5" stroke-width="2.4"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-back-btn" title="10초 뒤로">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.5 14.5A8.5 8.5 0 1 1 10 21.5" stroke-width="2.2"/>
+                                <path d="M9.5 10.5v4.5h4.5" stroke-width="2.2"/>
+                                <text x="18.5" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">10</text>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--play" id="rel-audio-play-btn" title="재생">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--play" id="rel-audio-pause-btn" title="일시정지" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+                        </button>
+                        <button type="button" class="map-btn" id="rel-audio-stop-btn" title="정지">
+                            <svg class="ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="#334155"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-fwd-btn" title="10초 앞으로">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M25.5 14.5A8.5 8.5 0 1 0 26 21.5" stroke-width="2.2"/>
+                                <path d="M26.5 10.5v4.5H22" stroke-width="2.2"/>
+                                <text x="17.5" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">10</text>
+                            </svg>
+                        </button>
+                        <button type="button" class="map-btn map-btn--svg" id="rel-audio-next-btn" title="다음 음성">
+                            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <text x="18" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">N</text>
+                                <path d="M9 25h17" stroke-width="2.4"/>
+                                <path d="M21 20l5 5-5 5" stroke-width="2.4"/>
+                            </svg>
+                        </button>
                     </div>
                     <div class="map-progress-wrap rel-audio-progress-wrap">
                         <span class="map-time" id="rel-audio-current">00:00</span>
@@ -1933,11 +1922,15 @@
                     </div>
                     <div class="rel-actions-right">
                         <button type="button" class="reader-action-btn" id="rel-check-btn" title="완료 체크">
-                            <span class="btn-icon" aria-hidden="true">✓</span>
-                            <span class="btn-label">✔️ 완료</span>
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                            <span class="btn-label">완료</span>
                         </button>
                         <button type="button" class="reader-action-btn btn-edit" id="rel-edit-btn" title="편집">
-                            <span class="btn-icon" aria-hidden="true">✏️</span>
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            </span>
                             <span class="btn-label">편집</span>
                         </button>
                     </div>
@@ -2387,15 +2380,13 @@
                     if (isObj && subItem.sublist) {
                         const group = {
                             title: rawTitle.replace(/\([^)]*\)/, '').trim(),
-                            sub: (rawTitle.match(/\(([^)]+)\)/) || [])[1] || "목차",
                             items: []
                         };
                         const allPlayId = `audio_${getNextIndex()}`;
                         const allPlayObj = {
                             id: allPlayId,
                             title: `${rawTitle} (전체 듣기)`,
-                            shortTitle: "🎧 전체 듣기",
-                            sub: "챕터 연속 재생",
+                            shortTitle: "전체 듣기",
                             playlist: subItem.playlist || null,
                             audioFile: subItem.playlist ? null : `${allPlayId}.mp3`,
                             section: sectionName,
@@ -2411,8 +2402,7 @@
                                 const deepAllObj = {
                                     id: deepAllId,
                                     title: `${nestedItem.title} (전체 듣기)`,
-                                    shortTitle: `🎧 ${nestedItem.title} (전체)`,
-                                    sub: "하위 목차 연속 재생",
+                                    shortTitle: `${nestedItem.title} (전체)`,
                                     playlist: nestedItem.playlist || null,
                                     audioFile: nestedItem.playlist ? null : `${deepAllId}.mp3`,
                                     section: sectionName,
@@ -2429,7 +2419,6 @@
                                         id: dId,
                                         title: `${rawTitle} > ${nestedItem.title} > ${dTitle}`,
                                         shortTitle: dTitle,
-                                        sub: nestedItem.title,
                                         playlist: (typeof deepItem === 'object' && deepItem.playlist) ? deepItem.playlist : null,
                                         audioFile: (typeof deepItem === 'object' && deepItem.playlist) ? null : `${dId}.mp3`,
                                         section: sectionName,
@@ -2445,7 +2434,6 @@
                                     id: dId,
                                     title: `${rawTitle} > ${dTitle}`,
                                     shortTitle: dTitle,
-                                    sub: group.title,
                                     playlist: (typeof nestedItem === 'object' && nestedItem.playlist) ? nestedItem.playlist : null,
                                     audioFile: (typeof nestedItem === 'object' && nestedItem.playlist) ? null : `${dId}.mp3`,
                                     section: sectionName,
@@ -2460,7 +2448,7 @@
                         const startNum = parseInt(rangeMatch[1], 10);
                         const endNum = parseInt(rangeMatch[2], 10);
                         const formattedTitle = rawTitle.replace(/^(\d+)~(\d+)과$/, "$1과~$2과");
-                        const group = { title: formattedTitle, sub: "", items: [] };
+                        const group = { title: formattedTitle, items: [] };
 
                         for (let i = startNum; i <= endNum; i++) {
                             let preItems = [];
@@ -2489,7 +2477,7 @@
 
                             preItems.forEach(pTitle => {
                                 const pId = `audio_${getNextIndex()}`;
-                                const pObj = { id: pId, title: pTitle, shortTitle: pTitle, sub: "주제/서문", audioFile: `${pId}.mp3`, section: sectionName, groupTitle: group.title };
+                                const pObj = { id: pId, title: pTitle, shortTitle: pTitle, audioFile: `${pId}.mp3`, section: sectionName, groupTitle: group.title };
                                 allChapters.push(pObj);
                                 group.items.push(pObj);
                             });
@@ -2502,7 +2490,6 @@
                                 id: lessonId,
                                 title: lessonTitle,
                                 shortTitle: lessonTitle,
-                                sub: sectionName,
                                 playlist: isDual ? [`${lessonId}_1.mp3`, `${lessonId}_2.mp3`] : null,
                                 audioFile: isDual ? null : `${lessonId}.mp3`,
                                 section: sectionName,
@@ -2517,7 +2504,6 @@
                             id: subId,
                             title: rawTitle,
                             shortTitle: rawTitle,
-                            sub: rawTitle.includes("서문") ? "Introduction" : "Guide",
                             playlist: (isObj && subItem.playlist) ? subItem.playlist : null,
                             audioFile: (isObj && subItem.playlist) ? null : `${subId}.mp3`,
                             section: sectionName,
@@ -2526,7 +2512,6 @@
                         allChapters.push(singleObj);
                         sectionsMap[sectionName].push({
                             title: rawTitle,
-                            sub: rawTitle === "기적수업 서문" ? "기본 안내" : (rawTitle === "연습서 서문" ? "" : (rawTitle.includes("서문") ? "Introduction" : "안내")),
                             items: [singleObj]
                         });
                     }
@@ -2582,10 +2567,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'chapter-card' + (idx === activeGroupIdx ? ' active' : '');
-                btn.innerHTML = `
-                    <div class="chapter-card-title">${grp.title}</div>
-                    ${grp.sub ? `<div class="chapter-card-sub">${grp.sub}</div>` : ''}
-                `;
+                btn.innerHTML = `<div class="chapter-card-title">${grp.title}</div>`;
                 btn.addEventListener('click', () => {
                     activeGroupIdx = idx;
                     renderDarkCardBar();
@@ -2633,16 +2615,18 @@
                 return;
             }
 
+            const headphoneSvg = `<svg class="ui-ico" style="width:14px;height:14px;color:#475569;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`;
+
             itemsToShow.forEach((ch, idx) => {
                 const isChecked = AppStorage.getItem(ch.id + '_checked') === 'true';
                 const row = document.createElement('div');
                 row.className = 'sidebar-item' + (ch.id === currentOpenedReadId ? ' active' : '');
                 const numStr = String(idx + 1).padStart(2, '0');
+                const titleHtml = ch.isAllPlay ? `${headphoneSvg}<span>${ch.shortTitle || ch.title}</span>` : `<span>${ch.shortTitle || ch.title}</span>`;
                 row.innerHTML = `
                     <div class="item-num-badge">${numStr}</div>
                     <div class="item-text-wrap">
-                        <div class="item-title">${ch.shortTitle || ch.title}</div>
-                        <div class="item-sub">${ch.sub || ch.groupTitle || ch.section}</div>
+                        <div class="item-title">${titleHtml}</div>
                     </div>
                     <button type="button" class="item-status-dot ${isChecked ? 'checked' : ''}" title="완료 체크 토글"></button>
                 `;
@@ -2698,10 +2682,8 @@
             AppStorage.setItem("last_read_chapter_id", id);
             AppStorage.setItem("last_active_section", ch.section);
 
-            document.getElementById('reader-title').textContent = ch.shortTitle || ch.title;
             const isChecked = AppStorage.getItem(id + '_checked') === 'true';
-            const checkBtn = document.getElementById('reader-check-btn');
-            checkBtn.classList.toggle('checked', isChecked);
+            document.getElementById('reader-check-btn').classList.toggle('checked', isChecked);
 
             const cleanText = (val) => {
                 if (!val) return '';
@@ -2711,17 +2693,6 @@
             };
 
             const noteText = cleanText(AppStorage.getItem(id + '_note'));
-
-            const titleSub = document.getElementById('reader-title-sub');
-            if (titleSub) {
-                let wbSubtitle = "";
-                if ((ch.section === '연습서 1부' || ch.section === '연습서 2부') && /^제\d+과/.test(ch.title) && noteText) {
-                    const firstLine = noteText.split('\n')[0].trim();
-                    const cleanedLine = firstLine.replace(/^#+\s*/, '').replace(/^제\d+과(?:~\d+과)?\s*/, '').trim();
-                    wbSubtitle = cleanedLine;
-                }
-                titleSub.textContent = wbSubtitle;
-            }
             const sumText = cleanText(AppStorage.getItem(id + '_summary'));
             const pracText = cleanText(AppStorage.getItem(id + '_practice'));
 
@@ -2764,7 +2735,9 @@
                         div.className = 'related-item';
                         div.innerHTML = `
                             <span class="related-title-text">${target.title}</span>
-                            <button type="button" class="map-btn map-btn--play" style="width:32px; height:32px; font-size:12px;">▶</button>
+                            <button type="button" class="map-btn map-btn--play" style="width:34px; height:34px; border-radius:10px;">
+                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>
+                            </button>
                         `;
                         div.querySelector('.related-title-text').addEventListener('click', () => {
                             openRelatedModal(target);
@@ -2828,7 +2801,7 @@
                 return s;
             };
             const modal = document.getElementById('related-modal-overlay');
-            document.getElementById('related-modal-title').textContent = `📄 ${target.title}`;
+            document.getElementById('related-modal-title').textContent = target.title;
 
             const isChecked = AppStorage.getItem(target.id + '_checked') === 'true';
             document.getElementById('rel-check-btn').classList.toggle('checked', isChecked);
@@ -3065,7 +3038,6 @@
                 document.getElementById('custom-alert-overlay').style.display = 'none';
             });
 
-            // 4색 폴더 탭 클릭
             document.querySelectorAll('.folder-tab-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     activeSection = btn.dataset.section;
@@ -3082,7 +3054,6 @@
                 });
             });
 
-            // 본문 / 제미나이 / 나의 정리 서브 탭
             document.querySelectorAll('.subtab-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const targetPane = btn.dataset.pane;
@@ -3097,15 +3068,12 @@
                 });
             });
 
-            // 검색 입력
             document.getElementById('sidebar-search-input').addEventListener('input', () => renderSidebarList());
 
-            // 완료 체크 버튼
             document.getElementById('reader-check-btn').addEventListener('click', () => {
                 if (currentOpenedReadId) toggleChapterCheck(currentOpenedReadId);
             });
 
-            // 모바일 드로어 버튼들
             document.getElementById('mobile-toc-trigger').addEventListener('click', openMobileDrawer);
             document.getElementById('mobile-search-btn').addEventListener('click', () => {
                 openMobileDrawer();
@@ -3121,7 +3089,6 @@
                 } else showToast("마지막 항목입니다.");
             });
 
-            // 오디오 플레이어 이벤트
             playBtnEl.addEventListener('click', playCurrentAudio);
             pauseBtnEl.addEventListener('click', () => readAudioPlayer.pause());
             stopBtnEl.addEventListener('click', () => { readAudioPlayer.pause(); readAudioPlayer.currentTime = 0; playerStatusText.textContent = "정지됨"; });
@@ -3182,7 +3149,6 @@
                 }
             });
 
-            // 상단 설정 아이콘 및 설정 모달 토글
             const settingsBtn = document.getElementById('header-settings-btn');
             const editBar = document.getElementById('bottom-edit-bar');
             settingsBtn.addEventListener('click', (e) => {
@@ -3193,7 +3159,6 @@
                 editBar.classList.add('hidden');
             });
 
-            // 모달 탭 전환
             document.querySelectorAll('.modal-tab-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     const currentBtn = e.currentTarget;
@@ -3203,7 +3168,6 @@
                 });
             });
 
-            // 편집 드롭다운들
             let generalSelectedId = generalChapters[0]?.id || "";
             const generalDD = setupCustomDropdown('custom-dropdown-general', generalChapters, (id) => {
                 generalSelectedId = id;
@@ -3233,7 +3197,6 @@
                 rel3DD.setValue(AppStorage.getItem(wbSelectedId + '_rel3') || '');
             }
 
-            // 편집 버튼
             document.getElementById('reader-inline-edit-btn').addEventListener('click', () => {
                 const ch = allChapters.find(c => c.id === currentOpenedReadId);
                 if (!ch) return;
@@ -3248,7 +3211,7 @@
                     generalDD.setValue(generalSelectedId);
                     loadGeneralEdit();
                     document.getElementById('edit-dropdown-container').style.display = 'none';
-                    document.getElementById('edit-modal-header-title').textContent = `✏️ ${ch.shortTitle || ch.title} 편집`;
+                    document.getElementById('edit-modal-header-title').textContent = `${ch.shortTitle || ch.title} 편집`;
                     resetModalTabs('edit-modal-overlay');
                     document.getElementById('edit-modal-overlay').style.display = 'flex';
                 }
@@ -3257,7 +3220,7 @@
                 generalDD.setValue(generalSelectedId);
                 loadGeneralEdit();
                 document.getElementById('edit-dropdown-container').style.display = 'block';
-                document.getElementById('edit-modal-header-title').textContent = '✏️ 일반 노트 편집';
+                document.getElementById('edit-modal-header-title').textContent = '일반 노트 편집';
                 resetModalTabs('edit-modal-overlay');
                 document.getElementById('edit-modal-overlay').style.display = 'flex';
             });
@@ -3359,7 +3322,7 @@
                 generalDD.setValue(generalSelectedId);
                 loadGeneralEdit();
                 document.getElementById('edit-dropdown-container').style.display = 'none';
-                document.getElementById('edit-modal-header-title').textContent = `✏️ ${currentRelatedChapter.shortTitle || currentRelatedChapter.title} 편집`;
+                document.getElementById('edit-modal-header-title').textContent = `${currentRelatedChapter.shortTitle || currentRelatedChapter.title} 편집`;
                 resetModalTabs('edit-modal-overlay');
                 document.getElementById('edit-modal-overlay').style.display = 'flex';
             });
@@ -3392,13 +3355,13 @@
 
             document.getElementById('gemini-general-btn').addEventListener('click', () => {
                 activeGeminiType = 'general';
-                document.getElementById('gemini-modal-title').textContent = '✨ 교과서 제미나이 질문 작성';
+                document.getElementById('gemini-modal-title').textContent = '교과서 제미나이 질문 작성';
                 document.getElementById('gemini-prompt-textarea').value = AppStorage.getItem('global_gemini_prompt_general') || '';
                 document.getElementById('gemini-modal-overlay').style.display = 'flex';
             });
             document.getElementById('gemini-btn').addEventListener('click', () => {
                 activeGeminiType = 'wb';
-                document.getElementById('gemini-modal-title').textContent = '✨ 연습서 제미나이 질문 작성';
+                document.getElementById('gemini-modal-title').textContent = '연습서 제미나이 질문 작성';
                 document.getElementById('gemini-prompt-textarea').value = AppStorage.getItem('global_gemini_prompt_wb') || '';
                 document.getElementById('gemini-modal-overlay').style.display = 'flex';
             });
@@ -3418,7 +3381,6 @@
                 navigator.clipboard.writeText(text).then(() => showToast("복사되었습니다."));
             });
 
-            // 초기화 및 백업/복원
             document.getElementById('reset-general-btn').addEventListener('click', async () => {
                 if (confirm("교과서 및 부록의 완료 체크를 초기화하시겠습니까?")) {
                     for (const ch of generalChapters) await AppStorage.removeItem(ch.id + '_checked');
