@@ -482,6 +482,25 @@
             border-bottom: 1px solid #E2E8F0;
             background: #FFFFFF;
             flex-shrink: 0;
+            z-index: 12;
+        }
+
+        /* 모든 모드에서 스크롤 시 고정되는 연습서/항목 제목 바 */
+        .reader-sticky-title {
+            display: none;
+            padding: 10px 32px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--sage-green);
+            line-height: 1.45;
+            flex-shrink: 0;
+            z-index: 11;
+            word-break: keep-all;
+        }
+        .reader-sticky-title.visible {
+            display: block;
         }
 
         .reader-action-btn {
@@ -721,7 +740,7 @@
         .reader-body {
             flex: 1;
             overflow-y: auto;
-            padding: 24px 32px 100px 32px;
+            padding: 20px 32px 100px 32px;
             -webkit-overflow-scrolling: touch;
             background: #FFFFFF;
         }
@@ -815,7 +834,7 @@
         }
 
         /* =========================================================
-           5. 모바일 전용 하단 목차 바 & 드로어 (<= 768px)
+           5. 모바일 전용 하단 목차 바 & 좌->우 슬라이드 드로어 (<= 768px)
         ========================================================= */
         .mobile-bottom-bar {
             display: none;
@@ -892,24 +911,25 @@
                 font-size: 12.5px;
             }
 
-            /* 모바일에서는 사이드바를 바텀 시트 드로어로 전환 */
+            /* 모바일에서는 사이드바를 좌->우 슬라이딩 드로어로 전환 */
             .sidebar-panel {
                 position: fixed;
+                top: 0;
                 left: 0;
-                right: 0;
                 bottom: 0;
-                width: 100%;
-                max-width: 100%;
-                height: 76vh;
-                border-right: none;
-                border-radius: 20px 20px 0 0;
-                box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
-                transform: translateY(105%);
+                width: 82vw;
+                max-width: 340px;
+                height: 100vh;
+                height: 100dvh;
+                border-right: 1px solid var(--border-light);
+                border-radius: 0 20px 20px 0;
+                box-shadow: 12px 0 32px rgba(0, 0, 0, 0.25);
+                transform: translateX(-105%);
                 transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1);
                 z-index: 70;
             }
             .sidebar-panel.drawer-open {
-                transform: translateY(0);
+                transform: translateX(0);
             }
             .drawer-close-btn {
                 display: inline-flex;
@@ -920,6 +940,11 @@
                 display: flex;
                 align-items: center;
                 gap: 8px;
+            }
+
+            .reader-sticky-title {
+                padding: 8px 14px;
+                font-size: 15.5px;
             }
 
             /* 플레이바 폭 축소 + 2줄 구성 */
@@ -1008,14 +1033,14 @@
             #reader-inline-edit-btn                { grid-column: 4 / 7; grid-row: 2; }
 
             .reader-body {
-                padding: 16px 16px 96px 16px;
+                padding: 14px 16px 96px 16px;
             }
             .reader-content-pane {
                 font-size: 16px;
                 line-height: 1.75;
             }
 
-            /* 모바일 하단 고정 목차 바 */
+            /* 모바일 하단 고정 바 (목차 슬라이드 트리거 + 이전/다음) */
             .mobile-bottom-bar {
                 display: flex;
                 position: fixed;
@@ -1023,36 +1048,46 @@
                 right: 0;
                 bottom: 0;
                 height: calc(56px + env(safe-area-inset-bottom));
-                padding: 0 14px env(safe-area-inset-bottom) 14px;
+                padding: 0 12px env(safe-area-inset-bottom) 12px;
                 background: #FFFFFF;
                 border-top: 1px solid #CBD5E1;
                 box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
                 align-items: center;
                 justify-content: space-between;
+                gap: 8px;
                 z-index: 50;
             }
             .mobile-toc-trigger {
                 display: flex;
                 align-items: center;
-                gap: 8px;
+                gap: 7px;
                 border: none;
                 background: transparent;
                 font-family: inherit;
-                font-size: 14px;
+                font-size: 13.5px;
                 font-weight: 700;
                 color: #0F172A;
                 cursor: pointer;
                 padding: 8px 4px;
+                min-width: 0;
+                flex: 1;
+            }
+            .mobile-toc-trigger > span:nth-child(2) {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
             .mobile-toc-meta {
-                font-size: 12.5px;
+                font-size: 12px;
                 font-weight: 500;
                 color: #64748B;
+                white-space: nowrap;
             }
             .mobile-bar-actions {
                 display: flex;
                 align-items: center;
                 gap: 6px;
+                flex-shrink: 0;
             }
             .mobile-icon-btn {
                 width: 36px;
@@ -1581,7 +1616,7 @@
     </div>
     <div class="dark-card-bar" id="dark-card-bar"></div>
 
-    <!-- 3. 메인 워크스페이스 (태블릿: 좌우 2단 분할 / 모바일: 본문 + 하단 시트) -->
+    <!-- 3. 메인 워크스페이스 (태블릿/PC: 좌우 2단 분할 / 모바일: 본문 + 좌->우 슬라이드 드로어) -->
     <div class="main-workspace">
         <div class="drawer-backdrop" id="drawer-backdrop"></div>
 
@@ -1721,6 +1756,9 @@
                 </div>
             </div>
 
+            <!-- 모든 모드에서 스크롤 시 고정되는 제목 바 -->
+            <div class="reader-sticky-title" id="reader-sticky-title"></div>
+
             <div class="reader-body" id="reader-body">
                 <div id="pane-note" class="reader-content-pane active">작성된 노트가 없습니다.</div>
                 <div id="pane-summary" class="reader-content-pane">작성된 정리가 없습니다.</div>
@@ -1737,7 +1775,7 @@
         </main>
     </div>
 
-    <!-- 모바일 전용 하단 목차 바 -->
+    <!-- 모바일 전용 하단 바 (목차 슬라이드 트리거 + 이전/다음) -->
     <div class="mobile-bottom-bar">
         <button class="mobile-toc-trigger" id="mobile-toc-trigger">
             <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1747,9 +1785,9 @@
             <span class="mobile-toc-meta" id="mobile-toc-meta">(0/0 완료)</span>
         </button>
         <div class="mobile-bar-actions">
-            <button class="mobile-icon-btn" id="mobile-search-btn" title="검색" aria-label="검색">
+            <button class="mobile-icon-btn" id="mobile-prev-btn" title="이전 항목" aria-label="이전 항목">
                 <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="5" x2="5" y2="19"/>
                 </svg>
             </button>
             <button class="mobile-icon-btn" id="mobile-next-btn" title="다음 항목" aria-label="다음 항목">
@@ -1760,7 +1798,7 @@
         </div>
     </div>
 
-    <!-- 상단 설정 드롭다운 편집/백업 도구 바 -->
+    <!-- 상단 설정 드롭다운 편집/백업 바 -->
     <div class="bottom-edit-bar hidden" id="bottom-edit-bar">
         <div class="bar-header">
             <span class="bar-title">편집 및 백업 도구</span>
@@ -2724,6 +2762,23 @@
             }).join('<br>');
         }
 
+        function updateStickyTitle(ch, noteText) {
+            const stickyEl = document.getElementById('reader-sticky-title');
+            if (!stickyEl || !ch) return;
+            let headline = '';
+            if ((ch.section === '연습서 1부' || ch.section === '연습서 2부') && /^제\d+과/.test(ch.title) && noteText) {
+                const firstLine = noteText.split('\n')[0].trim();
+                headline = firstLine.replace(/^#+\s*/, '').trim();
+            }
+            if (headline) {
+                stickyEl.innerHTML = formatNoteContent(headline);
+                stickyEl.classList.add('visible');
+            } else {
+                stickyEl.innerHTML = '';
+                stickyEl.classList.remove('visible');
+            }
+        }
+
         function selectChapter(id, autoScrollTop = true) {
             const ch = allChapters.find(c => c.id === id);
             if (!ch) return;
@@ -2744,6 +2799,8 @@
             const noteText = cleanText(AppStorage.getItem(id + '_note'));
             const sumText = cleanText(AppStorage.getItem(id + '_summary'));
             const pracText = cleanText(AppStorage.getItem(id + '_practice'));
+
+            updateStickyTitle(ch, noteText);
 
             const paneNote = document.getElementById('pane-note');
             paneNote.innerHTML = noteText ? formatNoteContent(noteText) : '<div class="empty-placeholder">작성된 노트가 없습니다. <b>편집</b> 버튼을 눌러 본문을 입력하세요.</div>';
@@ -3124,12 +3181,15 @@
             });
 
             document.getElementById('mobile-toc-trigger').addEventListener('click', openMobileDrawer);
-            document.getElementById('mobile-search-btn').addEventListener('click', () => {
-                openMobileDrawer();
-                setTimeout(() => document.getElementById('sidebar-search-input').focus(), 260);
-            });
             document.getElementById('drawer-close-btn').addEventListener('click', closeMobileDrawer);
             document.getElementById('drawer-backdrop').addEventListener('click', closeMobileDrawer);
+            document.getElementById('mobile-prev-btn').addEventListener('click', () => {
+                const idx = allChapters.findIndex(c => c.id === currentOpenedReadId);
+                if (idx > 0) {
+                    const prev = allChapters[idx - 1];
+                    switchSectionAndSelect(prev.section, prev.id);
+                } else showToast("첫 번째 항목입니다.");
+            });
             document.getElementById('mobile-next-btn').addEventListener('click', () => {
                 const idx = allChapters.findIndex(c => c.id === currentOpenedReadId);
                 if (idx >= 0 && idx < allChapters.length - 1) {
