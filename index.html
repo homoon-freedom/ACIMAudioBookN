@@ -177,9 +177,7 @@
             transform: rotate(35deg) scale(1.1);
             opacity: 0.9;
         }
-        .header-settings-btn:active {
-            transform: scale(0.95);
-        }
+        .header-settings-btn:active { transform: scale(0.95); }
 
         /* =========================================================
            2. 4색 폴더 탭 & 다크 가로 카드 바
@@ -2379,8 +2377,8 @@
                         const allPlayId = `audio_${getNextIndex()}`;
                         const allPlayObj = {
                             id: allPlayId,
-                            title: `${rawTitle} (전체 듣기)`,
-                            shortTitle: "전체 듣기",
+                            title: rawTitle,
+                            shortTitle: rawTitle,
                             playlist: subItem.playlist || null,
                             audioFile: subItem.playlist ? null : `${allPlayId}.mp3`,
                             section: sectionName,
@@ -2395,8 +2393,8 @@
                                 const deepAllId = `audio_${getNextIndex()}`;
                                 const deepAllObj = {
                                     id: deepAllId,
-                                    title: `${nestedItem.title} (전체 듣기)`,
-                                    shortTitle: `${nestedItem.title} (전체)`,
+                                    title: nestedItem.title,
+                                    shortTitle: nestedItem.title,
                                     playlist: nestedItem.playlist || null,
                                     audioFile: nestedItem.playlist ? null : `${deepAllId}.mp3`,
                                     section: sectionName,
@@ -3548,7 +3546,7 @@
             document.getElementById('restore-summary-input').addEventListener('change', (e) => handleRestore(e, true));
 
             window.addEventListener('click', (e) => {
-                document.querySelectorAll('.dropdown-menu.open').forEach(m => { if (m !== menu) m.classList.remove('open'); });
+                document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
                 if (!editBar.classList.contains('hidden') && !editBar.contains(e.target) && !settingsBtn.contains(e.target)) {
                     editBar.classList.add('hidden');
                 }
