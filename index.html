@@ -269,6 +269,7 @@
     .add-form {
       display: flex;
       flex-wrap: nowrap;
+      align-items: center;
       gap: 8px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -297,17 +298,22 @@
       min-width: 0;
     }
 
-    .add-form button {
+    .add-item-btn {
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--green);
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 9px 18px;
-      font-weight: 700;
-      font-size: 14px;
       cursor: pointer;
-      white-space: nowrap;
+    }
+
+    .add-item-btn:hover {
+      filter: brightness(0.94);
     }
 
     .category-card {
@@ -643,6 +649,12 @@
         padding: 8px 9px;
       }
 
+      .add-item-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+
       .progress-meta {
         font-size: 11px;
       }
@@ -655,11 +667,6 @@
       .add-cat-btn {
         width: 30px;
         height: 30px;
-      }
-
-      .add-form button {
-        font-size: 12px;
-        padding: 8px 11px;
       }
 
       .category-card {
@@ -756,7 +763,12 @@
     <form class="add-form" id="addForm">
       <select id="categorySelect" aria-label="카테고리 선택"></select>
       <input id="itemInput" type="text" placeholder="준비물 입력" required />
-      <button type="submit">추가</button>
+      <button class="add-item-btn" type="submit" aria-label="준비물 추가" title="준비물 추가">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="M5 12h14"></path>
+        </svg>
+      </button>
     </form>
 
     <main id="checklistContainer"></main>
