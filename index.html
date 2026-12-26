@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="./images/apple-touch-icon.png">
   <title>오키나와 여행 준비 체크리스트</title>
   <style>
     :root {
@@ -105,7 +107,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 12px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .user-bar label {
@@ -127,6 +129,84 @@
     .user-bar input {
       flex: 1;
       min-width: 150px;
+    }
+
+    .user-manager {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .user-manager summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .user-form-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .user-form-grid input,
+    .user-form-grid select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .user-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .user-chip.active {
+      border-color: var(--primary);
+      background: #e0f2fe;
+      color: var(--primary-dark);
+    }
+
+    .chip-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 6px;
+    }
+
+    .chip-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .chip-btn.danger:hover {
+      background: #fee2e2;
+      color: var(--danger);
     }
 
     .progress-wrap {
@@ -323,11 +403,17 @@
       background: #fee2e2;
     }
 
+    @media (max-width: 680px) {
+      .user-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media print {
       body {
         background: #fff;
       }
-      .toolbar, .add-form, .delete-btn, .user-bar button, .user-bar select {
+      .toolbar, .add-form, .delete-btn, .user-bar button, .user-bar select, .user-manager {
         display: none;
       }
       .container {
@@ -348,16 +434,31 @@
         <span class="status-pill warn" id="syncStatus">로컬 모드 (Supabase 미연결)</span>
       </div>
       <h1 id="pageTitle">오키나와 여행 준비 체크리스트</h1>
-      <p class="subtitle">상단 이름을 바꿔 사람별로 체크리스트를 분리 관리하고 Supabase에 저장합니다.</p>
+      <p class="subtitle">사용자를 등록·저장하고 사람별로 체크리스트를 분리 관리합니다.</p>
 
       <div class="user-bar">
-        <label for="userNameInput">여행자 이름</label>
+        <label for="userNameInput">현재 사용자</label>
         <input id="userNameInput" type="text" placeholder="예: 지민, 현우" />
-        <button class="btn primary" id="switchUserBtn" type="button">불러오기 / 전환</button>
-        <select id="knownUsersSelect" aria-label="저장된 여행자 목록">
-          <option value="">저장된 이름 선택</option>
+        <button class="btn primary" id="switchUserBtn" type="button">전환 / 저장</button>
+        <select id="knownUsersSelect" aria-label="저장된 사용자 목록">
+          <option value="">저장된 사용자 선택</option>
         </select>
       </div>
+
+      <details class="user-manager" id="userManager">
+        <summary>사용자 설정 및 저장 관리 (추가 · 이름 변경 · 기본값 · 삭제)</summary>
+        <form class="user-form-grid" id="profileForm">
+          <input id="profileNameInput" type="text" placeholder="새 사용자 이름 또는 수정할 이름" required />
+          <select id="profileRoleSelect" aria-label="여행 스타일/메모">
+            <option value="일반 여행자">일반 여행자</option>
+            <option value="렌터카 담당">렌터카 담당</option>
+            <option value="스노클링/액티비티">스노클링/액티비티</option>
+            <option value="아이 동반">아이 동반</option>
+          </select>
+          <button class="btn primary" type="submit" id="saveProfileBtn">사용자 저장</button>
+        </form>
+        <div class="user-list" id="userChips"></div>
+      </details>
 
       <div class="progress-wrap">
         <div class="progress-bar" id="progressBar"></div>
@@ -390,12 +491,13 @@
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
     // 여기에 Supabase Project URL과 anon public key를 직접 입력하세요.
-    const SUPABASE_URL = "https://ocghxynajjbkpbyljxzg.supabase.co/rest/v1/";
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9jZ2h4eW5hampia3BieWxqeHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU2OTg4MTksImV4cCI6MjA5MTI3NDgxOX0.weaiOCV0UMjsfSmEI_WU_0L4qJUOGRrtoWEwPKN26is";
-    const TABLE_NAME = "okinawa_checklists";
+    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const CHECKLIST_TABLE = "okinawa_checklists";
+    const USERS_TABLE = "okinawa_users";
 
-    const LAST_USER_KEY = "okinawa_last_user_v1";
-    const KNOWN_USERS_KEY = "okinawa_known_users_v1";
+    const DEFAULT_USER_KEY = "okinawa_default_user_v1";
+    const PROFILES_KEY = "okinawa_user_profiles_v1";
     const LOCAL_PREFIX = "okinawa_checklist_user_v1_";
 
     const CATEGORIES = ["전체", "서류 · 예약", "돈 · 통신", "의류 · 오키나와 필수", "전자기기 · 세면"];
@@ -432,7 +534,10 @@
 
     const supabase = hasConfig ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-    let currentUser = (localStorage.getItem(LAST_USER_KEY) || "기본").trim() || "기본";
+    let profiles = loadLocalProfiles();
+    let defaultUser = (localStorage.getItem(DEFAULT_USER_KEY) || profiles[0]?.name || "기본").trim() || "기본";
+    let currentUser = defaultUser;
+    let editingOriginalName = null;
     let currentFilter = "전체";
     let items = [];
 
@@ -440,6 +545,11 @@
       userNameInput: document.getElementById("userNameInput"),
       switchUserBtn: document.getElementById("switchUserBtn"),
       knownUsersSelect: document.getElementById("knownUsersSelect"),
+      profileForm: document.getElementById("profileForm"),
+      profileNameInput: document.getElementById("profileNameInput"),
+      profileRoleSelect: document.getElementById("profileRoleSelect"),
+      saveProfileBtn: document.getElementById("saveProfileBtn"),
+      userChips: document.getElementById("userChips"),
       pageTitle: document.getElementById("pageTitle"),
       syncStatus: document.getElementById("syncStatus"),
       syncBtn: document.getElementById("syncBtn"),
@@ -460,31 +570,153 @@
       el.syncStatus.className = `status-pill ${type}`;
     }
 
-    function getKnownUsers() {
+    function loadLocalProfiles() {
       try {
-        const raw = JSON.parse(localStorage.getItem(KNOWN_USERS_KEY) || "[]");
+        const raw = JSON.parse(localStorage.getItem(PROFILES_KEY) || "[]");
         return Array.isArray(raw) ? raw : [];
       } catch {
         return [];
       }
     }
 
-    function rememberUser(name) {
-      const list = Array.from(new Set([name, ...getKnownUsers()])).slice(0, 30);
-      localStorage.setItem(KNOWN_USERS_KEY, JSON.stringify(list));
-      localStorage.setItem(LAST_USER_KEY, name);
-      renderKnownUsers(list, name);
+    function saveLocalProfiles() {
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+      localStorage.setItem(DEFAULT_USER_KEY, defaultUser);
     }
 
-    function renderKnownUsers(list = getKnownUsers(), selected = currentUser) {
-      el.knownUsersSelect.innerHTML = `<option value="">저장된 이름 선택</option>`;
-      list.forEach((name) => {
+    function ensureProfile(name, role = "일반 여행자") {
+      const idx = profiles.findIndex((p) => p.name === name);
+      if (idx >= 0) {
+        if (role) profiles[idx].role = role;
+      } else {
+        profiles.push({ name, role });
+      }
+      saveLocalProfiles();
+    }
+
+    function renderUserUI() {
+      el.knownUsersSelect.innerHTML = `<option value="">저장된 사용자 선택</option>`;
+      profiles.forEach((p) => {
         const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
-        if (name === selected) opt.selected = true;
+        opt.value = p.name;
+        opt.textContent = p.name === defaultUser ? `${p.name} (기본)` : p.name;
+        if (p.name === currentUser) opt.selected = true;
         el.knownUsersSelect.appendChild(opt);
       });
+
+      el.userChips.innerHTML = "";
+      profiles.forEach((p) => {
+        const chip = document.createElement("div");
+        chip.className = `user-chip ${p.name === currentUser ? "active" : ""}`;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = `${p.name} · ${p.role || "일반 여행자"}${p.name === defaultUser ? " ★" : ""}`;
+        nameSpan.style.cursor = "pointer";
+        nameSpan.addEventListener("click", () => loadUserChecklist(p.name));
+
+        const defaultBtn = document.createElement("button");
+        defaultBtn.type = "button";
+        defaultBtn.className = "chip-btn";
+        defaultBtn.textContent = "기본";
+        defaultBtn.title = "기본 사용자로 지정";
+        defaultBtn.addEventListener("click", async () => {
+          defaultUser = p.name;
+          saveLocalProfiles();
+          await syncProfileToSupabase(p);
+          renderUserUI();
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "chip-btn";
+        editBtn.textContent = "수정";
+        editBtn.addEventListener("click", () => {
+          editingOriginalName = p.name;
+          el.profileNameInput.value = p.name;
+          el.profileRoleSelect.value = p.role || "일반 여행자";
+          el.saveProfileBtn.textContent = "수정 저장";
+          el.profileNameInput.focus();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "chip-btn danger";
+        delBtn.textContent = "×";
+        delBtn.title = "사용자 삭제";
+        delBtn.addEventListener("click", () => deleteProfile(p.name));
+
+        chip.append(nameSpan, defaultBtn, editBtn, delBtn);
+        el.userChips.appendChild(chip);
+      });
+    }
+
+    async function syncProfileToSupabase(profile) {
+      if (!supabase) return;
+      const { error } = await supabase
+        .from(USERS_TABLE)
+        .upsert(
+          {
+            user_name: profile.name,
+            role: profile.role || "일반 여행자",
+            is_default: profile.name === defaultUser,
+            updated_at: new Date().toISOString()
+          },
+          { onConflict: "user_name" }
+        );
+      if (error) {
+        setStatus("사용자 저장 실패 (로컬만 저장됨)", "warn");
+      }
+    }
+
+    async function fetchProfilesFromSupabase() {
+      if (!supabase) return;
+      const { data, error } = await supabase
+        .from(USERS_TABLE)
+        .select("user_name, role, is_default")
+        .order("updated_at", { ascending: false });
+
+      if (!error && Array.isArray(data) && data.length) {
+        const map = new Map(profiles.map((p) => [p.name, p]));
+        let remoteDefault = null;
+        data.forEach((row) => {
+          if (!row.user_name) return;
+          map.set(row.user_name, {
+            name: row.user_name,
+            role: row.role || "일반 여행자"
+          });
+          if (row.is_default) remoteDefault = row.user_name;
+        });
+        profiles = Array.from(map.values());
+        if (remoteDefault) {
+          defaultUser = remoteDefault;
+          currentUser = remoteDefault;
+        }
+        saveLocalProfiles();
+      }
+    }
+
+    async function deleteProfile(name) {
+      if (profiles.length <= 1) {
+        alert("최소 1명의 사용자는 남아 있어야 합니다.");
+        return;
+      }
+      if (!confirm(`'${name}' 사용자와 체크리스트를 삭제할까요?`)) return;
+
+      profiles = profiles.filter((p) => p.name !== name);
+      localStorage.removeItem(LOCAL_PREFIX + encodeURIComponent(name));
+      if (defaultUser === name) defaultUser = profiles[0].name;
+      saveLocalProfiles();
+
+      if (supabase) {
+        await supabase.from(CHECKLIST_TABLE).delete().eq("user_name", name);
+        await supabase.from(USERS_TABLE).delete().eq("user_name", name);
+      }
+
+      if (currentUser === name) {
+        await loadUserChecklist(defaultUser);
+      } else {
+        renderUserUI();
+      }
     }
 
     function loadLocalItems(userName) {
@@ -502,25 +734,12 @@
       localStorage.setItem(LOCAL_PREFIX + encodeURIComponent(userName), JSON.stringify(data));
     }
 
-    async function fetchUsersFromSupabase() {
-      if (!supabase) return;
-      const { data, error } = await supabase
-        .from(TABLE_NAME)
-        .select("user_name")
-        .order("updated_at", { ascending: false });
-      if (!error && Array.isArray(data)) {
-        const names = data.map((r) => r.user_name).filter(Boolean);
-        const merged = Array.from(new Set([currentUser, ...names, ...getKnownUsers()]));
-        localStorage.setItem(KNOWN_USERS_KEY, JSON.stringify(merged));
-        renderKnownUsers(merged, currentUser);
-      }
-    }
-
     async function loadUserChecklist(userName) {
       currentUser = userName;
+      ensureProfile(userName);
       el.userNameInput.value = userName;
       el.pageTitle.textContent = `${userName}의 오키나와 여행 준비 체크리스트`;
-      rememberUser(userName);
+      renderUserUI();
 
       items = loadLocalItems(userName);
       render();
@@ -532,7 +751,7 @@
 
       setStatus(`${userName} 불러오는 중...`, "warn");
       const { data, error } = await supabase
-        .from(TABLE_NAME)
+        .from(CHECKLIST_TABLE)
         .select("items")
         .eq("user_name", userName)
         .maybeSingle();
@@ -560,7 +779,7 @@
 
       setStatus("저장 중...", "warn");
       const { error } = await supabase
-        .from(TABLE_NAME)
+        .from(CHECKLIST_TABLE)
         .upsert(
           {
             user_name: currentUser,
@@ -674,18 +893,50 @@
       renderChecklist();
     }
 
+    el.profileForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nextName = el.profileNameInput.value.trim();
+      const nextRole = el.profileRoleSelect.value;
+      if (!nextName) return;
+
+      if (editingOriginalName && editingOriginalName !== nextName) {
+        const oldItems = loadLocalItems(editingOriginalName);
+        saveLocalItems(nextName, oldItems);
+        localStorage.removeItem(LOCAL_PREFIX + encodeURIComponent(editingOriginalName));
+
+        profiles = profiles.map((p) =>
+          p.name === editingOriginalName ? { name: nextName, role: nextRole } : p
+        );
+        if (defaultUser === editingOriginalName) defaultUser = nextName;
+        saveLocalProfiles();
+
+        if (supabase) {
+          await supabase.from(CHECKLIST_TABLE).upsert(
+            { user_name: nextName, items: oldItems, updated_at: new Date().toISOString() },
+            { onConflict: "user_name" }
+          );
+          await supabase.from(CHECKLIST_TABLE).delete().eq("user_name", editingOriginalName);
+          await supabase.from(USERS_TABLE).delete().eq("user_name", editingOriginalName);
+        }
+      } else {
+        ensureProfile(nextName, nextRole);
+      }
+
+      const targetProfile = profiles.find((p) => p.name === nextName) || { name: nextName, role: nextRole };
+      await syncProfileToSupabase(targetProfile);
+
+      editingOriginalName = null;
+      el.profileNameInput.value = "";
+      el.saveProfileBtn.textContent = "사용자 저장";
+      await loadUserChecklist(nextName);
+    });
+
     el.switchUserBtn.addEventListener("click", async () => {
       const name = el.userNameInput.value.trim();
       if (!name) return;
+      ensureProfile(name);
+      await syncProfileToSupabase(profiles.find((p) => p.name === name));
       await loadUserChecklist(name);
-    });
-
-    el.userNameInput.addEventListener("keydown", async (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        const name = el.userNameInput.value.trim();
-        if (name) await loadUserChecklist(name);
-      }
     });
 
     el.knownUsersSelect.addEventListener("change", async () => {
@@ -694,7 +945,7 @@
     });
 
     el.syncBtn.addEventListener("click", async () => {
-      await fetchUsersFromSupabase();
+      await fetchProfilesFromSupabase();
       await loadUserChecklist(currentUser);
     });
 
@@ -722,8 +973,9 @@
 
     el.printBtn.addEventListener("click", () => window.print());
 
-    renderKnownUsers();
-    await fetchUsersFromSupabase();
+    ensureProfile(defaultUser);
+    await fetchProfilesFromSupabase();
+    renderUserUI();
     await loadUserChecklist(currentUser);
   </script>
 </body>
