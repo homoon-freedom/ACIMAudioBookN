@@ -236,6 +236,7 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
     }
 
@@ -243,6 +244,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
+      flex: 1;
     }
 
     .filter-btn {
@@ -262,8 +265,25 @@
       color: #ffffff;
     }
 
+    .add-cat-btn {
+      border: 1px dashed var(--active-teal);
+      background: #ffffff;
+      color: var(--active-teal);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .add-cat-btn:hover {
+      background: #e0f2fe;
+    }
+
     .add-form {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -284,7 +304,7 @@
 
     .add-form input {
       flex: 1;
-      min-width: 140px;
+      min-width: 180px;
     }
 
     .add-form button {
@@ -326,6 +346,13 @@
       font-size: 12.5px;
       color: var(--muted);
       font-weight: 700;
+    }
+
+    .empty-category-msg {
+      margin: 4px 0 0;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      color: var(--muted);
     }
 
     .item {
@@ -405,7 +432,7 @@
       background: #fee2e2;
     }
 
-    /* 사용자 설정 모달 */
+    /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -599,7 +626,8 @@
         font-size: 11px;
       }
 
-      .filter-btn {
+      .filter-btn,
+      .add-cat-btn {
         font-size: 11px;
         padding: 6px 11px;
       }
@@ -621,7 +649,8 @@
         font-size: 10.5px;
       }
 
-      .item label {
+      .item label,
+      .empty-category-msg {
         font-size: 12.5px;
       }
 
@@ -679,6 +708,7 @@
 
     <div class="toolbar">
       <div class="filters" id="filters"></div>
+      <button class="add-cat-btn" id="openCategoryModalBtn" type="button">+ 카테고리</button>
     </div>
 
     <form class="add-form" id="addForm">
@@ -690,6 +720,7 @@
     <main id="checklistContainer"></main>
   </div>
 
+  <!-- 사용자 설정 모달 -->
   <div class="modal-backdrop" id="userModal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -704,6 +735,21 @@
     </div>
   </div>
 
+  <!-- 카테고리 추가/관리 모달 -->
+  <div class="modal-backdrop" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="categoryModalTitle">카테고리 추가 · 관리</h2>
+        <button class="modal-close" id="closeCategoryModalBtn" type="button" aria-label="닫기">×</button>
+      </div>
+      <form class="modal-add-form" id="modalAddCategoryForm">
+        <input id="newCategoryInput" type="text" placeholder="새 카테고리 이름 (예: 스노클링)" required />
+        <button type="submit">추가</button>
+      </form>
+      <div class="modal-user-list" id="modalCategoryList"></div>
+    </div>
+  </div>
+
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -715,8 +761,9 @@
     const DEFAULT_USER_KEY = "okinawa_default_user_v1";
     const PROFILES_KEY = "okinawa_user_profiles_v1";
     const LOCAL_PREFIX = "okinawa_checklist_user_v1_";
+    const CAT_LOCAL_PREFIX = "okinawa_categories_user_v1_";
 
-    const CATEGORIES = ["전체", "서류 · 예약", "돈 · 통신", "의류 · 오키나와 필수", "전자기기 · 세면"];
+    const BASE_CATEGORIES = ["서류 · 예약", "돈 · 통신", "의류 · 오키나와 필수", "전자기기 · 세면"];
 
     const DEFAULT_ITEMS = [
       { id: "d1", category: "서류 · 예약", text: "여권 (유효기간 3개월 이상 권장)", done: false },
@@ -767,6 +814,7 @@
     let currentUser = defaultUser;
     let currentFilter = "전체";
     let editingItemId = null;
+    let categories = [...BASE_CATEGORIES];
     let items = [];
 
     const el = {
@@ -779,6 +827,12 @@
       modalAddUserForm: document.getElementById("modalAddUserForm"),
       newUserInput: document.getElementById("newUserInput"),
       modalUserList: document.getElementById("modalUserList"),
+      openCategoryModalBtn: document.getElementById("openCategoryModalBtn"),
+      categoryModal: document.getElementById("categoryModal"),
+      closeCategoryModalBtn: document.getElementById("closeCategoryModalBtn"),
+      modalAddCategoryForm: document.getElementById("modalAddCategoryForm"),
+      newCategoryInput: document.getElementById("newCategoryInput"),
+      modalCategoryList: document.getElementById("modalCategoryList"),
       pageTitle: document.getElementById("pageTitle"),
       syncStatus: document.getElementById("syncStatus"),
       filters: document.getElementById("filters"),
@@ -790,6 +844,39 @@
       progressText: document.getElementById("progressText"),
       progressPercent: document.getElementById("progressPercent")
     };
+
+    function normalizeCategories(list, sourceItems = []) {
+      const merged = new Set([...BASE_CATEGORIES, ...(list || [])]);
+      (sourceItems || []).forEach((item) => {
+        if (item?.category) merged.add(item.category);
+      });
+      return Array.from(merged);
+    }
+
+    function loadLocalCategories(userName, sourceItems = []) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CAT_LOCAL_PREFIX + encodeURIComponent(userName)) || "null");
+        return normalizeCategories(Array.isArray(raw) ? raw : [], sourceItems);
+      } catch {
+        return normalizeCategories([], sourceItems);
+      }
+    }
+
+    function saveLocalCategories(userName, list) {
+      localStorage.setItem(CAT_LOCAL_PREFIX + encodeURIComponent(userName), JSON.stringify(list));
+    }
+
+    function parseCategoryAndText(rawInput, fallbackCategory) {
+      const colonIdx = rawInput.search(/[:：]/);
+      if (colonIdx > 0) {
+        const cat = rawInput.slice(0, colonIdx).trim();
+        const text = rawInput.slice(colonIdx + 1).trim();
+        if (cat && text) {
+          return { category: cat, text };
+        }
+      }
+      return { category: fallbackCategory, text: rawInput.trim() };
+    }
 
     function setStatus(text, type = "warn") {
       el.syncStatus.textContent = text;
@@ -879,6 +966,7 @@
           if (userNames.length <= 1) return;
           userNames = userNames.filter((u) => u !== name);
           localStorage.removeItem(LOCAL_PREFIX + encodeURIComponent(name));
+          localStorage.removeItem(CAT_LOCAL_PREFIX + encodeURIComponent(name));
           if (defaultUser === name) defaultUser = userNames[0];
           saveUserMeta();
 
@@ -897,6 +985,43 @@
         actions.append(defaultBtn, delBtn);
         row.append(label, actions);
         el.modalUserList.appendChild(row);
+      });
+    }
+
+    function renderModalCategoryList() {
+      el.modalCategoryList.innerHTML = "";
+      categories.forEach((cat) => {
+        const row = document.createElement("div");
+        row.className = "modal-user-row";
+
+        const count = items.filter((i) => i.category === cat).length;
+        const label = document.createElement("span");
+        label.className = "modal-user-name";
+        label.textContent = `${cat} (${count})`;
+
+        const actions = document.createElement("div");
+        actions.className = "modal-user-actions";
+
+        const isBase = BASE_CATEGORIES.includes(cat);
+        if (!isBase) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "mini-btn danger";
+          delBtn.textContent = "삭제";
+          delBtn.addEventListener("click", async () => {
+            categories = categories.filter((c) => c !== cat);
+            items = items.filter((i) => i.category !== cat);
+            if (currentFilter === cat) currentFilter = "전체";
+            saveLocalCategories(currentUser, categories);
+            renderModalCategoryList();
+            render();
+            await persistChecklist();
+          });
+          actions.appendChild(delBtn);
+        }
+
+        row.append(label, actions);
+        el.modalCategoryList.appendChild(row);
       });
     }
 
@@ -959,6 +1084,7 @@
       renderUserSelect();
 
       items = loadLocalItems(userName);
+      categories = loadLocalCategories(userName, items);
       render();
 
       if (!supabase) {
@@ -969,21 +1095,40 @@
       setStatus(`${userName} 불러오는 중...`, "warn");
       const { data, error } = await supabase
         .from(CHECKLIST_TABLE)
-        .select("items")
+        .select("items, categories")
         .eq("user_name", userName)
         .maybeSingle();
 
       if (error) {
-        setStatus("불러오기 실패 (로컬 사용 중)", "warn");
+        const fallback = await supabase
+          .from(CHECKLIST_TABLE)
+          .select("items")
+          .eq("user_name", userName)
+          .maybeSingle();
+        if (fallback.error) {
+          setStatus("불러오기 실패 (로컬 사용 중)", "warn");
+          return;
+        }
+        if (fallback.data && Array.isArray(fallback.data.items)) {
+          items = fallback.data.items;
+          categories = loadLocalCategories(userName, items);
+          saveLocalItems(userName, items);
+          setStatus(`Supabase 동기화됨 (${userName})`, "ok");
+          render();
+        }
         return;
       }
 
       if (data && Array.isArray(data.items)) {
         items = data.items;
+        categories = normalizeCategories(data.categories || loadLocalCategories(userName, items), items);
         saveLocalItems(userName, items);
+        saveLocalCategories(userName, categories);
       } else {
         items = structuredClone(DEFAULT_ITEMS);
+        categories = [...BASE_CATEGORIES];
         saveLocalItems(userName, items);
+        saveLocalCategories(userName, categories);
         await persistChecklist();
       }
       setStatus(`Supabase 동기화됨 (${userName})`, "ok");
@@ -992,19 +1137,35 @@
 
     async function persistChecklist() {
       saveLocalItems(currentUser, items);
+      saveLocalCategories(currentUser, categories);
       if (!supabase) return false;
 
       setStatus("저장 중...", "warn");
-      const { error } = await supabase
+      let { error } = await supabase
         .from(CHECKLIST_TABLE)
         .upsert(
           {
             user_name: currentUser,
             items,
+            categories,
             updated_at: new Date().toISOString()
           },
           { onConflict: "user_name" }
         );
+
+      if (error) {
+        const retry = await supabase
+          .from(CHECKLIST_TABLE)
+          .upsert(
+            {
+              user_name: currentUser,
+              items,
+              updated_at: new Date().toISOString()
+            },
+            { onConflict: "user_name" }
+          );
+        error = retry.error;
+      }
 
       if (error) {
         setStatus("저장 실패 (로컬만 저장됨)", "warn");
@@ -1016,6 +1177,7 @@
 
     async function manualSaveToSupabase() {
       saveLocalItems(currentUser, items);
+      saveLocalCategories(currentUser, categories);
       if (!supabase) {
         setStatus("로컬 저장됨 (Supabase 미연결)", "warn");
         return;
@@ -1031,6 +1193,7 @@
       if (!supabase) {
         setStatus("로컬 모드 (Supabase 미연결)", "warn");
         items = loadLocalItems(currentUser);
+        categories = loadLocalCategories(currentUser, items);
         render();
         return;
       }
@@ -1039,11 +1202,14 @@
       await loadUserChecklist(currentUser);
     }
 
-    function renderFilters() {
-      const prevSelectValue = el.categorySelect.value;
+    function renderFilters(preferredSelectCategory = null) {
+      const filterCats = ["전체", ...categories];
+      if (!filterCats.includes(currentFilter)) {
+        currentFilter = "전체";
+      }
 
       el.filters.innerHTML = "";
-      CATEGORIES.forEach((cat) => {
+      filterCats.forEach((cat) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `filter-btn ${currentFilter === cat ? "active" : ""}`;
@@ -1055,18 +1221,20 @@
         el.filters.appendChild(btn);
       });
 
-      if (!el.categorySelect.options.length) {
-        CATEGORIES.filter((c) => c !== "전체").forEach((cat) => {
-          const opt = document.createElement("option");
-          opt.value = cat;
-          opt.textContent = cat;
-          el.categorySelect.appendChild(opt);
-        });
-      }
+      const prevSelectValue = preferredSelectCategory || el.categorySelect.value;
+      el.categorySelect.innerHTML = "";
+      categories.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        el.categorySelect.appendChild(opt);
+      });
 
-      if (currentFilter !== "전체") {
+      if (preferredSelectCategory && categories.includes(preferredSelectCategory)) {
+        el.categorySelect.value = preferredSelectCategory;
+      } else if (currentFilter !== "전체" && categories.includes(currentFilter)) {
         el.categorySelect.value = currentFilter;
-      } else if (prevSelectValue) {
+      } else if (prevSelectValue && categories.includes(prevSelectValue)) {
         el.categorySelect.value = prevSelectValue;
       }
     }
@@ -1084,13 +1252,11 @@
       el.checklistContainer.innerHTML = "";
       const targetCategories =
         currentFilter === "전체"
-          ? [...new Set(items.map((i) => i.category))]
+          ? categories
           : [currentFilter];
 
       targetCategories.forEach((cat) => {
         const catItems = items.filter((i) => i.category === cat);
-        if (!catItems.length) return;
-
         const doneCount = catItems.filter((i) => i.done).length;
         const card = document.createElement("section");
         card.className = "category-card";
@@ -1100,6 +1266,15 @@
             <span class="category-count">${doneCount} / ${catItems.length}</span>
           </div>
         `;
+
+        if (!catItems.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty-category-msg";
+          empty.textContent = "등록된 준비물이 없습니다. 위 입력창에서 항목을 추가해 보세요.";
+          card.appendChild(empty);
+          el.checklistContainer.appendChild(card);
+          return;
+        }
 
         catItems.forEach((item) => {
           const row = document.createElement("div");
@@ -1198,8 +1373,8 @@
       });
     }
 
-    function render() {
-      renderFilters();
+    function render(preferredSelectCategory = null) {
+      renderFilters(preferredSelectCategory);
       renderProgress();
       renderChecklist();
     }
@@ -1214,13 +1389,47 @@
       el.userModal.classList.remove("open");
     }
 
+    function openCategoryModal() {
+      renderModalCategoryList();
+      el.categoryModal.classList.add("open");
+      el.newCategoryInput.focus();
+    }
+
+    function closeCategoryModal() {
+      el.categoryModal.classList.remove("open");
+    }
+
     el.openUserModalBtn.addEventListener("click", openUserModal);
-    el.supabaseSaveBtn.addEventListener("click", manualSaveToSupabase);
-    el.supabaseLoadBtn.addEventListener("click", manualLoadFromSupabase);
     el.closeUserModalBtn.addEventListener("click", closeUserModal);
     el.userModal.addEventListener("click", (e) => {
       if (e.target === el.userModal) closeUserModal();
     });
+
+    el.openCategoryModalBtn.addEventListener("click", openCategoryModal);
+    el.closeCategoryModalBtn.addEventListener("click", closeCategoryModal);
+    el.categoryModal.addEventListener("click", (e) => {
+      if (e.target === el.categoryModal) closeCategoryModal();
+    });
+
+    el.modalAddCategoryForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cat = el.newCategoryInput.value.trim();
+      if (!cat) return;
+
+      if (!categories.includes(cat)) {
+        categories.push(cat);
+      }
+      currentFilter = cat;
+      saveLocalCategories(currentUser, categories);
+      el.newCategoryInput.value = "";
+      renderModalCategoryList();
+      render(cat);
+      closeCategoryModal();
+      await persistChecklist();
+    });
+
+    el.supabaseSaveBtn.addEventListener("click", manualSaveToSupabase);
+    el.supabaseLoadBtn.addEventListener("click", manualLoadFromSupabase);
 
     el.modalAddUserForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1240,16 +1449,22 @@
 
     el.addForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const text = el.itemInput.value.trim();
-      if (!text) return;
+      const raw = el.itemInput.value.trim();
+      if (!raw) return;
+
+      const { category, text } = parseCategoryAndText(raw, el.categorySelect.value);
+      if (!categories.includes(category)) {
+        categories.push(category);
+      }
       items.push({
         id: `custom_${Date.now()}`,
-        category: el.categorySelect.value,
+        category,
         text,
         done: false
       });
+
       el.itemInput.value = "";
-      render();
+      render(category);
       await persistChecklist();
     });
 
