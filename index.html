@@ -124,7 +124,7 @@
 
     .user-bar {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
       align-items: center;
       background: #f9fafb;
@@ -139,14 +139,15 @@
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .user-bar select {
-      flex: 1;
-      min-width: 140px;
+      flex: 1 1 auto;
+      min-width: 0;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 8px 10px;
       font-size: 16px;
       background: #ffffff;
       color: var(--text);
@@ -157,35 +158,6 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
-    }
-
-    .sb-btn {
-      height: 40px;
-      padding: 0 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #ffffff;
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .sb-btn.save {
-      background: var(--active-teal);
-      border-color: var(--active-teal);
-      color: #ffffff;
-    }
-
-    .sb-btn.load:hover {
-      background: #eef2f6;
-      border-color: var(--active-teal);
-      color: var(--active-teal);
-    }
-
-    .sb-btn:hover {
-      filter: brightness(0.96);
     }
 
     .icon-btn {
@@ -202,10 +174,21 @@
       cursor: pointer;
     }
 
+    .icon-btn.save {
+      background: var(--active-teal);
+      border-color: var(--active-teal);
+      color: #ffffff;
+    }
+
     .icon-btn:hover {
       background: #eef2f6;
       border-color: var(--active-teal);
       color: var(--active-teal);
+    }
+
+    .icon-btn.save:hover {
+      background: var(--primary-dark);
+      color: #ffffff;
     }
 
     .progress-wrap {
@@ -616,22 +599,22 @@
       }
 
       .user-bar {
-        padding: 8px 10px;
+        gap: 6px;
+        padding: 8px 9px;
       }
 
       .user-bar label {
         font-size: 12px;
       }
 
-      .sb-btn {
-        font-size: 10.5px;
-        height: 36px;
-        padding: 0 9px;
+      .user-actions {
+        gap: 4px;
       }
 
       .icon-btn {
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
       }
 
       .user-bar select,
@@ -723,13 +706,25 @@
         <select id="userSelect" aria-label="사용자 선택"></select>
         <div class="user-actions">
           <button class="icon-btn" id="openUserModalBtn" type="button" aria-label="사용자 설정" title="사용자 설정">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
           </button>
-          <button class="sb-btn save" id="supabaseSaveBtn" type="button" title="Supabase 저장">Supabase 저장</button>
-          <button class="sb-btn load" id="supabaseLoadBtn" type="button" title="Supabase 불러오기">Supabase 불러오기</button>
+          <button class="icon-btn save" id="supabaseSaveBtn" type="button" aria-label="Supabase 저장" title="Supabase 저장">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.5 19H7a5 5 0 0 1-.4-9.98A7 7 0 0 1 19.9 8.5 4.5 4.5 0 0 1 17.5 19Z"></path>
+              <path d="M12 16v-6"></path>
+              <path d="m9.5 12.5 2.5-2.5 2.5 2.5"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="supabaseLoadBtn" type="button" aria-label="Supabase 불러오기" title="Supabase 불러오기">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.5 19H7a5 5 0 0 1-.4-9.98A7 7 0 0 1 19.9 8.5 4.5 4.5 0 0 1 17.5 19Z"></path>
+              <path d="M12 10v6"></path>
+              <path d="m9.5 13.5 2.5 2.5 2.5-2.5"></path>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -882,20 +877,26 @@
       progressPercent: document.getElementById("progressPercent")
     };
 
-    function normalizeCategories(list, sourceItems = []) {
-      const merged = new Set([...BASE_CATEGORIES, ...(list || [])]);
+    function normalizeCategories(list, sourceItems = [], fallbackToBase = false) {
+      const merged = new Set((list || []).filter(Boolean));
       (sourceItems || []).forEach((item) => {
         if (item?.category) merged.add(item.category);
       });
+      if (!merged.size && fallbackToBase) {
+        BASE_CATEGORIES.forEach((c) => merged.add(c));
+      }
       return Array.from(merged);
     }
 
     function loadLocalCategories(userName, sourceItems = []) {
       try {
         const raw = JSON.parse(localStorage.getItem(CAT_LOCAL_PREFIX + encodeURIComponent(userName)) || "null");
-        return normalizeCategories(Array.isArray(raw) ? raw : [], sourceItems);
+        if (Array.isArray(raw)) {
+          return normalizeCategories(raw, sourceItems, false);
+        }
+        return normalizeCategories([], sourceItems, true);
       } catch {
-        return normalizeCategories([], sourceItems);
+        return normalizeCategories([], sourceItems, true);
       }
     }
 
@@ -1032,7 +1033,6 @@
         row.className = "modal-user-row";
 
         const count = items.filter((i) => i.category === cat).length;
-        const isBase = BASE_CATEGORIES.includes(cat);
 
         if (editingCategoryName === cat) {
           const editInput = document.createElement("input");
@@ -1108,34 +1108,31 @@
         const actions = document.createElement("div");
         actions.className = "modal-user-actions";
 
-        if (!isBase) {
-          const editBtn = document.createElement("button");
-          editBtn.type = "button";
-          editBtn.className = "mini-btn";
-          editBtn.textContent = "수정";
-          editBtn.addEventListener("click", () => {
-            editingCategoryName = cat;
-            renderModalCategoryList();
-          });
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "mini-btn";
+        editBtn.textContent = "수정";
+        editBtn.addEventListener("click", () => {
+          editingCategoryName = cat;
+          renderModalCategoryList();
+        });
 
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "mini-btn danger";
-          delBtn.textContent = "삭제";
-          delBtn.addEventListener("click", async () => {
-            categories = categories.filter((c) => c !== cat);
-            items = items.filter((i) => i.category !== cat);
-            if (currentFilter === cat) currentFilter = "전체";
-            saveLocalCategories(currentUser, categories);
-            saveLocalItems(currentUser, items);
-            renderModalCategoryList();
-            render();
-            await persistChecklist();
-          });
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-btn danger";
+        delBtn.textContent = "삭제";
+        delBtn.addEventListener("click", async () => {
+          categories = categories.filter((c) => c !== cat);
+          items = items.filter((i) => i.category !== cat);
+          if (currentFilter === cat) currentFilter = "전체";
+          saveLocalCategories(currentUser, categories);
+          saveLocalItems(currentUser, items);
+          renderModalCategoryList();
+          render();
+          await persistChecklist();
+        });
 
-          actions.append(editBtn, delBtn);
-        }
-
+        actions.append(editBtn, delBtn);
         row.append(label, actions);
         el.modalCategoryList.appendChild(row);
       });
@@ -1238,7 +1235,14 @@
 
       if (data && Array.isArray(data.items)) {
         items = data.items;
-        categories = normalizeCategories(data.categories || loadLocalCategories(userName, items), items);
+        const localCatsRaw = localStorage.getItem(CAT_LOCAL_PREFIX + encodeURIComponent(userName));
+        const hasLocalCats = localCatsRaw !== null;
+        const sourceCats = Array.isArray(data.categories)
+          ? data.categories
+          : hasLocalCats
+            ? loadLocalCategories(userName, items)
+            : BASE_CATEGORIES;
+        categories = normalizeCategories(sourceCats, items, !hasLocalCats && !Array.isArray(data.categories));
         saveLocalItems(userName, items);
         saveLocalCategories(userName, categories);
       } else {
