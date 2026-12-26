@@ -2,12 +2,20 @@ const tocData = [
     {
         title: "교과서",
         sublist: [
-            { title: "기적수업 서문", playlist: ["audio_1_1.mp3", "audio_1_2.mp3", "audio_1_3.mp3"] },
-            "교과서 서문",
             {
                 title: "제1장 기적의 의미(5~11)",
                 playlist: ["audio_5_1.mp3", "audio_5_2.mp3", "audio_6.mp3", "audio_7.mp3", "audio_8.mp3", "audio_9.mp3", "audio_10.mp3", "audio_11.mp3"],
-                sublist: [{ title: "T-1.I. 기적의 원리", playlist: ["audio_5_1.mp3", "audio_5_2.mp3"] }, "T-1.II. 계시, 시간과 기적", "T-1.III. 속죄와 기적", "T-1.IV. 어둠에서 벗어나기", "T-1.V. 전일성과 영", "T-1.VI. 필요라는 허상", "T-1.VII. 기적충동의 왜곡"]
+                sublist: [
+                    { title: "기적수업 서문", playlist: ["audio_1_1.mp3", "audio_1_2.mp3", "audio_1_3.mp3"] },
+                    "교과서 서문",
+                    { title: "T-1.I. 기적의 원리", playlist: ["audio_5_1.mp3", "audio_5_2.mp3"] },
+                    "T-1.II. 계시, 시간과 기적",
+                    "T-1.III. 속죄와 기적",
+                    "T-1.IV. 어둠에서 벗어나기",
+                    "T-1.V. 전일성과 영",
+                    "T-1.VI. 필요라는 허상",
+                    "T-1.VII. 기적충동의 왜곡"
+                ]
             },
             {
                 title: "제2장 분리와 속죄(14~22)",
@@ -81,7 +89,7 @@ const tocData = [
             },
             {
                 title: "제19장 평화의 달성(199~210)",
-                sublist: [{ title: "T-19.I. 치유와 믿음", playlist: ["audio_199_1.mp3", "audio_199_2.mp3", "audio_199_3.mp3"] }, { title: "T-19.II. 죄와 오류", playlist: ["audio_200_1.mp3", "audio_200_2.mp3"] }, { title: "T-19.III. 죄의 비실재성", playlist: ["audio_201_1.mp3", "audio_201_2.mp3"] }, "T-19.IV. 평화를 가로막는 장애", { title: "T-19.IV.A. 첫 번째 장애: 평화를 없애려는 열망", playlist: ["audio_203_1.mp3", "audio_203_2.mp3"] }, { title: "i. 죄책의 매력", playlist: ["audio_204_1.mp3", "audio_204_2.mp3", "audio_204_3.mp3"] }, { title: "T-19.IV.B. 두 번째 장애: 몸은 몸이 제공하는 것 때문에 가치 있다는 믿음", playlist: ["audio_205_1.mp3", "audio_205_2.mp3"] }, { title: "i. 고통의 매력", playlist: ["audio_206_1.mp3", "audio_206_2.mp3", "audio_206_3.mp3"] }, "T-19.IV.C. 세 번째 장애: 죽음의 매력", { title: "i. 썩지 않는 몸", playlist: ["audio_208_1.mp3", "audio_208_2.mp3"] }, "T-19.IV.D. 네 번째 장애: 하나님에 대한 두려움", { title: "i. 장막을 거둠", playlist: ["audio_210_1.mp3", "audio_210_2.mp3", "audio_210_3.mp3"] }]
+                sublist: [{ title: "T-19.I. 치유와 믿음", playlist: ["audio_199_1.mp3", "audio_199_2.mp3", "audio_199_3.mp3"] }, { title: "T-19.II. 죄와 오류", playlist: ["audio_200_1.mp3", "audio_200_2.mp3"] }, { title: "T-19.III. 죄의 비실재성", playlist: ["audio_201_1.mp3", "audio_201_2.mp3"] }, "T-19.IV. 평화를 가로막는 장애", { title: "T-19.IV.A. 첫 번째 장애: 평화를 없애려는 열망", playlist: ["audio_203_1.mp3", "audio_203_2.mp3"] }, { title: "i. 죄책의 매력", playlist: ["audio_204_1.mp3", "audio_204_2.mp3", "audio_204_3.mp3"] }, { title: "T-19.IV.B. 두 번째 장애: 몸은 몸이 제공하는 것 때문에 가치 있다는 믿음", playlist: ["audio_205_1.mp3", "audio_205_2.mp3"] }, { title: "i. 고통의 매력", playlist: ["audio_206_1.mp3", "audio_206_2.mp3", "audio_206_3.mp3"] }, { title: "T-19.IV.C. 세 번째 장애: 죽음의 매력", { title: "i. 썩지 않는 몸", playlist: ["audio_208_1.mp3", "audio_208_2.mp3"] }, "T-19.IV.D. 네 번째 장애: 하나님에 대한 두려움", { title: "i. 장막을 거둠", playlist: ["audio_210_1.mp3", "audio_210_2.mp3", "audio_210_3.mp3"] }]
             },
             {
                 title: "제20장 거룩함의 비전(213~220)",
@@ -121,7 +129,7 @@ const tocData = [
             },
             {
                 title: "제29장 깨어남(303~311)",
-                sublist: [{ title: "T-29.I. 간격을 메움", playlist: ["audio_303_1.mp3", "audio_303_2.mp3"] }, { title: "T-29.II. 손님이 오심", playlist: ["audio_304_1.mp3", "audio_304_2.mp3"] }, "T-29.III. 하나님의 증인", "T-29.IV. 꿈의 역할", { title: "T-29.V. 변함없는 처소", playlist: ["audio_307_1.mp3", "audio_307_2.mp3"] }, "T-29.VI. 용서와 시간의 종말", { title: "T-29.VII. 바깥에서 찾지 말라", playlist: ["audio_309_1.mp3", "audio_309_2.mp3"] }, { title: "T-29.VIII. 적그리스도", playlist: ["audio_310_1.mp3", "audio_310_2.mp3"] }, { title: "T-29.IX. 용서의 꿈", playlist: ["audio_311_1.mp3", "audio_311_2.mp3"] }]
+                sublist: [{ title: "T-29.I. 간격을 메움", playlist: ["audio_303_1.mp3", "audio_303_2.mp3"] }, { title: "T-29.II. 손님이 오심", playlist: ["audio_304_1.mp3", "audio_304_2.mp3"] }, "T-29.III. 하나님의 증인", "T-29.IV. 꿈의 역할", { title: "T-29.V. 변함없는 처소", playlist: ["audio_307_1.mp3", "audio_307_2.mp3"] }, { title: "T-29.VI. 용서와 시간의 종말", { title: "T-29.VII. 바깥에서 찾지 말라", playlist: ["audio_309_1.mp3", "audio_309_2.mp3"] }, { title: "T-29.VIII. 적그리스도", playlist: ["audio_310_1.mp3", "audio_310_2.mp3"] }, { title: "T-29.IX. 용서의 꿈", playlist: ["audio_311_1.mp3", "audio_311_2.mp3"] }]
             },
             {
                 title: "제30장 새로운 시작(314~322)",
