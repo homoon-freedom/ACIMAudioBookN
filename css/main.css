@@ -106,77 +106,33 @@ body {
     .hero-title { font-size: 20px; }
     .hero-subtitle { font-size: 10px; }
 
-    .top-nav-wrapper, .dark-card-bar { display: none; }
-
-    .desktop-section-rail {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        width: 58px;
-        flex-shrink: 0;
+    /* 섹션 탭을 모바일처럼 상단으로 올리고, 우측/좌측 장 카드 뱃지는 그대로 유지 */
+    .desktop-section-rail { display: none; }
+    .dark-card-bar { display: none; }
+    .top-nav-wrapper {
+        display: block;
         background: #FFFFFF;
-        padding: 14px 0 14px 6px;
-        gap: 6px;
-        overflow: visible;
-        z-index: 30;
+        padding: 10px 14px 0 14px;
+        border-bottom: 1px solid var(--border-light);
+        flex-shrink: 0;
+        z-index: 25;
     }
-    .desktop-section-rail .folder-tab-btn {
-        --rail-tab-bg: var(--tab-textbook);
-        flex: 0 0 auto;
-        width: 44px;
-        height: 112px;
-        padding: 0;
-        border-radius: 14px 0 0 14px;
-        writing-mode: horizontal-tb;
-        transform: none;
-        font-size: 0;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        justify-content: center;
-        align-items: center;
-        background: var(--rail-tab-bg);
-        color: rgba(255, 255, 255, 0.92);
-        opacity: 0.88;
-        position: relative;
-        overflow: visible;
-        isolation: isolate;
-        transition: width 0.16s ease, opacity 0.16s ease;
-    }
-    .desktop-section-rail .folder-tab-btn::before {
-        content: attr(data-section);
+    .top-nav-wrapper .folder-tab-btn {
+        flex: 0 0 128px;
+        width: 128px;
+        padding: 9px 12px;
+        border-radius: 12px 12px 0 0;
         font-family: var(--reader-font-family);
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 700;
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-        writing-mode: horizontal-tb;
-        transform: rotate(-90deg);
-        position: relative;
-        z-index: 3;
-        pointer-events: none;
+        opacity: 0.88;
+        transition: opacity 0.15s ease;
     }
-    .desktop-section-rail .folder-tab-btn[data-section="교과서"] {
-        --rail-tab-bg: var(--tab-textbook);
-    }
-    .desktop-section-rail .folder-tab-btn[data-section="연습서 1부"] {
-        --rail-tab-bg: var(--tab-wb1);
-    }
-    .desktop-section-rail .folder-tab-btn[data-section="연습서 2부"] {
-        --rail-tab-bg: var(--tab-wb2);
-    }
-    .desktop-section-rail .folder-tab-btn[data-section="부록"] {
-        --rail-tab-bg: var(--tab-appendix);
-    }
-    .desktop-section-rail .folder-tab-btn:hover {
+    .top-nav-wrapper .folder-tab-btn:hover { opacity: 1; }
+    .top-nav-wrapper .folder-tab-btn.active {
         opacity: 1;
-    }
-    .desktop-section-rail .folder-tab-btn.active {
-        opacity: 1;
-        width: 52px;
-        color: #FFFFFF;
-        background: var(--rail-tab-bg);
-        z-index: 5;
-        box-shadow: none;
+        padding-top: 11px;
+        padding-bottom: 12px;
     }
 
     .desktop-group-sidebar {
@@ -217,13 +173,17 @@ body {
         align-items: center;
         gap: 10px;
         flex-wrap: nowrap;
+        overflow: hidden;
     }
     .reader-header .map-bar {
-        flex: 1 1 auto;
+        flex: 1 1 0;
         min-width: 0;
         max-width: none;
         flex-wrap: nowrap;
+        overflow: hidden;
     }
+    .reader-header .map-progress-wrap { min-width: 64px; }
+    .reader-header .map-status { display: none; }
     .reader-subtabs {
         margin-top: 0;
         flex-shrink: 0;
