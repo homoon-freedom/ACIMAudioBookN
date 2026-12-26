@@ -450,7 +450,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -520,7 +520,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 260px;
+      max-height: 280px;
       overflow-y: auto;
     }
 
@@ -539,11 +539,25 @@
       font-size: 14.5px;
       font-weight: 600;
       color: var(--text);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .modal-edit-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--active-teal);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
     }
 
     .modal-user-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .mini-btn {
@@ -617,7 +631,8 @@
       .add-form select,
       .add-form input,
       .item-edit-input,
-      .modal-add-form input {
+      .modal-add-form input,
+      .modal-edit-input {
         font-size: 16px;
         zoom: 0.82;
       }
@@ -735,7 +750,7 @@
     </div>
   </div>
 
-  <!-- 카테고리 추가/관리 모달 -->
+  <!-- 카테고리 추가/수정/삭제 모달 -->
   <div class="modal-backdrop" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -814,6 +829,7 @@
     let currentUser = defaultUser;
     let currentFilter = "전체";
     let editingItemId = null;
+    let editingCategoryName = null;
     let categories = [...BASE_CATEGORIES];
     let items = [];
 
@@ -995,6 +1011,75 @@
         row.className = "modal-user-row";
 
         const count = items.filter((i) => i.category === cat).length;
+        const isBase = BASE_CATEGORIES.includes(cat);
+
+        if (editingCategoryName === cat) {
+          const editInput = document.createElement("input");
+          editInput.type = "text";
+          editInput.className = "modal-edit-input";
+          editInput.value = cat;
+
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "mini-btn active";
+          saveBtn.textContent = "저장";
+
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "mini-btn";
+          cancelBtn.textContent = "취소";
+
+          const commitCategoryEdit = async () => {
+            const nextName = editInput.value.trim();
+            editingCategoryName = null;
+            if (!nextName || nextName === cat) {
+              renderModalCategoryList();
+              return;
+            }
+            if (categories.includes(nextName)) {
+              alert("이미 존재하는 카테고리 이름입니다.");
+              renderModalCategoryList();
+              return;
+            }
+
+            categories = categories.map((c) => (c === cat ? nextName : c));
+            items = items.map((i) => (i.category === cat ? { ...i, category: nextName } : i));
+            if (currentFilter === cat) currentFilter = nextName;
+
+            saveLocalCategories(currentUser, categories);
+            saveLocalItems(currentUser, items);
+            renderModalCategoryList();
+            render(nextName);
+            await persistChecklist();
+          };
+
+          saveBtn.addEventListener("click", commitCategoryEdit);
+          editInput.addEventListener("keydown", async (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              await commitCategoryEdit();
+            } else if (e.key === "Escape") {
+              editingCategoryName = null;
+              renderModalCategoryList();
+            }
+          });
+          cancelBtn.addEventListener("click", () => {
+            editingCategoryName = null;
+            renderModalCategoryList();
+          });
+
+          const actions = document.createElement("div");
+          actions.className = "modal-user-actions";
+          actions.append(saveBtn, cancelBtn);
+          row.append(editInput, actions);
+          el.modalCategoryList.appendChild(row);
+          requestAnimationFrame(() => {
+            editInput.focus();
+            editInput.select();
+          });
+          return;
+        }
+
         const label = document.createElement("span");
         label.className = "modal-user-name";
         label.textContent = `${cat} (${count})`;
@@ -1002,8 +1087,16 @@
         const actions = document.createElement("div");
         actions.className = "modal-user-actions";
 
-        const isBase = BASE_CATEGORIES.includes(cat);
         if (!isBase) {
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "mini-btn";
+          editBtn.textContent = "수정";
+          editBtn.addEventListener("click", () => {
+            editingCategoryName = cat;
+            renderModalCategoryList();
+          });
+
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "mini-btn danger";
@@ -1013,11 +1106,13 @@
             items = items.filter((i) => i.category !== cat);
             if (currentFilter === cat) currentFilter = "전체";
             saveLocalCategories(currentUser, categories);
+            saveLocalItems(currentUser, items);
             renderModalCategoryList();
             render();
             await persistChecklist();
           });
-          actions.appendChild(delBtn);
+
+          actions.append(editBtn, delBtn);
         }
 
         row.append(label, actions);
@@ -1079,6 +1174,7 @@
     async function loadUserChecklist(userName) {
       currentUser = userName;
       editingItemId = null;
+      editingCategoryName = null;
       ensureUserName(userName);
       el.pageTitle.textContent = `${userName}의 오키나와 여행 준비 체크리스트`;
       renderUserSelect();
@@ -1390,12 +1486,14 @@
     }
 
     function openCategoryModal() {
+      editingCategoryName = null;
       renderModalCategoryList();
       el.categoryModal.classList.add("open");
       el.newCategoryInput.focus();
     }
 
     function closeCategoryModal() {
+      editingCategoryName = null;
       el.categoryModal.classList.remove("open");
     }
 
