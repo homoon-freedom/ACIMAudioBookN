@@ -106,7 +106,7 @@ body {
     .hero-title { font-size: 20px; }
     .hero-subtitle { font-size: 10px; }
 
-    .desktop-section-rail, .dark-card-bar { display: none; }
+    .desktop-section-rail, .desktop-group-sidebar { display: none; }
     .top-nav-wrapper {
         display: block;
         order: 1;
@@ -132,38 +132,27 @@ body {
         padding-top: 11px;
         padding-bottom: 12px;
     }
-    .desktop-content-shell .main-workspace { order: 2; }
-
-    /* 장 카드들을 목차(.sidebar-panel) 좌측 사이드바로 배치 */
-    .desktop-group-sidebar {
+    .dark-card-bar {
         display: flex;
-        flex-direction: column;
-        width: 168px;
+        order: 2;
+        padding: 10px 14px;
+        gap: 10px;
+        border-radius: 0 12px 0 0;
         flex-shrink: 0;
-        background: var(--bg-dark);
-        border-right: 1px solid var(--border-dark);
-        padding: 10px 8px;
-        gap: 6px;
-        overflow-y: auto;
-        z-index: 25;
     }
-    .desktop-group-sidebar.theme-wb1 { background: #14532D; }
-    .desktop-group-sidebar.theme-wb2 { background: #1E3A8A; }
-    .desktop-group-sidebar.theme-appendix { background: #7C2D12; }
-    .desktop-group-sidebar .chapter-card {
-        min-width: 0;
-        max-width: none;
-        width: 100%;
-        padding: 6px 9px;
-        border-radius: 8px;
-        text-align: left;
+    .dark-card-bar .chapter-card {
+        min-width: 140px;
+        max-width: 205px;
+        padding: 8px 12px;
+        border-radius: 10px;
     }
-    .desktop-group-sidebar .chapter-card-title {
+    .dark-card-bar .chapter-card-title {
         font-family: var(--reader-font-family);
         font-size: 13.5px;
         font-weight: 500;
         line-height: 1.35;
     }
+    .desktop-content-shell .main-workspace { order: 3; }
 
     .sidebar-panel { flex: 0 0 30%; width: 30%; min-width: 0; max-width: 30%; }
     .reader-panel { flex: 0 0 70%; width: 70%; min-width: 0; max-width: 70%; }
