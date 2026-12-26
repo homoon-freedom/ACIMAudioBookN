@@ -2,50 +2,70 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="180x180" href="./images/apple-touch-icon.png">
   <title>오키나와 여행 준비 체크리스트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f8fb;
+      --bg: #f5f7fa;
       --card: #ffffff;
-      --text: #162433;
-      --muted: #5c7085;
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --accent: #14b8a6;
-      --border: #dce6ef;
-      --done-bg: #f0fdf4;
-      --done-text: #64748b;
+      --text: #111827;
+      --muted: #4b5563;
+      --navy: #161b22;
+      --green: #1b7f37;
+      --blue: #2563eb;
+      --orange: #b44c18;
+      --active-teal: #124e66;
+      --primary: #124e66;
+      --primary-dark: #0f3d50;
+      --border: #cbd5e1;
+      --soft-border: #e5e7eb;
+      --done-bg: #dcfce7;
+      --done-text: #9ca3af;
       --danger: #dc2626;
+      --font-ui: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * {
       box-sizing: border-box;
+      font-family: var(--font-ui);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 280px);
+      font-family: var(--font-ui);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.6;
+    }
+
+    button, a, input, select, label, summary {
+      touch-action: manipulation;
     }
 
     .container {
       max-width: 860px;
       margin: 0 auto;
-      padding: 32px 18px 64px;
+      padding: 24px 16px 64px;
     }
 
     header {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.08);
-      margin-bottom: 18px;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.05);
+      margin-bottom: 16px;
     }
 
     .top-row {
@@ -53,43 +73,48 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
     .badge {
       display: inline-block;
-      background: #e0f2fe;
-      color: var(--primary-dark);
+      background: var(--navy);
+      color: #ffffff;
       font-weight: 700;
       font-size: 12px;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
     .status-pill {
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: #f1f5f9;
-      color: #475569;
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid var(--soft-border);
     }
 
     .status-pill.ok {
       background: #dcfce7;
       color: #166534;
+      border-color: #86efac;
     }
 
     .status-pill.warn {
       background: #fef3c7;
       color: #92400e;
+      border-color: #fcd34d;
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: 26px;
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 700;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     .subtitle {
@@ -100,119 +125,57 @@
 
     .user-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
-      background: #f8fafc;
+      background: #f9fafb;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    .user-bar label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .user-bar input,
-    .user-bar select {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 14px;
-      background: #fff;
-      color: var(--text);
-    }
-
-    .user-bar input {
-      flex: 1;
-      min-width: 150px;
-    }
-
-    .user-manager {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #f8fafc;
-      padding: 12px 14px;
       margin-bottom: 16px;
     }
 
-    .user-manager summary {
-      cursor: pointer;
-      font-size: 13px;
+    .user-bar label {
+      font-size: 14px;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--text);
+      white-space: nowrap;
     }
 
-    .user-form-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr auto;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .user-form-grid input,
-    .user-form-grid select {
+    .user-bar select {
+      flex: 1;
+      min-width: 0;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 12px;
-      font-size: 13.5px;
-      background: #fff;
+      font-size: 16px;
+      background: #ffffff;
       color: var(--text);
     }
 
-    .user-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .user-chip {
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #fff;
+      justify-content: center;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    .user-chip.active {
-      border-color: var(--primary);
-      background: #e0f2fe;
-      color: var(--primary-dark);
-    }
-
-    .chip-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 1px 4px;
-      border-radius: 6px;
-    }
-
-    .chip-btn:hover {
-      background: #e2e8f0;
+      border-radius: 10px;
+      background: #ffffff;
       color: var(--text);
+      cursor: pointer;
     }
 
-    .chip-btn.danger:hover {
-      background: #fee2e2;
-      color: var(--danger);
+    .icon-btn:hover {
+      background: #eef2f6;
+      border-color: var(--active-teal);
+      color: var(--active-teal);
     }
 
     .progress-wrap {
-      background: #e2e8f0;
+      background: #e5e7eb;
       border-radius: 999px;
-      height: 12px;
+      height: 10px;
       overflow: hidden;
       margin-bottom: 8px;
     }
@@ -220,7 +183,7 @@
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
+      background: linear-gradient(90deg, var(--green), var(--active-teal));
       transition: width 0.25s ease;
     }
 
@@ -237,21 +200,20 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      justify-content: space-between;
       margin-bottom: 14px;
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
 
     .filter-btn {
       border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      padding: 7px 12px;
+      background: #374151;
+      color: #ffffff;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -259,35 +221,9 @@
     }
 
     .filter-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn:hover {
-      filter: brightness(0.97);
+      background: var(--active-teal);
+      border-color: var(--active-teal);
+      color: #ffffff;
     }
 
     .add-form {
@@ -295,9 +231,9 @@
       gap: 8px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .add-form select,
@@ -305,8 +241,8 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 12px;
-      font-size: 14px;
-      background: #fff;
+      font-size: 16px;
+      background: #ffffff;
       color: var(--text);
     }
 
@@ -316,11 +252,11 @@
     }
 
     .add-form button {
-      background: var(--primary);
-      color: #fff;
+      background: var(--green);
+      color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 9px 16px;
+      padding: 9px 18px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -328,7 +264,7 @@
     .category-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 12px;
       padding: 18px 20px;
       margin-bottom: 14px;
     }
@@ -339,31 +275,32 @@
       align-items: center;
       margin-bottom: 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid #eef2f6;
+      border-bottom: 2px solid var(--soft-border);
     }
 
     .category-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       margin: 0;
+      color: var(--text);
     }
 
     .category-count {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 10px;
     }
 
     .item:hover {
-      background: #f8fafc;
+      background: #f9fafb;
     }
 
     .item.done {
@@ -373,26 +310,28 @@
     .item input[type="checkbox"] {
       width: 18px;
       height: 18px;
-      accent-color: var(--primary);
+      accent-color: var(--green);
       cursor: pointer;
     }
 
     .item label {
       flex: 1;
       cursor: pointer;
-      font-size: 14.5px;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text);
     }
 
     .item.done label {
-      text-decoration: line-through;
+      text-decoration: none;
       color: var(--done-text);
     }
 
     .delete-btn {
       border: none;
       background: transparent;
-      color: #94a3b8;
-      font-size: 16px;
+      color: #9ca3af;
+      font-size: 17px;
       cursor: pointer;
       padding: 2px 6px;
       border-radius: 6px;
@@ -403,26 +342,141 @@
       background: #fee2e2;
     }
 
-    @media (max-width: 680px) {
-      .user-form-grid {
-        grid-template-columns: 1fr;
-      }
+    /* 사용자 설정 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
     }
 
-    @media print {
-      body {
-        background: #fff;
-      }
-      .toolbar, .add-form, .delete-btn, .user-bar button, .user-bar select, .user-manager {
-        display: none;
-      }
-      .container {
-        padding: 0;
-      }
-      .category-card, header {
-        box-shadow: none;
-        break-inside: avoid;
-      }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--soft-border);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .modal-close:hover {
+      background: #f3f4f6;
+      color: var(--text);
+    }
+
+    .modal-add-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modal-add-form input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .modal-add-form button {
+      border: none;
+      border-radius: 10px;
+      background: var(--active-teal);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+
+    .modal-user-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .modal-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--soft-border);
+      border-radius: 10px;
+      background: #f9fafb;
+    }
+
+    .modal-user-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .modal-user-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .mini-btn.active {
+      background: var(--active-teal);
+      border-color: var(--active-teal);
+      color: #ffffff;
+    }
+
+    .mini-btn.danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: var(--danger);
     }
   </style>
 </head>
@@ -434,31 +488,18 @@
         <span class="status-pill warn" id="syncStatus">로컬 모드 (Supabase 미연결)</span>
       </div>
       <h1 id="pageTitle">오키나와 여행 준비 체크리스트</h1>
-      <p class="subtitle">사용자를 등록·저장하고 사람별로 체크리스트를 분리 관리합니다.</p>
+      <p class="subtitle">등록된 사용자를 선택해 체크리스트를 관리합니다.</p>
 
       <div class="user-bar">
-        <label for="userNameInput">현재 사용자</label>
-        <input id="userNameInput" type="text" placeholder="예: 지민, 현우" />
-        <button class="btn primary" id="switchUserBtn" type="button">전환 / 저장</button>
-        <select id="knownUsersSelect" aria-label="저장된 사용자 목록">
-          <option value="">저장된 사용자 선택</option>
-        </select>
+        <label for="userSelect">사용자</label>
+        <select id="userSelect" aria-label="사용자 선택"></select>
+        <button class="icon-btn" id="openUserModalBtn" type="button" aria-label="사용자 설정" title="사용자 설정">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
       </div>
-
-      <details class="user-manager" id="userManager">
-        <summary>사용자 설정 및 저장 관리 (추가 · 이름 변경 · 기본값 · 삭제)</summary>
-        <form class="user-form-grid" id="profileForm">
-          <input id="profileNameInput" type="text" placeholder="새 사용자 이름 또는 수정할 이름" required />
-          <select id="profileRoleSelect" aria-label="여행 스타일/메모">
-            <option value="일반 여행자">일반 여행자</option>
-            <option value="렌터카 담당">렌터카 담당</option>
-            <option value="스노클링/액티비티">스노클링/액티비티</option>
-            <option value="아이 동반">아이 동반</option>
-          </select>
-          <button class="btn primary" type="submit" id="saveProfileBtn">사용자 저장</button>
-        </form>
-        <div class="user-list" id="userChips"></div>
-      </details>
 
       <div class="progress-wrap">
         <div class="progress-bar" id="progressBar"></div>
@@ -471,11 +512,6 @@
 
     <div class="toolbar">
       <div class="filters" id="filters"></div>
-      <div class="actions">
-        <button class="btn" id="syncBtn" type="button">새로고침</button>
-        <button class="btn" id="printBtn" type="button">인쇄 / PDF</button>
-        <button class="btn" id="resetBtn" type="button">초기화</button>
-      </div>
     </div>
 
     <form class="add-form" id="addForm">
@@ -485,6 +521,20 @@
     </form>
 
     <main id="checklistContainer"></main>
+  </div>
+
+  <div class="modal-backdrop" id="userModal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="userModalTitle">사용자 설정</h2>
+        <button class="modal-close" id="closeUserModalBtn" type="button" aria-label="닫기">×</button>
+      </div>
+      <form class="modal-add-form" id="modalAddUserForm">
+        <input id="newUserInput" type="text" placeholder="새 사용자 이름" required />
+        <button type="submit">추가</button>
+      </form>
+      <div class="modal-user-list" id="modalUserList"></div>
+    </div>
   </div>
 
   <script type="module">
@@ -534,27 +584,22 @@
 
     const supabase = hasConfig ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-    let profiles = loadLocalProfiles();
-    let defaultUser = (localStorage.getItem(DEFAULT_USER_KEY) || profiles[0]?.name || "기본").trim() || "기본";
+    let userNames = loadLocalUserNames();
+    let defaultUser = (localStorage.getItem(DEFAULT_USER_KEY) || userNames[0] || "기본").trim() || "기본";
     let currentUser = defaultUser;
-    let editingOriginalName = null;
     let currentFilter = "전체";
     let items = [];
 
     const el = {
-      userNameInput: document.getElementById("userNameInput"),
-      switchUserBtn: document.getElementById("switchUserBtn"),
-      knownUsersSelect: document.getElementById("knownUsersSelect"),
-      profileForm: document.getElementById("profileForm"),
-      profileNameInput: document.getElementById("profileNameInput"),
-      profileRoleSelect: document.getElementById("profileRoleSelect"),
-      saveProfileBtn: document.getElementById("saveProfileBtn"),
-      userChips: document.getElementById("userChips"),
+      userSelect: document.getElementById("userSelect"),
+      openUserModalBtn: document.getElementById("openUserModalBtn"),
+      userModal: document.getElementById("userModal"),
+      closeUserModalBtn: document.getElementById("closeUserModalBtn"),
+      modalAddUserForm: document.getElementById("modalAddUserForm"),
+      newUserInput: document.getElementById("newUserInput"),
+      modalUserList: document.getElementById("modalUserList"),
       pageTitle: document.getElementById("pageTitle"),
       syncStatus: document.getElementById("syncStatus"),
-      syncBtn: document.getElementById("syncBtn"),
-      printBtn: document.getElementById("printBtn"),
-      resetBtn: document.getElementById("resetBtn"),
       filters: document.getElementById("filters"),
       categorySelect: document.getElementById("categorySelect"),
       addForm: document.getElementById("addForm"),
@@ -570,153 +615,143 @@
       el.syncStatus.className = `status-pill ${type}`;
     }
 
-    function loadLocalProfiles() {
+    function loadLocalUserNames() {
       try {
         const raw = JSON.parse(localStorage.getItem(PROFILES_KEY) || "[]");
-        return Array.isArray(raw) ? raw : [];
+        if (!Array.isArray(raw)) return [];
+        return raw.map((p) => (typeof p === "string" ? p : p?.name)).filter(Boolean);
       } catch {
         return [];
       }
     }
 
-    function saveLocalProfiles() {
-      localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+    function saveUserMeta() {
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(userNames));
       localStorage.setItem(DEFAULT_USER_KEY, defaultUser);
     }
 
-    function ensureProfile(name, role = "일반 여행자") {
-      const idx = profiles.findIndex((p) => p.name === name);
-      if (idx >= 0) {
-        if (role) profiles[idx].role = role;
-      } else {
-        profiles.push({ name, role });
-      }
-      saveLocalProfiles();
+    function ensureUserName(name) {
+      if (!name) return;
+      if (!userNames.includes(name)) userNames.push(name);
+      saveUserMeta();
     }
 
-    function renderUserUI() {
-      el.knownUsersSelect.innerHTML = `<option value="">저장된 사용자 선택</option>`;
-      profiles.forEach((p) => {
-        const opt = document.createElement("option");
-        opt.value = p.name;
-        opt.textContent = p.name === defaultUser ? `${p.name} (기본)` : p.name;
-        if (p.name === currentUser) opt.selected = true;
-        el.knownUsersSelect.appendChild(opt);
-      });
-
-      el.userChips.innerHTML = "";
-      profiles.forEach((p) => {
-        const chip = document.createElement("div");
-        chip.className = `user-chip ${p.name === currentUser ? "active" : ""}`;
-
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = `${p.name} · ${p.role || "일반 여행자"}${p.name === defaultUser ? " ★" : ""}`;
-        nameSpan.style.cursor = "pointer";
-        nameSpan.addEventListener("click", () => loadUserChecklist(p.name));
-
-        const defaultBtn = document.createElement("button");
-        defaultBtn.type = "button";
-        defaultBtn.className = "chip-btn";
-        defaultBtn.textContent = "기본";
-        defaultBtn.title = "기본 사용자로 지정";
-        defaultBtn.addEventListener("click", async () => {
-          defaultUser = p.name;
-          saveLocalProfiles();
-          await syncProfileToSupabase(p);
-          renderUserUI();
-        });
-
-        const editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "chip-btn";
-        editBtn.textContent = "수정";
-        editBtn.addEventListener("click", () => {
-          editingOriginalName = p.name;
-          el.profileNameInput.value = p.name;
-          el.profileRoleSelect.value = p.role || "일반 여행자";
-          el.saveProfileBtn.textContent = "수정 저장";
-          el.profileNameInput.focus();
-        });
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "chip-btn danger";
-        delBtn.textContent = "×";
-        delBtn.title = "사용자 삭제";
-        delBtn.addEventListener("click", () => deleteProfile(p.name));
-
-        chip.append(nameSpan, defaultBtn, editBtn, delBtn);
-        el.userChips.appendChild(chip);
-      });
-    }
-
-    async function syncProfileToSupabase(profile) {
+    async function syncUserToSupabase(name, isDefault = name === defaultUser) {
       if (!supabase) return;
-      const { error } = await supabase
+      await supabase
         .from(USERS_TABLE)
         .upsert(
           {
-            user_name: profile.name,
-            role: profile.role || "일반 여행자",
-            is_default: profile.name === defaultUser,
+            user_name: name,
+            is_default: isDefault,
             updated_at: new Date().toISOString()
           },
           { onConflict: "user_name" }
         );
-      if (error) {
-        setStatus("사용자 저장 실패 (로컬만 저장됨)", "warn");
-      }
     }
 
-    async function fetchProfilesFromSupabase() {
+    function renderUserSelect() {
+      el.userSelect.innerHTML = "";
+      userNames.forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        if (name === currentUser) opt.selected = true;
+        el.userSelect.appendChild(opt);
+      });
+    }
+
+    function renderModalUserList() {
+      el.modalUserList.innerHTML = "";
+      userNames.forEach((name) => {
+        const row = document.createElement("div");
+        row.className = "modal-user-row";
+
+        const label = document.createElement("span");
+        label.className = "modal-user-name";
+        label.textContent = name;
+
+        const actions = document.createElement("div");
+        actions.className = "modal-user-actions";
+
+        const defaultBtn = document.createElement("button");
+        defaultBtn.type = "button";
+        defaultBtn.className = `mini-btn ${name === defaultUser ? "active" : ""}`;
+        defaultBtn.textContent = name === defaultUser ? "기본" : "기본 지정";
+        defaultBtn.addEventListener("click", async () => {
+          defaultUser = name;
+          saveUserMeta();
+          if (supabase) {
+            await supabase.from(USERS_TABLE).update({ is_default: false }).neq("user_name", "");
+            await syncUserToSupabase(name, true);
+          }
+          renderModalUserList();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-btn danger";
+        delBtn.textContent = "삭제";
+        delBtn.disabled = userNames.length <= 1;
+        delBtn.addEventListener("click", async () => {
+          if (userNames.length <= 1) return;
+          userNames = userNames.filter((u) => u !== name);
+          localStorage.removeItem(LOCAL_PREFIX + encodeURIComponent(name));
+          if (defaultUser === name) defaultUser = userNames[0];
+          saveUserMeta();
+
+          if (supabase) {
+            await supabase.from(CHECKLIST_TABLE).delete().eq("user_name", name);
+            await supabase.from(USERS_TABLE).delete().eq("user_name", name);
+          }
+
+          renderUserSelect();
+          renderModalUserList();
+          if (currentUser === name) {
+            await loadUserChecklist(defaultUser);
+          }
+        });
+
+        actions.append(defaultBtn, delBtn);
+        row.append(label, actions);
+        el.modalUserList.appendChild(row);
+      });
+    }
+
+    async function fetchUsersFromSupabase() {
       if (!supabase) return;
-      const { data, error } = await supabase
+      const merged = new Set(userNames);
+
+      const { data: usersData, error: usersError } = await supabase
         .from(USERS_TABLE)
-        .select("user_name, role, is_default")
+        .select("user_name, is_default")
         .order("updated_at", { ascending: false });
 
-      if (!error && Array.isArray(data) && data.length) {
-        const map = new Map(profiles.map((p) => [p.name, p]));
+      if (!usersError && Array.isArray(usersData)) {
         let remoteDefault = null;
-        data.forEach((row) => {
-          if (!row.user_name) return;
-          map.set(row.user_name, {
-            name: row.user_name,
-            role: row.role || "일반 여행자"
-          });
+        usersData.forEach((row) => {
+          if (row.user_name) merged.add(row.user_name);
           if (row.is_default) remoteDefault = row.user_name;
         });
-        profiles = Array.from(map.values());
         if (remoteDefault) {
           defaultUser = remoteDefault;
           currentUser = remoteDefault;
         }
-        saveLocalProfiles();
-      }
-    }
-
-    async function deleteProfile(name) {
-      if (profiles.length <= 1) {
-        alert("최소 1명의 사용자는 남아 있어야 합니다.");
-        return;
-      }
-      if (!confirm(`'${name}' 사용자와 체크리스트를 삭제할까요?`)) return;
-
-      profiles = profiles.filter((p) => p.name !== name);
-      localStorage.removeItem(LOCAL_PREFIX + encodeURIComponent(name));
-      if (defaultUser === name) defaultUser = profiles[0].name;
-      saveLocalProfiles();
-
-      if (supabase) {
-        await supabase.from(CHECKLIST_TABLE).delete().eq("user_name", name);
-        await supabase.from(USERS_TABLE).delete().eq("user_name", name);
       }
 
-      if (currentUser === name) {
-        await loadUserChecklist(defaultUser);
-      } else {
-        renderUserUI();
+      const { data: listData, error: listError } = await supabase
+        .from(CHECKLIST_TABLE)
+        .select("user_name");
+
+      if (!listError && Array.isArray(listData)) {
+        listData.forEach((row) => {
+          if (row.user_name) merged.add(row.user_name);
+        });
       }
+
+      userNames = Array.from(merged);
+      ensureUserName(currentUser);
+      saveUserMeta();
     }
 
     function loadLocalItems(userName) {
@@ -736,10 +771,9 @@
 
     async function loadUserChecklist(userName) {
       currentUser = userName;
-      ensureProfile(userName);
-      el.userNameInput.value = userName;
+      ensureUserName(userName);
       el.pageTitle.textContent = `${userName}의 오키나와 여행 준비 체크리스트`;
-      renderUserUI();
+      renderUserSelect();
 
       items = loadLocalItems(userName);
       render();
@@ -893,60 +927,36 @@
       renderChecklist();
     }
 
-    el.profileForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nextName = el.profileNameInput.value.trim();
-      const nextRole = el.profileRoleSelect.value;
-      if (!nextName) return;
+    function openUserModal() {
+      renderModalUserList();
+      el.userModal.classList.add("open");
+      el.newUserInput.focus();
+    }
 
-      if (editingOriginalName && editingOriginalName !== nextName) {
-        const oldItems = loadLocalItems(editingOriginalName);
-        saveLocalItems(nextName, oldItems);
-        localStorage.removeItem(LOCAL_PREFIX + encodeURIComponent(editingOriginalName));
+    function closeUserModal() {
+      el.userModal.classList.remove("open");
+    }
 
-        profiles = profiles.map((p) =>
-          p.name === editingOriginalName ? { name: nextName, role: nextRole } : p
-        );
-        if (defaultUser === editingOriginalName) defaultUser = nextName;
-        saveLocalProfiles();
-
-        if (supabase) {
-          await supabase.from(CHECKLIST_TABLE).upsert(
-            { user_name: nextName, items: oldItems, updated_at: new Date().toISOString() },
-            { onConflict: "user_name" }
-          );
-          await supabase.from(CHECKLIST_TABLE).delete().eq("user_name", editingOriginalName);
-          await supabase.from(USERS_TABLE).delete().eq("user_name", editingOriginalName);
-        }
-      } else {
-        ensureProfile(nextName, nextRole);
-      }
-
-      const targetProfile = profiles.find((p) => p.name === nextName) || { name: nextName, role: nextRole };
-      await syncProfileToSupabase(targetProfile);
-
-      editingOriginalName = null;
-      el.profileNameInput.value = "";
-      el.saveProfileBtn.textContent = "사용자 저장";
-      await loadUserChecklist(nextName);
+    el.openUserModalBtn.addEventListener("click", openUserModal);
+    el.closeUserModalBtn.addEventListener("click", closeUserModal);
+    el.userModal.addEventListener("click", (e) => {
+      if (e.target === el.userModal) closeUserModal();
     });
 
-    el.switchUserBtn.addEventListener("click", async () => {
-      const name = el.userNameInput.value.trim();
+    el.modalAddUserForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = el.newUserInput.value.trim();
       if (!name) return;
-      ensureProfile(name);
-      await syncProfileToSupabase(profiles.find((p) => p.name === name));
+      ensureUserName(name);
+      await syncUserToSupabase(name, false);
+      el.newUserInput.value = "";
+      renderModalUserList();
       await loadUserChecklist(name);
     });
 
-    el.knownUsersSelect.addEventListener("change", async () => {
-      if (!el.knownUsersSelect.value) return;
-      await loadUserChecklist(el.knownUsersSelect.value);
-    });
-
-    el.syncBtn.addEventListener("click", async () => {
-      await fetchProfilesFromSupabase();
-      await loadUserChecklist(currentUser);
+    el.userSelect.addEventListener("change", async () => {
+      if (!el.userSelect.value) return;
+      await loadUserChecklist(el.userSelect.value);
     });
 
     el.addForm.addEventListener("submit", async (e) => {
@@ -964,18 +974,9 @@
       await persistChecklist();
     });
 
-    el.resetBtn.addEventListener("click", async () => {
-      if (!confirm(`${currentUser}님의 체크리스트를 기본 항목으로 초기화할까요?`)) return;
-      items = structuredClone(DEFAULT_ITEMS);
-      render();
-      await persistChecklist();
-    });
-
-    el.printBtn.addEventListener("click", () => window.print());
-
-    ensureProfile(defaultUser);
-    await fetchProfilesFromSupabase();
-    renderUserUI();
+    ensureUserName(defaultUser);
+    await fetchUsersFromSupabase();
+    renderUserSelect();
     await loadUserChecklist(currentUser);
   </script>
 </body>
