@@ -24,7 +24,6 @@
       --primary-dark: #0f3d50;
       --border: #cbd5e1;
       --soft-border: #e5e7eb;
-      --done-bg: #dcfce7;
       --done-text: #9ca3af;
       --danger: #dc2626;
       --font-ui: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -341,10 +340,6 @@
       background: #f9fafb;
     }
 
-    .item.done {
-      background: var(--done-bg);
-    }
-
     .item input[type="checkbox"] {
       width: 18px;
       height: 18px;
@@ -358,12 +353,13 @@
       min-width: 0;
       cursor: pointer;
       font-size: 15px;
-      font-weight: 400;
+      font-weight: 500;
       color: var(--text);
     }
 
     .item.done label {
       text-decoration: none;
+      font-weight: 400;
       color: var(--done-text);
     }
 
@@ -1044,6 +1040,8 @@
     }
 
     function renderFilters() {
+      const prevSelectValue = el.categorySelect.value;
+
       el.filters.innerHTML = "";
       CATEGORIES.forEach((cat) => {
         const btn = document.createElement("button");
@@ -1064,6 +1062,12 @@
           opt.textContent = cat;
           el.categorySelect.appendChild(opt);
         });
+      }
+
+      if (currentFilter !== "전체") {
+        el.categorySelect.value = currentFilter;
+      } else if (prevSelectValue) {
+        el.categorySelect.value = prevSelectValue;
       }
     }
 
