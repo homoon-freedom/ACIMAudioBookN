@@ -20,7 +20,7 @@
 .map-btn { width: 34px; height: 34px; border: 1px solid var(--map-btn-border); background: var(--map-btn-bg); border-radius: 9px; color: #334155; font-size: 15px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .map-btn svg { display: block; flex-shrink: 0; }
 .map-btn--svg { color: var(--map-ink); padding: 0; }
-.map-btn--svg svg { width: 26px; height: 26px; }
+.map-btn--svg svg { width: 22px; height: 22px; }
 .map-btn--play { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, var(--map-navy-start) 0%, var(--map-navy-end) 100%); border: 1.5px solid rgba(253, 230, 138, 0.7); color: var(--map-gold); box-shadow: 0 2px 8px rgba(9, 15, 32, 0.25); }
 .map-btn--play svg { width: 16px; height: 16px; }
 .map-progress-wrap { flex: 1; min-width: 100px; display: flex; align-items: center; gap: 8px; }
@@ -35,7 +35,7 @@
     .map-bar { flex: 1 1 0; min-width: 0; max-width: none; flex-direction: column; align-items: stretch; gap: 5px; padding: 7px 8px; border-radius: 11px; }
     .map-controls { justify-content: space-between; gap: 2px; }
     .map-btn { width: 29px; height: 29px; border-radius: 7px; font-size: 12.5px; }
-    .map-btn--svg svg { width: 23px; height: 23px; }
+    .map-btn--svg svg { width: 19px; height: 19px; }
     .map-btn--play { width: 33px; height: 33px; border-radius: 9px; }
     .map-btn--play svg { width: 14px; height: 14px; }
     .map-progress-wrap { min-width: 0; gap: 5px; }
