@@ -283,7 +283,7 @@
 
     .add-form {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -302,12 +302,18 @@
       color: var(--text);
     }
 
+    .add-form select {
+      flex: 0 0 auto;
+      max-width: 190px;
+    }
+
     .add-form input {
-      flex: 1;
-      min-width: 180px;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .add-form button {
+      flex-shrink: 0;
       background: var(--green);
       color: #ffffff;
       border: none;
@@ -316,6 +322,7 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .category-card {
@@ -637,6 +644,20 @@
         zoom: 0.82;
       }
 
+      .add-form {
+        gap: 6px;
+        padding: 8px;
+      }
+
+      .add-form select {
+        max-width: 106px;
+        padding: 8px 6px;
+      }
+
+      .add-form input {
+        padding: 8px 9px;
+      }
+
       .progress-meta {
         font-size: 11px;
       }
@@ -649,7 +670,7 @@
 
       .add-form button {
         font-size: 12px;
-        padding: 8px 14px;
+        padding: 8px 11px;
       }
 
       .category-card {
@@ -728,7 +749,7 @@
 
     <form class="add-form" id="addForm">
       <select id="categorySelect" aria-label="카테고리 선택"></select>
-      <input id="itemInput" type="text" placeholder="추가할 준비물을 입력하세요" required />
+      <input id="itemInput" type="text" placeholder="준비물 입력" required />
       <button type="submit">추가</button>
     </form>
 
