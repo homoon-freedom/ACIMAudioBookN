@@ -554,8 +554,34 @@
 
     .modal-user-actions {
       display: flex;
+      align-items: center;
       gap: 5px;
       flex-shrink: 0;
+    }
+
+    .chevron-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .chevron-btn:hover:not(:disabled) {
+      border-color: var(--active-teal);
+      color: var(--active-teal);
+      background: #eef2f6;
+    }
+
+    .chevron-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
     }
 
     .mini-btn {
@@ -701,6 +727,11 @@
       .mini-btn {
         font-size: 10px;
       }
+
+      .chevron-btn {
+        width: 24px;
+        height: 24px;
+      }
     }
   </style>
 </head>
@@ -789,7 +820,7 @@
     </div>
   </div>
 
-  <!-- 카테고리 추가/수정/삭제 모달 -->
+  <!-- 카테고리 추가/수정/삭제/순서 변경 모달 -->
   <div class="modal-backdrop" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -857,6 +888,18 @@
         <path d="M19 6l-1 14H6L5 6"></path>
         <path d="M10 11v6"></path>
         <path d="M14 11v6"></path>
+      </svg>
+    `;
+
+    const CHEVRON_UP_SVG = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m18 15-6-6-6 6"></path>
+      </svg>
+    `;
+
+    const CHEVRON_DOWN_SVG = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"></path>
       </svg>
     `;
 
@@ -1049,9 +1092,21 @@
       });
     }
 
+    async function moveCategory(index, delta) {
+      const targetIndex = index + delta;
+      if (targetIndex < 0 || targetIndex >= categories.length) return;
+      const next = [...categories];
+      [next[index], next[targetIndex]] = [next[targetIndex], next[index]];
+      categories = next;
+      saveLocalCategories(currentUser, categories);
+      renderModalCategoryList();
+      render();
+      await persistChecklist();
+    }
+
     function renderModalCategoryList() {
       el.modalCategoryList.innerHTML = "";
-      categories.forEach((cat) => {
+      categories.forEach((cat, idx) => {
         const row = document.createElement("div");
         row.className = "modal-user-row";
 
@@ -1131,6 +1186,24 @@
         const actions = document.createElement("div");
         actions.className = "modal-user-actions";
 
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "chevron-btn";
+        upBtn.title = "위로 이동";
+        upBtn.setAttribute("aria-label", `${cat} 위로 이동`);
+        upBtn.innerHTML = CHEVRON_UP_SVG;
+        upBtn.disabled = idx === 0;
+        upBtn.addEventListener("click", () => moveCategory(idx, -1));
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "chevron-btn";
+        downBtn.title = "아래로 이동";
+        downBtn.setAttribute("aria-label", `${cat} 아래로 이동`);
+        downBtn.innerHTML = CHEVRON_DOWN_SVG;
+        downBtn.disabled = idx === categories.length - 1;
+        downBtn.addEventListener("click", () => moveCategory(idx, 1));
+
         const editBtn = document.createElement("button");
         editBtn.type = "button";
         editBtn.className = "mini-btn";
@@ -1155,7 +1228,7 @@
           await persistChecklist();
         });
 
-        actions.append(editBtn, delBtn);
+        actions.append(upBtn, downBtn, editBtn, delBtn);
         row.append(label, actions);
         el.modalCategoryList.appendChild(row);
       });
